@@ -37,3 +37,7 @@ Execute [master directive](PBD_AGENT_LED_MASTER_DIRECTIVE.md) by checkpoint, sta
 
 ## Git checkpoint policy
 Every qualified checkpoint CP0–CP6 requires its own commit, push and remote verification under the owner's authorized Git identity, without AI co-author trailers or contributor entries. Use main only when permitted and consistent with CI budget; otherwise push development checkpoints and integrate into main through required checks. See [mandatory Git policy](PBD_AGENT_LED_MASTER_DIRECTIVE.md#git-checkpoint-and-authorship-policy-mandatory). No force pushes or tags/releases.
+
+## Proposed corrective qualification
+
+See [corrective qualification plan](corrective-qualification-plan.md) for prioritized synthetic regression specifications and tentative 0.9.1 / 0.10.0 sequencing. These are proposed, not qualified; reconcile with the existing qualification ledger before implementation.
