@@ -43,3 +43,23 @@ P0 = integrity blocker; P1 = material reliability; P2 = robustness/UX. Preserve 
 **0.10.0 candidate:** remaining semantic/readiness, planning and observability work; version schema only as needed, backwards reader/migration tests, source-first blind agent qualification and local mock verification. Version labels are proposals, not releases. Do not tag or publish until applicable qualification passes and residual limitations are reviewed.
 
 Related owners: [roadmap](roadmap.md), [architecture](architecture.md), [quality gates](quality-gates.md), [planning](planning-engineering.md), [agent execution](agent-led-execution.md), [Azure](azure.md), [security](security.md), [qualification ledger](../benchmarks/qualification-ledger.json).
+
+## Additional contract and qualification cases
+
+These are refinements of the CQ work, not independent claims of newly discovered bugs. Reproduce them using standalone synthetic material.
+
+| Case | Owner | Acceptance |
+|---|---|---|
+| CQ-X01 | CQ-04/17 | Clean Windows installation, missing runtime/skill diagnostics, documented supported junction/symlink alternatives and cleanup; prove discovery and native invocation separately. No privilege escalation by default. |
+| CQ-X02 | CQ-03/17 | Document and test `stale_scope`: out-of-scope obligations remain traceable as exclusions, not active item claims. An epic may describe the exclusion without scheduling it. |
+| CQ-X03 | CQ-10 | Directly accept supported local Azure exports with `workItems` or `value` envelopes, WIQL/batch variants and normalized snapshots as baselines; validate supplied or inferred org/project metadata, refuse ambiguity, and retain unknown fields/provenance. |
+| CQ-X04 | CQ-10/13 | Permit verified offline discovered-profile evidence at the correct pipeline stage if supported; incomplete process/field metadata stays unknown/BLOCKED. No live tracker action. |
+| CQ-X05 | CQ-17 | Reuse identical-digest ledgers only under compatible scope, reader contract, extraction/version and authority. Distinguish reuse from new independent review; stale input invalidates downstream work. |
+| CQ-X06 | CQ-11/12/14 | Unify inventory, extraction and privacy text classification (including .less); test native-only reading, selective relevance, omission and fallback limits. Privacy scan is a bounded signal, not authorization or proof that material is safe to disclose. |
+| CQ-X07 | CQ-06/08 | Verify proposed library, authentication configuration and test pattern against the current target, dependency manifests and actual reachable implementation. Unknown availability becomes a question; don't infer from historical code alone. |
+| CQ-X08 | CQ-07/13 | Expose reviewer identities as attested/self-reported unless independently verified; distinguish review completion from coverage and build clearance. Preserve positive controls for locator validation, scope checks, trace reciprocity, readiness and no invented estimates. |
+| CQ-X09 | CQ-15 | Test interrupted agent/session, resume with explicit stage checkpoints, host rate limits, repeated submission, and missing timing/token metadata. Record wall-clock vs active time only if observed. |
+| CQ-X10 | CQ-01/13 | Compare native and imported evidence with explicit field-loss manifests and comparison limitations. Check report HTML/CSV/XLSX/Mermaid projections and accessibility on synthetic content; output existence alone is not visual or semantic qualification. |
+| CQ-X11 | CQ-06/16 | Compare a reference backlog with independently supplied later decisions; distinguish unsupported claims, missing sources, confirmed contradictions and valid decomposition differences. Include nonblocking clarification controls to avoid overblocking. |
+
+Qualification coverage ledger must distinguish reproduced defect, existing behavior/positive control, host or infrastructure constraint, semantic-agent error, source ambiguity, target-application issue and experiment-design limitation. Map each case to existing qualification IDs/tests; do not count overlapping cases twice. For additional modes (audit/refine/plan/evolve/clarify/check/profile/handoff and mock publish), record actual exercise status separately rather than treating one generation as universal qualification.
