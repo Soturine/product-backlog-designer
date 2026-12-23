@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- Upstream maintenance policy: `docs/upstream-maintenance.md`, linked from `SKILL.md` and packaged with the skill assets, says how a defect of PBD found during real use is reproduced, fixed and integrated. It grants no authority by itself. Documentation only.
+
 ## [0.9.0] — 2026-11-26
 
 Initial release (0.x): usable for local backlog work, with conditional qualification. No live tracker access exists; tracker work is a local package and an in-memory mock.
