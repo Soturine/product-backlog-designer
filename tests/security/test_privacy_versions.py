@@ -7,7 +7,12 @@ from pbd.security.privacy import scan_text
 
 @pytest.mark.parametrize(
     "text",
-    ["go run example.test/tool/v8@v8.30.0", "corepack pnpm@10.1.0 install", "npx some-tool@1.2.3", "image@2.0.0-rc1"],
+    [
+        "go run example.test/tool/v8@v8.30.0",
+        "corepack pnpm@10.1.0 install",
+        "npx some-tool@1.2.3",
+        "image@2.0.0-rc1",
+    ],
 )
 def test_a_pinned_version_is_not_an_address(text):
     assert scan_text(text) == []
