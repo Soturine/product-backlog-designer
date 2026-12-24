@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 - Upstream maintenance policy: `docs/upstream-maintenance.md`, linked from `SKILL.md` and packaged with the skill assets, says how a defect of PBD found during real use is reproduced, fixed and integrated. It grants no authority by itself. Documentation only.
+- The privacy scan no longer reports a pinned version such as `tool@v8.30.0` as an e-mail address. The last part of an address is alphabetic (or punycode), as every top-level domain is; addresses are still found.
 
 ## [0.9.0] — 2026-11-26
 
