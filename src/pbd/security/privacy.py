@@ -62,7 +62,10 @@ RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
         ),
     ),
 )
-EMAIL = re.compile(r"\b[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)\b")
+# The last label is alphabetic or punycode, as every top-level domain is: `tool@v8.30.0` pins a version.
+EMAIL = re.compile(
+    r"\b[A-Za-z0-9._%+-]+@((?:[A-Za-z0-9-]+\.)+(?:xn--[A-Za-z0-9-]+|[A-Za-z]{2,}))\b"
+)
 ADO_ORG_URL = re.compile(
     r"(?i)https?://dev\.azure\.com/([^/\s\"'<>)]+)|https?://([a-z0-9-]+)\.visualstudio\.com"
 )
