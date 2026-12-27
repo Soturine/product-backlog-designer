@@ -6,6 +6,15 @@
 - The privacy scan no longer reports a pinned version such as `tool@v8.30.0` as an e-mail address. The last part of an address is alphabetic (or punycode), as every top-level domain is; addresses are still found.
 - The privacy scan accepts any address in a domain reserved for tests and documentation, such as `owner@shop.test`: before, only the bare `test` and `invalid` passed. Real domains that merely resemble them are still found.
 - **Privacy scan coverage** (PBD-DF-01/02). Text is recognized by content instead of a list of extensions: the same secret in `.ts`, `.sql`, `.env` or `.go` was silently ignored while the file counted as scanned. The result now separates selected, examined, skipped and unreadable files, and `complete` says whether anything was left out. A path outside the root, a missing path and a link are refused with exit 3 instead of a traceback or a clean result. New signals: credentials inside a URL and unquoted assignments in configuration files; a psql variable in a SQL file is no longer reported.
+- **Nothing a reader doubted is lost.** Ambiguities and exclusions recorded by readers must end in a claim, a decision, a question (with the reader's evidence) or a stated dismissal (`reader_notes`). Before, they stayed in the reader ledger and nobody saw them. In audit and compare runs a doubt kept as a question enters the backlog directly.
+- **Coverage needs active work.** A claim is no longer COVERED when every criterion that covers it is superseded or out of scope, or belongs to a replaced item. `split_item` and `merge_items` move active criteria and tasks to the new items (IDs stay) and coverage follows them; a criterion that fits no part must be assigned. New operation `set_disposition`; `update_criterion` also sets exceptions and verification approach.
+- **Gates listen to the reviewer.** A confirmed high or critical finding fails the gate it names, and a failed epic, feature, enabler, spike, bug or task counts (only stories did). Minor confirmed findings are counted in the gate reason.
+- **Any UTF-8 text is a source**, whatever its suffix. A format the runtime cannot extract keeps its original for native reading instead of being lost. A member that changes during intake is refused.
+- **Tool folders and credential files inside a selected folder or archive are left out and reported** (`excluded by policy`). They no longer block G01, and `.env` or private keys are not copied into the run unless selected by name.
+- Reviewers can cite a figure or scanned page of a readable document through their own transcription; claims located only by page, section or table no longer crash.
+- Source comparison keeps numbers intact (`1.5%` is not `15%`, `-5` is not `5`), says `not_comparable` when it could not read a format, and ignores links and tool folders.
+- Criteria that share an outcome but have different conditions or triggers are no longer refused as templated text.
+- `pbd clarify` shows the alternatives of each question and only unresolved findings.
 
 ## [0.9.0] — 2026-11-26
 

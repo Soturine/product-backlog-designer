@@ -57,7 +57,8 @@ Being confirmed by a source is not the same as being ready to build. Every build
   {"key": "AC2", "parent": "US1", "text": "...", "expected_outcomes": ["..."], "claims": [], "status": "proposed",
    "rationale": "edge case not stated in sources"}],
  "relations": [{"type": "predecessor", "source": "EN1", "target": "US1", "status": "proposed", "reason": "..."}],
- "questions": [{"key": "Q1", "text": "...", "impact": "...", "alternatives": ["..."], "blocking": true, "affects": ["C3", "US1", "T1"]}],
+ "questions": [{"key": "Q1", "text": "...", "impact": "...", "alternatives": ["..."], "blocking": true, "affects": ["C3", "US1", "T1"],
+                "reader_notes": ["<SRC-ID>:ambiguity:1"]}],
  "dispositions": [{"claim": "C1", "status": "COVERED", "covered_by": ["US1", "AC1"], "rationale": "..."}]}
 ```
 Writing the parts: the runtime adds the bold prefixes, so do not repeat them. In pt-BR `want` follows **gostaria que** and must be a subjunctive clause ("o sistema registrasse a rega", not "registrar a rega"); `benefit` follows **para** (infinitive: "acompanhar a temporada"); job stories: `situation` follows **Quando**, `motivation` follows **quero**, `outcome` follows **para que** (subjunctive). In English `want` follows **I want** ("to …") and `benefit` follows **so that** (a clause). Criteria get visible IDs per story (CA-01, CA-02 … restart in each story), so neither a visible ID nor a design key such as "AC7" may appear in item or criterion text (the runtime rejects both): describe the behavior instead, and relate work to criteria through shared claims.

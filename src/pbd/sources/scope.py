@@ -42,6 +42,13 @@ IGNORED_DIRS = frozenset(
         ".ruff_cache",
     }
 )
+IGNORED_FILES = frozenset({".DS_Store", "Thumbs.db", "desktop.ini"})
+POLICY = "excluded by policy"
+_CREDENTIAL_NAMES = frozenset(
+    {"id_rsa", "id_dsa", "id_ecdsa", "id_ed25519", ".netrc", ".pgpass", ".git-credentials"}
+)
+_CREDENTIAL_SUFFIXES = (".pem", ".pfx", ".p12", ".jks", ".keystore", ".kdbx", ".ppk")
+_ENV_TEMPLATES = (".example", ".sample", ".template", ".dist", ".defaults")
 ARCHIVE_SUFFIXES = (".zip", ".tar", ".tar.gz", ".tgz", ".tar.bz2", ".tar.xz")
 
 
@@ -116,6 +123,33 @@ def is_link(path: Path) -> bool:
     except OSError:
         return False
     return bool(attrs & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x400))
+
+
+def policy_exclusion(path: str) -> tuple[str, str] | None:
+    """(what is left out, why) for a member nobody asked for by name.
+
+    Tool output and credential files inside a selected folder or archive are not sources. They are
+    listed as omissions, never counted as unread, and enter only when selected one by one.
+    """
+    parts = path.split("/")
+    for n, part in enumerate(parts[:-1]):
+        if part in IGNORED_DIRS:
+            return "/".join(parts[: n + 1]) + "/", f"{POLICY} (tool directory)"
+    name = parts[-1]
+    if name in IGNORED_FILES:
+        return path, f"{POLICY} (system file)"
+    lower = name.lower()
+    env = lower == ".env" or (lower.startswith(".env.") and not lower.endswith(_ENV_TEMPLATES))
+    if env or lower in _CREDENTIAL_NAMES or lower.endswith(_CREDENTIAL_SUFFIXES):
+        return path, f"{POLICY} (credential file; select it by name to include it)"
+    return None
+
+
+def _excluded(inv: SourceInventory, name: str) -> bool:
+    found = policy_exclusion(name)
+    if found and all(m.path != found[0] for m in inv.members):
+        inv.members.append(Member(found[0], "skipped", reason=found[1]))
+    return found is not None
 
 
 def _media_type(name: str) -> str:
@@ -201,7 +235,7 @@ class Scope:
                 if is_link(dpath):
                     inv.members.append(Member(member + "/", "rejected", reason="link not followed"))
                 elif d in IGNORED_DIRS:
-                    inv.members.append(Member(member + "/", "skipped", reason="ignored directory"))
+                    inv.members.append(Member(member + "/", "skipped", reason=f"{POLICY} (tool directory)"))
                 else:
                     keep.append(d)
             dirs[:] = keep
@@ -212,7 +246,7 @@ class Scope:
                     inv.members.append(Member(member, "rejected", reason="link not followed"))
                 elif not fpath.is_file():
                     inv.members.append(Member(member, "rejected", reason="not a regular file"))
-                else:
+                elif not _excluded(inv, member):
                     inv.members.append(self._file_member(fpath, member))
         inv.members.sort(key=lambda m: m.path)
         return inv
@@ -260,7 +294,7 @@ class Scope:
                 if stat.S_ISLNK(mode):
                     inv.members.append(Member(name, "rejected", reason="link entry not followed"))
                     continue
-                if info.is_dir():
+                if info.is_dir() or _excluded(inv, name):
                     continue
                 if name in seen:
                     inv.members.append(Member(name, "rejected", reason="duplicate member name"))
@@ -306,7 +340,7 @@ class Scope:
                 if info.issym() or info.islnk():
                     inv.members.append(Member(name, "rejected", reason="link entry not followed"))
                     continue
-                if info.isdir():
+                if info.isdir() or _excluded(inv, name):
                     continue
                 if not info.isfile():
                     inv.members.append(Member(name, "rejected", reason="special file entry"))

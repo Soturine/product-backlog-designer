@@ -1,4 +1,4 @@
-"""What enters a run: any readable text, originals of everything else, and nothing by accident (CQ-02, CQ-11/12)."""
+"""What enters a run: any readable text, originals of the rest, nothing by accident (CQ-02, CQ-11, CQ-12)."""
 
 from __future__ import annotations
 

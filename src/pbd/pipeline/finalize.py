@@ -17,8 +17,9 @@ from pbd.profiles import load_profile, native_type
 from pbd.render import exports
 from pbd.render.report_html import render_report
 from pbd.security.privacy import scan_text
+from pbd.sources.registry import policy_omissions
 from pbd.validation.gates import check_gate_report
-from pbd.validation.invariants import check_backlog
+from pbd.validation.invariants import check_backlog, inactive_work
 from pbd.validation.schema import validate
 from pbd.validation.verify import verify_gate_report
 
@@ -175,12 +176,16 @@ def _checks(
         if i.code in ("cycle", "self_loop", "duplicate_relation", "readiness") and i.path != "$.items"
     ]
     change = [str(i) for i in issues if i.code in ("stale_scope", "supersession", "asymmetric_supersession")]
-    crit_parents = {c["parent"] for c in backlog["criteria"]}
+    inactive = inactive_work(
+        {i["id"]: i for i in backlog["items"]}, {c["id"]: c for c in backlog["criteria"]}
+    )
+    crit_parents = {c["parent"] for c in backlog["criteria"] if c["id"] not in inactive}
     no_criteria = (
         [
             i["id"]
             for i in backlog["items"]
             if i["type"] == "story"
+            and i["id"] not in inactive
             and (i.get("content") or {}).get("kind") in ("role_goal_benefit", "job_story")
             and i["id"] not in crit_parents
         ]
@@ -228,6 +233,7 @@ def _checks(
             "members_partial": partial,
             "reading_complete": total > 0 and read == total,
             "unread": unread,
+            "excluded_by_policy": policy_omissions(backlog["sources"]),
             "reading_methods": dict(sorted(methods.items())),
             "fallback_members": fallbacks,
         },

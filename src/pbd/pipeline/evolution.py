@@ -59,7 +59,7 @@ def _text(path: Path) -> str | None:
     """Extracted text, or None when this runtime cannot read the format."""
     try:
         return extract.extract(path.name, path.read_bytes()).text
-    except (extract.ExtractionError, ValueError, OSError):
+    except extract.FAILURES:
         return None
 
 

@@ -134,12 +134,14 @@ def compute_gates(
         },
     }
     if g01["reading_complete"]:
+        excluded = len(g01.get("excluded_by_policy") or [])
         how = ", ".join(f"{k}: {v}" for k, v in g01.get("reading_methods", {}).items())
         put(
             "G01",
             "PASS",
             "every inventoried member was read and re-read by the reviewer"
-            + (f" (reading methods: {how})" if how else ""),
+            + (f" (reading methods: {how})" if how else "")
+            + (f"; {excluded} excluded by policy, listed as omissions" if excluded else ""),
             [det, rev],
             den01,
         )

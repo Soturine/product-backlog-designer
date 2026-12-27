@@ -75,6 +75,10 @@ class ExtractionError(ValueError):
     pass
 
 
+#: Everything a damaged or unknown document may raise while it is turned into text.
+FAILURES = (ExtractionError, OSError, KeyError, ValueError, SyntaxError, zipfile.BadZipFile)
+
+
 @dataclass
 class Extraction:
     text: str
@@ -87,6 +91,15 @@ class Extraction:
     pages: list[list[int]] = field(default_factory=list)  # [page, line_start, line_end]
     sheets: list[list[object]] = field(default_factory=list)  # [sheet, line_start, line_end]
     visual: bool = False
+
+
+def looks_like_text(data: bytes) -> bool:
+    """Strict UTF-8 (or UTF-16 with a BOM) without control characters: safe to read as text."""
+    try:
+        text = data.decode("utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8")
+    except UnicodeDecodeError:
+        return False
+    return not any(ord(c) < 32 and c not in "\t\n\r\f\x1b" for c in text)
 
 
 def extractor_for(name: str) -> str | None:
@@ -335,6 +348,8 @@ def _pdf(data: bytes) -> Extraction:
 
 def extract(name: str, data: bytes) -> Extraction:
     kind = extractor_for(name)
+    if kind is None and len(data) <= MAX_TEXT_BYTES and looks_like_text(data):
+        kind = "text"  # the suffix list is a shortcut, not the definition of text
     if kind == "text":
         text, enc = decode_text(data)
         return Extraction(text, "text", encoding=enc)
@@ -405,6 +420,11 @@ READING_POLICY: dict[str, dict[str, Any]] = {
         "native": "open the original .xlsx natively if the host can; otherwise use the cell extraction",
         "extracted_layer": "cell values and formulas with cached values; no charts, colours or shapes",
         "fallback_complete": True,
+    },
+    "other": {
+        "native": "open the original with a host tool that reads this format and transcribe what you see",
+        "extracted_layer": "none",
+        "fallback_complete": False,
     },
     "image": {
         "native": "look at the original image with the host's native vision and transcribe what you see",

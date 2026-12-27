@@ -14,13 +14,13 @@ from __future__ import annotations
 from pathlib import Path, PurePosixPath
 from typing import Any
 
-from pbd.core.canonical import digest, file_digest, load_json_file
+from pbd.core.canonical import bytes_digest, digest, file_digest, load_json_file
 from pbd.core.execution import execution_profile
 from pbd.persistence.atomic import atomic_write_bytes, atomic_write_json
 from pbd.persistence.state import RunState, StateError
 from pbd.pipeline import extract
 from pbd.profiles import load_profile
-from pbd.sources.registry import build_sources
+from pbd.sources.registry import build_sources, policy_omissions
 from pbd.sources.scope import Scope
 
 LEVELS = ("epics", "features", "stories", "acceptance", "tasks", "dependencies")
@@ -231,11 +231,18 @@ def start(
                 continue
             try:
                 raw = extract.read_member_bytes(src_path, record["kind"], member["path"])
-                result = extract.extract(member["path"], raw)
+                if member.get("digest") and bytes_digest(raw) != member["digest"]:
+                    raise ValueError("the member changed after it was inventoried; start the run again")
             except (extract.ExtractionError, OSError, KeyError, ValueError) as exc:
                 entry.update(readable=False, reason=str(exc) or type(exc).__name__)
                 members.append(entry)
                 continue
+            try:
+                result = extract.extract(member["path"], raw)
+            except extract.FAILURES as exc:
+                # The runtime cannot turn it into text; the host may still open the original (CQ-02).
+                why = f"{str(exc) or type(exc).__name__}: read the original natively and transcribe it"
+                result = extract.Extraction("", "other", gaps=[why], visual=True)
             # Native-first: the original is the primary reading input for every member; extracted
             # text is a verification layer and the fallback when the host cannot open the format.
             orig = f"sources/original/{record['id']}/{member['path']}"
@@ -252,7 +259,9 @@ def start(
                     readable=False,
                     visual=True,
                     extractor=result.extractor,
-                    reason="visual content: requires agent vision (visual_transcription) or a transcription",
+                    reason=result.gaps[0]
+                    if result.extractor == "other"
+                    else "visual content: requires agent vision (visual_transcription) or a transcription",
                     gaps=result.gaps,
                 )
                 members.append(entry)
@@ -308,9 +317,11 @@ def start(
         for m in s["members_text"]
         if m.get("readable") and m.get("gaps")
     ]
-    state.manifest["limitations"] = [f"unreadable member: {u}" for u in unreadable] + [
-        f"extraction gaps: {g}" for g in gapped
-    ]
+    state.manifest["limitations"] = (
+        [f"unreadable member: {u}" for u in unreadable]
+        + [f"extraction gaps: {g}" for g in gapped]
+        + policy_omissions(inventory["sources"])
+    )
     state.manifest["status"]["source_coverage"] = (
         "incomplete_reading" if unreadable or gapped else "not_assessed"
     )
