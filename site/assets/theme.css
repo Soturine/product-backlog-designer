@@ -1,0 +1,36 @@
+:root{--paper:light-dark(#f3f5fc,#10142f);--ink:light-dark(#141b3f,#eef1ff);--ink-2:light-dark(#3d4874,#bcc6ec);--card:light-dark(#fff,#1a2148);
+--line:light-dark(#d6dcef,#2d3766);--line-2:light-dark(#aab5d8,#55629e);--tint:light-dark(#e4e9fa,#182046);--accent:light-dark(#2a3ec4,#a3b1ff);--on-accent:light-dark(#fff,#10142f);
+--focus:light-dark(#2a3ec4,#ffe45c);--code:light-dark(#141b3f,#080b1f);--on-code:#e8ecff;--band:light-dark(#141b3f,#080b1f);--hl:#ffe45c;--stop:light-dark(#b3261e,#ff9d92);--ok:light-dark(#17704a,#7fdcae)}
+.band{--accent:#a3b1ff}
+.hero h1{max-width:17ch}
+.hero .head{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:24px clamp(24px,4vw,72px);align-items:end}
+
+/* the document on the left becomes the backlog on the right */
+.demo{position:relative;display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr);gap:clamp(40px,6vw,96px);margin-top:clamp(36px,4.5vw,64px);align-items:center}
+.demo svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.demo path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;animation:thread .55s var(--ease) both}
+@keyframes thread{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.paper{background:var(--card);padding:clamp(22px,2.6vw,38px);box-shadow:0 24px 60px -36px color-mix(in srgb,var(--ink) 60%,transparent);transform:rotate(-.8deg);border-radius:3px}
+.paper h2{font-size:1.25rem;margin-bottom:12px}
+.paper button{display:block;width:100%;text-align:left;background:linear-gradient(var(--hl),var(--hl)) 0 50%/0 78% no-repeat;border:0;padding:9px 6px;font-size:1.08rem;line-height:1.45;border-radius:3px;transition:background-size .5s var(--ease),color .2s}
+.paper button:hover{background-size:14px 78%}.paper button[aria-pressed=true]{background-size:100% 78%;color:#141b3f}
+.tree{display:grid;gap:6px}
+.tree .row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.tree #s1,.tree #s2,.tree #s4{grid-column:span 2}
+.tree b{display:flex;align-items:center;min-height:58px;padding:8px 12px;border-radius:9px;font:600 .98rem/1.2 var(--display);background:var(--card);border:1.5px solid var(--line-2);transition:background .3s,color .3s,transform .4s var(--ease),border-color .3s}
+.tree .top-b{grid-column:1/-1;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tree .t b{min-height:82px;font-weight:500;font-size:.95rem;padding:10px;align-items:flex-start;overflow-wrap:break-word;hyphens:auto}
+.tree b.on{background:var(--hl);border-color:var(--hl);color:#141b3f;transform:translateY(-4px)}
+.tree b.stop{border:2px dashed var(--stop)}.tree b.stop.on{background:color-mix(in srgb,var(--stop) 14%,var(--card));color:var(--ink);border-color:var(--stop)}
+.demo .note{min-height:86px;font-size:1.08rem;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;color:var(--ink-2)}
+.demo .note button{border:0;border-radius:9px;background:var(--accent);color:var(--on-accent);padding:9px 16px;font-weight:700}
+.demo .note{background:var(--paper)}
+.right{display:grid;gap:18px;position:relative;z-index:1}
+
+/* step illustrations */
+.files{display:flex;flex-wrap:wrap;gap:10px}.files li{font-family:var(--mono);font-size:.98rem;padding:9px 14px;border-radius:8px;background:var(--card);border:1.5px solid var(--line-2)}
+.files li.out{border-style:dashed;color:var(--ink-2);background:none;text-decoration:line-through}
+.quote{border-left:5px solid var(--hl);padding:4px 0 4px 20px;font-size:1.14rem}.quote mark{background:var(--hl);color:#141b3f;padding:.05em .15em}.quote cite{display:block;font-style:normal;color:var(--ink-2);font-size:1rem;margin-top:8px}
+.story{background:var(--card);border-radius:12px;padding:20px 24px;border:1.5px solid var(--line-2)}.story li{padding:8px 0 0 26px;position:relative}.story li::before{content:"";position:absolute;left:2px;top:17px;width:11px;height:6px;border:solid var(--ok);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.checks li{display:grid;grid-template-columns:1fr auto;gap:16px;padding:11px 0;border-top:1px solid var(--line)}.checks em{font-style:normal;font-weight:700;color:var(--ok)}.checks .no em{color:var(--stop)}
+.outs{columns:2;column-gap:32px}.outs li{padding:5px 0;break-inside:avoid}
+@media (max-width:900px){.hero .head,.demo{grid-template-columns:minmax(0,1fr)}.tree .row{grid-template-columns:1fr 1fr}.tree .row b{grid-column:auto!important}.tree .t b{min-height:58px}}

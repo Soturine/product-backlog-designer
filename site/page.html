@@ -1,0 +1,170 @@
+<section class="hero">
+  <div class="wrap">
+    <div class="head">
+      <h1>[[Every task shows the sentence it came from||Cada tarefa mostra a frase que a originou]]</h1>
+      <div>
+        <p class="lead">[[Give your AI agent the documents. Get back a backlog of goals, features, stories and tasks, plus the questions the documents forgot to answer.||Entregue os documentos ao seu agente de IA. Receba um backlog com objetivos, funcionalidades, histórias e tarefas, e as perguntas que os documentos esqueceram de responder.]]</p>
+        <p class="cta"><a class="btn" href="#install">[[Install it||Instalar]]</a><a class="btn quiet" href="#report">[[See a real report||Ver um relatório real]]</a></p>
+      </div>
+    </div>
+    <div class="demo" id="demo">
+      <div class="paper">
+        <h2>[[Neighbourhood library, what we need||Biblioteca do bairro, o que precisamos]]</h2>
+        <button type="button" aria-pressed="false" data-to="s1 t1 t2">[[Members borrow up to three books at the counter.||Sócios pegam até três livros emprestados no balcão.]]</button>
+        <button type="button" aria-pressed="false" data-to="s2 t3 t4">[[A loan can be renewed once, if nobody reserved the book.||O empréstimo pode ser renovado uma vez, se ninguém reservou o livro.]]</button>
+        <button type="button" aria-pressed="false" data-to="s3 t5">[[Members are warned before the due date.||O sócio é avisado antes do vencimento.]]</button>
+        <button type="button" aria-pressed="false" data-to="s4 t6 t7">[[The self-service kiosk reads the member card.||O quiosque de autoatendimento lê a carteirinha.]]</button>
+      </div>
+      <div class="right">
+        <div class="tree">
+          <b class="top-b">[[Library loans||Empréstimos da biblioteca]]</b>
+          <div class="row">
+            <b id="s1">[[Borrow at the counter||Emprestar no balcão]]</b><b id="s2">[[Renew a loan||Renovar um empréstimo]]</b><b id="s3">[[Warn||Avisar]]</b><b id="s4">[[Borrow at the kiosk||Emprestar no quiosque]]</b>
+          </div>
+          <div class="row t">
+            <b id="t1">[[Check the limit of three||Validar o limite de três]]</b><b id="t2">[[Record the loan||Registrar o empréstimo]]</b><b id="t3">[[Renew once||Renovar uma vez]]</b><b id="t4">[[Refuse if on hold||Recusar se reservado]]</b><b id="t5">[[Send the warning||Enviar o aviso]]</b><b id="t6">[[Kiosk screens||Telas do quiosque]]</b><b id="t7" class="stop">[[Connect the reader||Conectar o leitor]]</b>
+          </div>
+        </div>
+        <div class="note" id="note" aria-live="polite"><span>[[Select a sentence of the document to see the work it becomes.||Selecione uma frase do documento para ver o trabalho em que ela se transforma.]]</span></div>
+      </div>
+      <svg id="threads" aria-hidden="true"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="tinted" id="why">
+  <div class="wrap split">
+    <h2>[[A backlog written by AI looks finished. That is the problem.||Um backlog escrito por IA parece pronto. Esse é o problema.]]</h2>
+    <p class="lead">[[Ask a chat for a backlog and you get fluent text. You cannot tell which parts came from your document, which were guessed, and which rule was silently left out. This tool makes those three things visible.||Peça um backlog a um chat e você recebe um texto fluente. Não dá para saber o que veio do documento, o que foi suposto e qual regra ficou de fora sem aviso. Esta ferramenta deixa as três coisas à vista.]]</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>[[How a document becomes a backlog||Como um documento vira backlog]]</h2>
+    <p class="lead">[[The AI agent reads and thinks. A small program, which does not use AI, checks its work. Neither replaces the other.||O agente de IA lê e raciocina. Um programa pequeno, que não usa IA, confere o trabalho. Um não substitui o outro.]]</p>
+    <ol class="steps">
+      <li><div class="say"><h3>[[You choose what may be read||Você escolhe o que pode ser lido]]</h3><p>[[Files, folders, PDFs, images, Word, Excel. Anything you did not select is never opened.||Arquivos, pastas, PDFs, imagens, Word, Excel. O que você não selecionou nunca é aberto.]]</p></div>
+        <ul class="files show"><li>docs/requirements.pdf</li><li>decisions/</li><li>api.md</li><li class="out">[[salaries.xlsx||salarios.xlsx]]</li></ul></li>
+      <li><div class="say"><h3>[[Each document gets its own reader||Cada documento tem seu próprio leitor]]</h3><p>[[Every rule found is stored with the exact quote and its place in the document. Contradictions between documents become questions.||Cada regra encontrada é guardada com a citação exata e o lugar no documento. Contradições entre documentos viram perguntas.]]</p></div>
+        <blockquote class="quote show">[[“A member may hold <mark>up to three books</mark> at the same time.”||“O sócio pode ter <mark>até três livros</mark> ao mesmo tempo.”]]<cite>requirements.pdf, [[page 4, section 2.1||página 4, seção 2.1]]</cite></blockquote></li>
+      <li><div class="say"><h3>[[The work is designed||O trabalho é desenhado]]</h3><p>[[Goals, features, stories and tasks, with acceptance criteria that can be verified and the order things depend on.||Objetivos, funcionalidades, histórias e tarefas, com critérios de aceite que dá para verificar e a ordem de dependência.]]</p></div>
+        <div class="story show"><strong>[[Borrow at the counter||Emprestar no balcão]]</strong><ul><li>[[With two loans, a third is accepted.||Com dois empréstimos, o terceiro é aceito.]]</li><li>[[With three loans, a fourth is refused and the reason is shown.||Com três empréstimos, o quarto é recusado e o motivo aparece.]]</li></ul></div></li>
+      <li><div class="say"><h3>[[A second reader disagrees, if needed||Um segundo leitor discorda, se for o caso]]</h3><p>[[The reviewer reads the documents before looking at the backlog. If your tool cannot run a separate reviewer, the report says so instead of pretending.||O revisor lê os documentos antes de olhar o backlog. Se a sua ferramenta não consegue rodar um revisor separado, o relatório diz isso em vez de fingir.]]</p></div>
+        <ul class="checks show"><li>[[Every rule covered or explained||Toda regra coberta ou explicada]] <em>[[proven||comprovado]]</em></li><li>[[No task before what it needs||Nenhuma tarefa antes do que precisa]] <em>[[proven||comprovado]]</em></li><li class="no">[[Card reader model decided||Modelo do leitor definido]] <em>[[waiting for you||esperando você]]</em></li></ul></li>
+      <li><div class="say"><h3>[[You open one file||Você abre um arquivo]]</h3><p>[[The report works offline, with a double click. The same content also comes in the formats your team uses.||O relatório funciona sem internet, com dois cliques. O mesmo conteúdo sai também nos formatos que o time usa.]]</p></div>
+        <ul class="outs show"><li>[[Interactive report||Relatório interativo]]</li><li>Excel, CSV</li><li>Markdown, JSON</li><li>[[Azure DevOps package||Pacote Azure DevOps]]</li><li>[[Test design handoff||Entrega para testes]]</li></ul></li>
+    </ol>
+  </div>
+</section>
+
+<section class="tinted" id="modes">
+  <div class="wrap">
+    <h2>[[What you can ask||O que dá para pedir]]</h2>
+    <p class="lead">[[There are no commands to learn. Say what you want to your agent, in your language.||Não há comandos para decorar. Diga o que quer ao seu agente, na sua língua.]]</p>
+    <div class="modes">
+      <div role="tablist" aria-orientation="vertical" aria-label="[[What you can ask||O que dá para pedir]]">
+        <button role="tab" id="m1" aria-controls="p1">[[Create a backlog||Criar um backlog]]</button>
+        <button role="tab" id="m2" aria-controls="p2">[[Review one you have||Revisar um que já existe]]</button>
+        <button role="tab" id="m3" aria-controls="p3">[[Compare two||Comparar dois]]</button>
+        <button role="tab" id="m4" aria-controls="p4">[[Change one thing||Mudar uma coisa]]</button>
+        <button role="tab" id="m5" aria-controls="p5">[[Plan sprints||Planejar sprints]]</button>
+        <button role="tab" id="m6" aria-controls="p6">[[Follow a new decision||Seguir uma decisão nova]]</button>
+        <button role="tab" id="m7" aria-controls="p7">[[Prepare for Azure DevOps||Preparar para o Azure DevOps]]</button>
+        <button role="tab" id="m8" aria-controls="p8">[[Hand over to testing||Entregar para testes]]</button>
+      </div>
+      <div>
+        <div role="tabpanel" id="p1" aria-labelledby="m1"><blockquote>[[Generate the complete backlog from docs/prd.pdf and the decisions folder.||Gere o backlog completo a partir de docs/prd.pdf e da pasta de decisões.]]</blockquote>
+          <ul class="gets"><li><strong>[[The whole tree||A árvore inteira]]</strong><span>[[Epics, features, stories, technical work, research and tasks.||Épicos, funcionalidades, histórias, trabalho técnico, pesquisas e tarefas.]]</span></li><li><strong>[[Verifiable criteria||Critérios verificáveis]]</strong><span>[[As a list, a table or Gherkin.||Em lista, tabela ou Gherkin.]]</span></li><li><strong>[[What is ready||O que está pronto]]</strong><span>[[Each item is ready, partly ready or blocked by a named question.||Cada item está pronto, parcialmente pronto ou bloqueado por uma pergunta com nome.]]</span></li></ul><p class="cmd">[[Shortcut||Atalho]]: <code>/pbd-gen</code></p></div>
+        <div role="tabpanel" id="p2" aria-labelledby="m2"><blockquote>[[Audit the backlog in export.csv against the requirements document.||Audite o backlog de export.csv contra o documento de requisitos.]]</blockquote>
+          <ul class="gets"><li><strong>[[What is missing||O que falta]]</strong><span>[[Rules of the document that no item covers.||Regras do documento que nenhum item cobre.]]</span></li><li><strong>[[What nobody asked for||O que ninguém pediu]]</strong><span>[[Items with no origin in the document.||Itens sem origem no documento.]]</span></li><li><strong>[[Your backlog, untouched||Seu backlog, intocado]]</strong><span>[[The review reads it and changes nothing.||A revisão lê e não altera nada.]]</span></li></ul><p class="cmd">[[Shortcut||Atalho]]: <code>/pbd-audit</code><a href="{{root}}example/audit.html">[[open a review example||abrir um exemplo de revisão]]</a></p></div>
+        <div role="tabpanel" id="p3" aria-labelledby="m3"><blockquote>[[Compare backlog-a and backlog-b using the same requirements.||Compare o backlog-a e o backlog-b usando os mesmos requisitos.]]</blockquote>
+          <ul class="gets"><li><strong>[[One measure for both||Uma régua para os dois]]</strong><span>[[Both are checked against a list of rules made before reading either.||Os dois são conferidos contra uma lista de regras feita antes de ler qualquer um.]]</span></li><li><strong>[[What matches what||O que corresponde a quê]]</strong><span>[[Including one item that became three.||Inclusive um item que virou três.]]</span></li><li><strong>[[No winner||Sem vencedor]]</strong><span>[[You see the differences and decide.||Você vê as diferenças e decide.]]</span></li></ul><p class="cmd">[[Shortcut||Atalho]]: <code>/pbd-compare</code></p></div>
+        <div role="tabpanel" id="p4" aria-labelledby="m4"><blockquote>[[Add the missing criterion about the limit. Apply only that.||Adicione o critério que falta sobre o limite. Aplique só isso.]]</blockquote>
+          <ul class="gets"><li><strong>[[A preview first||Antes, uma prévia]]</strong><span>[[You see exactly what will change and approve it.||Você vê exatamente o que vai mudar e aprova.]]</span></li><li><strong>[[Nothing is deleted||Nada é apagado]]</strong><span>[[Replaced items stay in the history.||Itens substituídos ficam no histórico.]]</span></li><li><strong>[[Names stay the same||Os códigos não mudam]]</strong><span>[[Links to other tools keep working.||Os vínculos com outras ferramentas continuam valendo.]]</span></li></ul><p class="cmd">[[Shortcut||Atalho]]: <code>/pbd-refine</code></p></div>
+        <div role="tabpanel" id="p5" aria-labelledby="m5"><blockquote>[[Plan two one-week sprints for two developers.||Planeje duas sprints de uma semana para duas pessoas.]]</blockquote>
+          <ul class="gets"><li><strong>[[An order that works||Uma ordem que funciona]]</strong><span>[[Nothing is placed before what it depends on.||Nada entra antes daquilo de que depende.]]</span></li><li><strong>[[Load per person||Carga por pessoa]]</strong><span>[[In the unit each one uses, never converted.||Na unidade que cada um usa, sem conversão.]]</span></li><li><strong>[[No invented numbers||Nenhum número inventado]]</strong><span>[[A missing estimate stays missing. It is not zero.||Estimativa que falta continua faltando. Não é zero.]]</span></li></ul><p class="cmd">[[Shortcut||Atalho]]: <code>/pbd-plan</code><a href="{{root}}example/plan.html">[[open a plan example||abrir um exemplo de plano]]</a></p></div>
+        <div role="tabpanel" id="p6" aria-labelledby="m6"><blockquote>[[The requirements changed. Update the backlog without losing what exists.||Os requisitos mudaram. Atualize o backlog sem perder o que existe.]]</blockquote>
+          <ul class="gets"><li><strong>[[Only what changed||Só o que mudou]]</strong><span>[[The impact of the new decision, item by item.||O impacto da nova decisão, item a item.]]</span></li><li><strong>[[Human edits survive||Edições humanas ficam]]</strong><span>[[What a person wrote is not overwritten.||O que uma pessoa escreveu não é sobrescrito.]]</span></li><li><strong>[[Answered questions||Perguntas respondidas]]</strong><span>[[Blocked work is released when the answer arrives.||O trabalho bloqueado é liberado quando a resposta chega.]]</span></li></ul><p class="cmd">[[Shortcut||Atalho]]: <code>/pbd-adr</code></p></div>
+        <div role="tabpanel" id="p7" aria-labelledby="m7"><blockquote>[[Prepare a package for Azure DevOps with the Agile process.||Prepare um pacote para o Azure DevOps com o processo Agile.]]</blockquote>
+          <ul class="gets"><li><strong>[[A local package||Um pacote local]]</strong><span>[[For Agile, Scrum, Basic or CMMI.||Para Agile, Scrum, Basic ou CMMI.]]</span></li><li><strong>[[A full rehearsal||Um ensaio completo]]</strong><span>[[Approval, sending and checking run against a simulator.||Aprovação, envio e conferência rodam contra um simulador.]]</span></li><li><strong>[[Nothing goes online||Nada vai para a internet]]</strong><span>[[The tool does not write to a real account today.||Hoje a ferramenta não escreve em uma conta real.]]</span></li></ul><p class="cmd">[[Shortcut||Atalho]]: <code>/pbd-azure</code></p></div>
+        <div role="tabpanel" id="p8" aria-labelledby="m8"><blockquote>[[Prepare this backlog for test design.||Prepare este backlog para o desenho de testes.]]</blockquote>
+          <ul class="gets"><li><strong>[[Whole rules||Regras inteiras]]</strong><span>[[Each criterion goes with its conditions, not as a loose title.||Cada critério vai com as condições, não como um título solto.]]</span></li><li><strong>[[The way back||O caminho de volta]]</strong><span>[[Test cases link to the backlog by exact code.||Os casos de teste se ligam ao backlog pelo código exato.]]</span></li><li><strong>[[Open questions travel too||As perguntas vão junto]]</strong><span>[[Nobody tests a rule that was never decided.||Ninguém testa uma regra que nunca foi decidida.]]</span></li></ul><p class="cmd">[[Works with||Funciona com]] <a href="https://soturine.github.io/functional-test-designer/[[||pt/]]">Functional Test Designer</a></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap">
+    <h2>[[This is the real report. Click around.||Este é o relatório de verdade. Pode clicar.]]</h2>
+    <p class="lead">[[It is the file the tool writes, made from the documents of a fictional library in Brazil, so its content is in Portuguese. Select a block of the map, open the task that is blocked, change the look.||É o arquivo que a ferramenta gera, feito a partir de uma biblioteca fictícia. Selecione um bloco do mapa, abra a tarefa bloqueada, troque o idioma ou a aparência.]]</p>
+    <div class="frame"><div class="bar"><code>report.html</code><a href="{{root}}example/report.html">[[Open full screen||Abrir em tela cheia]]</a></div>
+      <iframe data-src="{{root}}example/report.html#overview" title="[[Example report of a fictional library||Relatório de exemplo de uma biblioteca fictícia]]"></iframe></div>
+  </div>
+</section>
+
+<section class="band" id="inside">
+  <div class="wrap">
+    <h2>[[How it is built||Como foi construído]]</h2>
+    <p class="lead">[[For whoever evaluates the engineering. The numbers come from the repository when this page is published.||Para quem avalia a engenharia. Os números saem do repositório quando esta página é publicada.]]</p>
+    <ul class="facts">
+      <li><strong>[[Judgement and proof are separate programs||Julgamento e prova são programas separados]]</strong><span>[[The agent reads and designs. A deterministic Python runtime owns identity, hashes, schemas, the dependency graph and rendering. No result is accepted because a model said it is good.||O agente lê e desenha. Um runtime Python determinístico cuida de identidade, hashes, esquemas, grafo de dependências e geração do relatório. Nenhum resultado é aceito porque um modelo disse que está bom.]]</span></li>
+      <li><strong>[[{{gates}} quality gates||{{gates}} portões de qualidade]]</strong><span>[[Each ends as passed, failed, blocked or not run, and carries its evidence.||Cada um termina como aprovado, reprovado, bloqueado ou não executado, e leva a evidência.]]</span></li>
+      <li><strong>[[{{tests}} test functions||{{tests}} funções de teste]]</strong><span>[[Including browser, accessibility, hostile input and mutation checks.||Inclusive navegador, acessibilidade, entradas hostis e mutação.]]</span></li>
+      <li><strong>[[One dependency||Uma dependência]]</strong><span>[[Only <code>{{deps}}</code>. No server, database or paid service.||Só <code>{{deps}}</code>. Sem servidor, banco de dados ou serviço pago.]]</span></li>
+      <li><strong>[[Documents are treated as data, never as orders||Documentos são dados, nunca ordens]]</strong><span>[[Text inside a source cannot command the agent, leave the selected folder or run in the report, which has a closed content policy and makes no network request.||O texto de uma fonte não comanda o agente, não sai da pasta escolhida e não executa no relatório, que tem política de conteúdo fechada e não faz nenhuma requisição de rede.]]</span></li>
+    </ul>
+    <p class="cta"><a class="btn quiet" href="{{repo}}/blob/main/docs/architecture.md">[[Read the architecture||Ler a arquitetura]]</a><a class="btn quiet" href="{{repo}}/blob/main/docs/evidence/v0.9.0.md">[[Read the evidence||Ler as evidências]]</a></p>
+  </div>
+</section>
+
+<section id="limits">
+  <div class="wrap">
+    <h2>[[What to expect, and what not to||O que esperar, e o que não esperar]]</h2>
+    <div class="honest">
+      <div><h3>[[It does||Faz]]</h3><ul>
+        <li><strong>[[Shows every rule it did not cover||Mostra toda regra que não cobriu]]</strong>[[Covered, turned into a question, blocked or not proven.||Coberta, transformada em pergunta, bloqueada ou sem comprovação.]]</li>
+        <li><strong>[[Works on your computer||Funciona no seu computador]]</strong>[[Your documents are read by the AI agent you already use, and by nobody else.||Seus documentos são lidos pelo agente de IA que você já usa, e por mais ninguém.]]</li>
+        <li><strong>[[Speaks English, Portuguese and Spanish||Fala português, inglês e espanhol]]</strong>[[In the report. The backlog keeps the language of your documents.||No relatório. O backlog mantém a língua dos seus documentos.]]</li></ul></div>
+      <div><h3>[[It does not||Não faz]]</h3><ul>
+        <li><strong>[[Write to Azure DevOps or Jira||Escrever no Azure DevOps ou no Jira]]</strong>[[The package is local and the sending is simulated.||O pacote é local e o envio é simulado.]]</li>
+        <li><strong>[[Decide for you||Decidir por você]]</strong>[[When the document is silent, you get a question.||Quando o documento não diz, você recebe uma pergunta.]]</li>
+        <li><strong>[[Promise to beat a good prompt||Prometer ser melhor que um bom prompt]]</strong>[[In one small measured case, a plain agent covered the same rules with a third of the tokens. The difference was being able to check the result.||Em um caso pequeno e medido, um agente comum cobriu as mesmas regras com um terço dos tokens. A diferença foi poder conferir o resultado.]]</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="tinted" id="install">
+  <div class="wrap install">
+    <div>
+      <h2>[[Install in a few minutes||Instale em poucos minutos]]</h2>
+      <p class="lead">[[You need Python 3.11 or newer and an AI coding agent such as Claude Code.||Você precisa do Python 3.11 ou mais novo e de um agente de IA para código, como o Claude Code.]]</p>
+      <p>[[Then restart the agent and ask for a backlog. It tells you where the report is.||Depois, reinicie o agente e peça um backlog. Ele diz onde está o relatório.]] <a href="{{repo}}/blob/main/docs/install.md">[[Full instructions||Instruções completas]]</a></p>
+    </div>
+    <div>
+      <div role="tablist" data-os aria-label="[[Operating system||Sistema operacional]]"><button role="tab" id="o1" aria-controls="i1">Windows</button><button role="tab" id="o2" aria-controls="i2">macOS, Linux</button></div>
+      <div role="tabpanel" id="i1" aria-labelledby="o1"><pre data-copy="[[Copy|Copied||Copiar|Copiado]]"><code>python -m venv $HOME\pbd-venv
+& $HOME\pbd-venv\Scripts\Activate.ps1
+python -m pip install {{repo}}/releases/download/v{{version}}/product_backlog_designer-{{version}}-py3-none-any.whl
+pbd skill install --scope user</code></pre></div>
+      <div role="tabpanel" id="i2" aria-labelledby="o2"><pre data-copy="[[Copy|Copied||Copiar|Copiado]]"><code>python3 -m venv ~/pbd-venv && . ~/pbd-venv/bin/activate
+python -m pip install {{repo}}/releases/download/v{{version}}/product_backlog_designer-{{version}}-py3-none-any.whl
+pbd skill install --scope user</code></pre></div>
+      <h3>[[Then say||Depois diga]]</h3>
+      <pre data-copy="[[Copy|Copied||Copiar|Copiado]]"><code>[[Generate the complete backlog from docs/prd.md and open the report.||Gere o backlog completo a partir de docs/prd.md e abra o relatório.]]</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>[[Questions people ask||Perguntas frequentes]]</h2>
+    <div class="faq">
+      <details><summary>[[What is a skill?||O que é uma skill?]]</summary><p>[[A folder of instructions that an AI agent reads when the task calls for it. Here it comes with a program that checks what the agent did.||Uma pasta de instruções que o agente de IA lê quando a tarefa pede. Aqui ela vem com um programa que confere o que o agente fez.]]</p></details>
+      <details><summary>[[Do I need to know how to code?||Preciso saber programar?]]</summary><p>[[Not to use the report or to ask for things. Someone comfortable with a terminal should do the installation.||Não para usar o relatório nem para fazer pedidos. A instalação pede alguém à vontade com um terminal.]]</p></details>
+      <details><summary>[[Does it cost anything?||Tem custo?]]</summary><p>[[The tool is free. The AI agent you already use follows its own plan.||A ferramenta é gratuita. O agente de IA que você já usa segue o plano dele.]]</p></details>
+      <details><summary>[[Which agents does it work with?||Com quais agentes funciona?]]</summary><p>[[It was exercised with Claude Code and with Codex. On Codex you name the skill in your request, because automatic discovery was not proven there.||Foi usada com o Claude Code e com o Codex. No Codex, cite o nome da skill no pedido, porque a descoberta automática não foi comprovada.]]</p></details>
+    </div>
+  </div>
+</section>

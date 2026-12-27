@@ -1,0 +1,23 @@
+{
+  "values": {
+    "key": "pbd",
+    "name": "Product Backlog Designer",
+    "url": "https://soturine.github.io/product-backlog-designer/",
+    "repo": "https://github.com/Soturine/product-backlog-designer",
+    "title_en": "Product Backlog Designer: from a document to a backlog you can trace",
+    "title_pt": "Product Backlog Designer: do documento a um backlog que dá para rastrear",
+    "about_en": "An open source skill for AI coding agents. It turns requirement documents into epics, stories and tasks where every item points to the sentence it came from.",
+    "about_pt": "Uma skill de código aberto para agentes de IA. Transforma documentos de requisitos em épicos, histórias e tarefas em que cada item aponta para a frase que o originou."
+  },
+  "facts": {
+    "version": {"files": ["src/pbd/__init__.py"], "find": "^__version__ = \"([^\"]+)\""},
+    "tests": {"files": ["tests/**/*.py"], "find": "^\\s*def test_", "count": true},
+    "gates": {"files": ["docs/quality-gates.md"], "find": "^\\|\\s*G\\d\\d", "count": true},
+    "deps": {"files": ["pyproject.toml"], "find": "^dependencies = \\[\"(\\w+)[^\"]*\"\\]"}
+  },
+  "copy": {
+    "examples/reports/readiness/report.html": "example/report.html",
+    "examples/reports/plan/plan-report.html": "example/plan.html",
+    "examples/reports/audit/report.html": "example/audit.html"
+  }
+}

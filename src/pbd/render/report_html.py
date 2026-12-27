@@ -438,6 +438,46 @@ def _gate_explain_key(r: R, g: dict[str, Any]) -> str:
 
 
 # ------------------------------------------------------------------------------------ overview
+MAX_GROW = 40  # flex-grow classes in report.css (.w1 to .w40)
+
+
+def _backlog_map(r: R, backlog: dict[str, Any]) -> str:
+    """The whole backlog as nested blocks: each block is as wide as the work inside it.
+
+    A pointer shortcut only, hidden from assistive technology: the Backlog view has the same
+    items as a named, filterable tree.
+    """
+    items = backlog["items"]
+    ids = {i["id"] for i in items}
+    children: dict[str | None, list[dict[str, Any]]] = {}
+    for item in items:
+        parent = item["parent"] if item["parent"] in ids else None
+        children.setdefault(parent, []).append(item)
+
+    def block(item: dict[str, Any], seen: frozenset[str]) -> tuple[str, int]:
+        kids = [] if item["id"] in seen else children.get(item["id"], [])
+        inner = [block(k, seen | {item["id"]}) for k in kids]
+        width = max(1, sum(w for _, w in inner))
+        tone = READY_MAP.get(_ready_code(item), "plan") if item["type"] in BUILDABLE else "group"
+        below = f'<div class="kids">{"".join(h for h, _ in inner)}</div>' if inner else ""
+        return (
+            f'<div class="node w{min(width, MAX_GROW)}"><a tabindex="-1" class="{tone} is-{_e(item["type"])}" '
+            f'href="#item-{_e(item["id"])}" title="{_e(item["title"])}"><span>{_e(item["title"])}</span></a>{below}</div>',
+            width,
+        )
+
+    roots = "".join(block(i, frozenset())[0] for i in children.get(None, []))
+    if not roots:
+        return ""
+    return (
+        f'<div class="bmap" aria-hidden="true" lang="{_e(backlog["language"])}">{roots}</div>'
+        f"{r.T('ov.map', tag='p', cls='hint')}"
+    )
+
+
+READY_MAP = {"ready": "ready", "partial": "partial", "blocked": "blocked", "deferred": "later"}
+
+
 def _overview(r: R, ctx: dict[str, Any], mode: str) -> str:
     backlog, metrics, gate_rows = ctx["backlog"], ctx["metrics"], ctx["gates"]["gates"]
     gates = {g["id"]: g for g in gate_rows}
@@ -445,8 +485,6 @@ def _overview(r: R, ctx: dict[str, Any], mode: str) -> str:
     src_phrase = {"i18n": "ov.sources", "p": {"n": n_src}}
     headline = r.T(
         f"ov.headline.{mode if mode in ('audit',) else 'generate'}",
-        tag="p",
-        cls="headline",
         items=metrics["items"]["total"],
         criteria=metrics["criteria"]["total"],
         sources=src_phrase,
@@ -484,17 +522,19 @@ def _overview(r: R, ctx: dict[str, Any], mode: str) -> str:
     readiness = f'<section class="block"><h3>{r.T("ov.readiness")}</h3><div class="ready">{"".join(ready_rows)}</div></section>'
     # development readiness of buildable work (declared by the designer, checked by the reviewer)
     buildable = [i for i in backlog["items"] if i["type"] in BUILDABLE]
+    dev_ready = answer = ""
     if any(i.get("readiness") for i in buildable):
         rc = Counter(_ready_code(i) for i in buildable)
+        answer = r.T("ov.hero.ready", n=rc["ready"], total=len(buildable))
         cells = "".join(
             f'<a href="#backlog" data-goto="backlog|f-readiness|{code}">{r.pill("readiness", code)}'
             f"<strong>{_frac(rc[code], len(buildable))}</strong></a>"
             for code in READINESS_ORDER
             if rc[code]
         )
-        readiness += (
-            f'<section class="block"><h3>{r.T("ov.dev_ready")}</h3><div class="panel pad">'
-            f'{r.T("ov.dev_ready.d", tag="p", cls="d", n=len(buildable))}<div class="rdy-grid">{cells}</div></div></section>'
+        dev_ready = (
+            f'<section class="block dev"><h3>{r.T("ov.dev_ready")}</h3><div class="rdy-grid">{cells}</div>'
+            f"{r.T('ov.dev_ready.d', tag='p', cls='d', n=len(buildable))}</section>"
         )
     blocked_by_q: dict[str, list[dict[str, Any]]] = {}
     for i in backlog["items"]:
@@ -619,11 +659,14 @@ def _overview(r: R, ctx: dict[str, Any], mode: str) -> str:
         + "</div>"
     )
     body = (
-        f'{headline}<p class="state">{state}</p>{audit_note}'
+        f'<div class="hero"><h2 id="h-overview"><span>{headline}</span> <span>{answer}</span></h2>'
+        f"{r.T('ov.lead', tag='p', cls='lead')}</div>{audit_note}{_backlog_map(r, backlog)}"
+        f'<div class="ov-grid"><div class="stack">{dec_html}</div><div class="stack">{dev_ready}</div></div>'
+        f'<details class="checks"><summary><h3>{r.T("ov.checks")}</h3><span class="state">{state}</span></summary>'
         f'<div class="ov-grid"><div class="stack">{readiness}{metric_html}</div>'
-        f'<div class="stack">{dec_html}{charts}{unp_html}</div></div>'
+        f'<div class="stack">{charts}{unp_html}</div></div></details>'
     )
-    return _view("overview", r, "nav.overview", None, body)
+    return f'<section class="view" id="overview" aria-labelledby="h-overview">{body}</section>'
 
 
 # ------------------------------------------------------------------------------------ explorer
