@@ -145,6 +145,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             "mode": state.manifest["mode"],
             "status": state.manifest["status"],
             "stages": state.manifest["stages"],
+            "timeline": state.timeline(),
             "manifest": str(state.manifest_path),
         }
     )
@@ -211,11 +212,14 @@ def cmd_submit(args: argparse.Namespace) -> int:
         "review": submit_review,
         "comparison": submit_comparison,
     }
+    run = None
     try:
         run = current(_out_root(args), args.run_id)
         payload = load_json_file(Path(args.file))
         result = handlers[args.stage](run, payload)
     except RunError as exc:
+        if run is not None:
+            run.state.journal.append("submission_rejected", {"stage": args.stage, "errors": len(exc.errors)})
         _emit({"accepted": False, "errors": exc.errors})
         return EXIT_INVALID
     except (OSError, ValueError, CanonicalError) as exc:

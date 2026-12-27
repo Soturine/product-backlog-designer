@@ -201,3 +201,29 @@ class RunState:
         )
         self.save()
         return invalidated
+
+    # ----- timeline ----------------------------------------------------
+    def timeline(self) -> dict[str, Any]:
+        """What happened and when, from the journal. ``since_previous_s`` is wall-clock time between two
+        recorded events: it includes waiting and is not the active time of an agent. Events recorded
+        before the journal had a time stay without one."""
+        previous: datetime | None = None
+        rows: list[dict[str, Any]] = []
+        rejected: dict[str, int] = {}
+        for entry in self.journal.entries():
+            payload = entry["payload"]
+            row: dict[str, Any] = {"event": entry["event"], "at": entry.get("at")}
+            row |= {k: payload[k] for k in ("stage", "source_id", "errors") if k in payload}
+            moment = datetime.fromisoformat(entry["at"]) if entry.get("at") else None
+            row["since_previous_s"] = (
+                round((moment - previous).total_seconds(), 1) if moment and previous else None
+            )
+            if entry["event"] == "submission_rejected":
+                rejected[payload["stage"]] = rejected.get(payload["stage"], 0) + 1
+            previous = moment
+            rows.append(row)
+        return {
+            "events": rows,
+            "rejected_submissions": rejected,
+            "cost": "unknown: the runtime does not see the agent's tokens or active time",
+        }

@@ -110,8 +110,9 @@ def _pdf_text(value: str) -> str:
     return "".join(out)
 
 
-def make_pdf(path: Path, pages: list[list[str] | None]) -> None:
-    """Minimal PDF with a real text layer. A page given as None contains only vector shapes (no text)."""
+def make_pdf(path: Path, pages: list[list[str] | None], drawings: dict[int, str] | None = None) -> None:
+    """Minimal PDF with a real text layer. A page given as None contains only vector shapes (no text).
+    ``drawings`` adds raw drawing operators to a page (by index)."""
     objects: list[bytes] = []
     kids = []
     font_id = 3
@@ -126,7 +127,7 @@ def make_pdf(path: Path, pages: list[list[str] | None]) -> None:
             for line in lines:
                 ops.append(f"({_pdf_text(line)}) Tj T*")
             ops.append("ET")
-            stream = "\n".join(ops)
+            stream = "\n".join([*ops, (drawings or {}).get(index, "")]).rstrip()
         data = stream.encode("latin-1")
         objects.append(
             (

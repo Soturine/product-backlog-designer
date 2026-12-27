@@ -15,6 +15,7 @@ Duplication · ambiguity (vague adjectives, missing thresholds) · underspecific
 - Confirmed behavior that resolves an ambiguity the sources leave open is an `unsupported_assumption` finding, even if plausible.
 - An effective obligation represented only in an Epic/Feature (see `signals.claims_only_in_containers` in `output/checks.json` after finalize, or check it yourself) is PARTIALLY_COVERED unless a criterion, verifiable rule or task carries it.
 - Work on a superseded mechanism without implementation evidence of that mechanism is a finding.
+- For an API, service or event: a criterion that only checks a response, or an invented path, code, role or limit, is a finding; so is the contract or the current code taken as a business rule against an approved requirement.
 - Values stated by the sources (priorities, estimates) missing from the fields are a gap.
 
 ## Audit mode

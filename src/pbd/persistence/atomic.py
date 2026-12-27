@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import os
 import tempfile
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -80,7 +81,8 @@ class Journal:
     def append(self, event: str, payload: dict[str, Any]) -> dict[str, Any]:
         head = self.verify()
         seq = len(self.entries())
-        body = {"seq": seq, "prev": head, "event": event, "payload": payload}
+        at = datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        body = {"seq": seq, "prev": head, "at": at, "event": event, "payload": payload}
         entry = {**body, "entry_digest": digest(body)}
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.path.open("ab") as handle:

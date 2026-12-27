@@ -292,6 +292,30 @@ def _xlsx(data: bytes) -> Extraction:
 
 
 # ----------------------------------------------------------------------------- pdf
+def _has_vector_figure(page: Any) -> bool:
+    """True when the page paints curves or slanted lines: a drawing, not the borders of a table.
+
+    A page can have a full text layer and still carry a flowchart made of vector shapes; the absence
+    of an embedded image proves nothing (CQ-14). Boxes and straight rules alone are not reported.
+    """
+    content = page.get_contents()
+    point: tuple[float, float] | None = None
+    figure = False
+    for operands, operator in getattr(content, "operations", []):
+        if operator in (b"c", b"v", b"y"):
+            figure = True
+        elif operator in (b"m", b"l"):
+            new = (float(operands[0]), float(operands[1]))
+            if operator == b"l" and point and abs(new[0] - point[0]) > 1 and abs(new[1] - point[1]) > 1:
+                figure = True
+            point = new
+        elif operator in (b"n",):  # a clipping path is not painted
+            figure = False
+        elif figure and operator in (b"S", b"s", b"f", b"F", b"f*", b"B", b"B*", b"b", b"b*"):
+            return True
+    return False
+
+
 def _pdf(data: bytes) -> Extraction:
     try:
         from pypdf import PdfReader
@@ -332,6 +356,11 @@ def _pdf(data: bytes) -> Extraction:
                 gaps.append(f"page {number}: no extractable text layer (scanned or image)")
             if "/XObject" in str(page.get("/Resources", {})):
                 gaps.append(f"page {number}: contains images not interpreted")
+            try:
+                if _has_vector_figure(page):
+                    gaps.append(f"page {number}: contains a vector drawing not interpreted")
+            except Exception:
+                gaps.append(f"page {number}: its drawings could not be checked")
             lines.extend(page_lines)
             pages.append([number, start, len(lines)])
     except ExtractionError:

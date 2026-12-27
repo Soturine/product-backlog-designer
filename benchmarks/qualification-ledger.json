@@ -304,9 +304,12 @@
    "severity": "low",
    "issue": "Maintainability drivers: compute_gates (96 decision paths) and _team_plan (95) are refactoring candidates (INFO hypotheses, no defect).",
    "evidence": "docs/evidence/v0.9.0.md",
-   "resolution": "Not refactored in v0.9.0: compute_gates and _team_plan are covered by the targeted mutant catalogue and fixtures, and a refactor was judged a release-stability risk for no behavior gain. Kept as explicit debt.",
-   "tests": [],
-   "state": "deferred_final_qualification"
+   "resolution": "compute_gates was split into one function per gate, with the same output: 33,285 random evidence sets (every status each gate can reach) gave identical reports before and after, and the mutant catalogue still applies. _team_plan is still one large function and keeps this item open.",
+   "tests": [
+    "tests/pipeline/test_review_finalize.py",
+    "tests/unit/test_mutation_catalog.py"
+   ],
+   "state": "open"
   }
  ]
 }
