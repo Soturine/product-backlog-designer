@@ -305,3 +305,34 @@ def test_partial_item_cites_the_question_that_blocks_part_of_it(read_run: Run) -
     assert _errors(read_run, p) == []
     items["US1"]["readiness"]["status"] = "ready"
     assert any("declared ready but blocked" in e for e in _errors(read_run, p))
+
+
+def test_a_story_waiting_for_an_answer_needs_no_invented_criteria(tmp_path: Path) -> None:
+    """Interoperability run of 2026-12-27: G06 failed a story that was correctly blocked."""
+    from tests.pipeline import library_fixture as lib
+
+    def gate(folder: str, readiness: dict[str, Any]) -> dict[str, Any]:
+        ws = lib.make_workspace(tmp_path / folder)
+        run = start(tmp_path / folder / "out", ws, [("prd.md", "functional")], normalize_request())
+        lib.read_all(run)
+        submit_claims(run, lib.claims_payload(run))
+        design = lib.design_payload()
+        story = next(i for i in design["items"] if i["key"] == "US3")
+        extra = {**story, "key": "US9", "title": "Imprimir o recibo no quiosque", "readiness": readiness}
+        design["items"].append(extra)
+        question = next(q for q in design["questions"] if q["blocking"])
+        if readiness["status"] == "blocked":
+            question["affects"].append("US9")
+        submit_design(run, design)
+        review = lib.review_payload(run)
+        judged = next(i for i in review["items"] if i["key"] == "US3")
+        review["items"].append({**judged, "key": "US9"})
+        submit_review(run, review)
+        finalize(run)
+        return next(g for g in run.read("output/gates.json")["gates"] if g["id"] == "G06")
+
+    key = next(q["key"] for q in lib.design_payload()["questions"] if q["blocking"])
+    waits = {"status": "blocked", "rationale": "x", "blocked_by": [{"ref": key, "rationale": "y"}]}
+    waiting = gate("a", waits)
+    assert waiting["status"] == "PASS" and "after the open question" in waiting["reason"]
+    assert gate("b", {"status": "ready", "rationale": "x"})["status"] == "FAIL"

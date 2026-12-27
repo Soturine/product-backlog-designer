@@ -22,6 +22,7 @@
 - Text around a list or table in acceptance HTML is no longer dropped, and `<` / `>` in plain text are not mistaken for HTML.
 - **FTD handoff 1.2 (additive):** each criterion carries its exceptions and verification approach, each item its readiness and any reviewer dispute, and a seed holds the whole rule (text, condition, trigger, outcomes and exceptions) instead of only its text.
 - **The tracker text explains itself.** In the local Azure DevOps package, work that cannot start says so in the language of the backlog: blocked, partial, deferred or disputed, why, and which open question holds it.
+- **A story waiting for an answer needs no criteria yet.** G06 failed a story that was correctly blocked by an open question, which pushed towards inventing a result. Such stories are now named in the reason of the gate; a story declared ready still needs criteria.
 - **Replaced work is not sent as new.** After a decision replaced a story, the Azure package still carried it, with its criteria. It now stays out and is listed, so it can be closed by hand if it was already published. The items table of CSV and XLSX has a new last column, `in_scope`.
 - **A drawing beside text is noticed.** A PDF page with a flowchart made of lines and curves was treated as fully read because it had no image. It is now a gap that the reader must look at; table borders are not.
 - `pbd run status` shows a timeline: when each stage ended, the time since the previous event and how many submissions were refused. Token cost stays unknown.

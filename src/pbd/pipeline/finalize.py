@@ -179,6 +179,15 @@ def _checks(
     inactive = inactive_work(
         {i["id"]: i for i in backlog["items"]}, {c["id"]: c for c in backlog["criteria"]}
     )
+    # A story that waits for the answer to an open question has no expected result to write yet:
+    # demanding criteria from it would demand an invention. Its readiness is judged in G08.
+    open_questions = {q["id"] for q in backlog["questions"] if q["status"] == "open"}
+    waiting = {
+        i["id"]
+        for i in backlog["items"]
+        if (i.get("readiness") or {}).get("status") == "blocked"
+        and any(b["ref"] in open_questions for b in i["readiness"].get("blocked_by", []))
+    }
     crit_parents = {c["parent"] for c in backlog["criteria"] if c["id"] not in inactive}
     no_criteria = (
         [
@@ -239,7 +248,8 @@ def _checks(
         },
         "G03": hierarchy,
         "G04": trace,
-        "G06_stories_without_criteria": no_criteria,
+        "G06_stories_without_criteria": [i for i in no_criteria if i not in waiting],
+        "G06_stories_waiting_for_an_answer": [i for i in no_criteria if i in waiting],
         "G08": deps,
         "G11": integrity,
         "G15": change,

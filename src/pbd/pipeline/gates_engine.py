@@ -246,7 +246,9 @@ def _g06(c: _Case) -> None:
                 [det, rev],
             )
         else:
-            c.put("G06", "PASS", f"{len(rev_crits)} criteria reviewed individually", [det, rev])
+            waiting = checks.get("G06_stories_waiting_for_an_answer") or []
+            later = f"; written after the open question is answered: {waiting}" if waiting else ""
+            c.put("G06", "PASS", f"{len(rev_crits)} criteria reviewed individually{later}", [det, rev])
     else:
         c.put("G06", "NOT_APPLICABLE", "acceptance criteria not requested")
 
