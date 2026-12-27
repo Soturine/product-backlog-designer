@@ -378,7 +378,9 @@ def finalize(run: Run) -> dict[str, Any]:
         return finalize_comparison(run)
     require_stage(run, "independent_review")
     if run.stage_status("render") == "complete":
-        raise RunError("run already finalized; use pbd render to re-render")
+        raise RunError(
+            "run already finalized: its files are in output/ and stay as they are; start a new run to change them"
+        )
     request = run.request()
     profile = load_profile(request.get("profile_ref") or request["profile"])
     title = request.get("title") or "Product Backlog"
