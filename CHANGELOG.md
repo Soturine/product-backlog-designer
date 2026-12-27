@@ -22,6 +22,7 @@
 - Text around a list or table in acceptance HTML is no longer dropped, and `<` / `>` in plain text are not mistaken for HTML.
 - **FTD handoff 1.2 (additive):** each criterion carries its exceptions and verification approach, each item its readiness and any reviewer dispute, and a seed holds the whole rule (text, condition, trigger, outcomes and exceptions) instead of only its text.
 - **The report opens with the answer.** The first screen says in plain words what was produced and how much of it can be built now, draws the whole backlog as a map of clickable blocks (goals on top, work below, coloured by readiness) and shows what waits for a decision. Gates, metrics and charts stay in a folded "Quality checks" section with their result visible. New palette, larger text, the same offline single file.
+- **Site:** a bilingual page (English and Portuguese, light and dark) with a live example report, published from `main` on every change; `AGENTS.md` says when to update it.
 
 ## [0.9.0] — 2026-11-26
 

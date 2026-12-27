@@ -1,24 +1,24 @@
 # Biblioteca do bairro
 
-Run `PBD-RUN-HSVQHSCENCZR` · backlog digest `sha256:23542e1c75951d10fe9ad9f9b84cd1dda13fa5fb419db517ae32413fee8181a2`
+Run `PBD-RUN-7DK5CNBVWCJY` · backlog digest `sha256:dce23252f7100d03bd88b0da9f5a09c4aaff3ab557cbd350c8c172e6255a1e38`
 
 > Synthetic content.
 
-## [epic] Empréstimos da biblioteca do bairro `PBD-EPIC-3FGPHYTK62FM`
+## [epic] Empréstimos da biblioteca do bairro `PBD-EPIC-0VHWEQY6ZKTG`
 
 Objetivo: Leitores emprestam, renovam e acompanham livros.
 Fora do escopo
 Multas por atraso
 
-Trace: PBD-CLM-9V2WKQYH0NT2 (prd.md:4); PBD-CLM-XYDQANYXQ9BN (prd.md:5); PBD-CLM-MBX17P10MWFA (prd.md:6); PBD-CLM-6XJFTDRB9QJZ (prd.md:7); PBD-CLM-6R9PYW1M9M2Y (prd.md:9); PBD-CLM-CBDAZPBS24M7 (prd.md:10); PBD-CLM-FMQQ7ZCQQXF9 (prd.md:12)
+Trace: PBD-CLM-ZRJ6KTHDRJV2 (prd.md:4); PBD-CLM-9V10DTS88H75 (prd.md:5); PBD-CLM-JE2VYFG3AKMN (prd.md:6); PBD-CLM-1WZSH049VK0E (prd.md:7); PBD-CLM-A1M4JA0SDH9Z (prd.md:9); PBD-CLM-MDMDGW9T77YW (prd.md:10); PBD-CLM-TC13AWGDPTQE (prd.md:12)
 
-### [feature] Empréstimo e renovação `PBD-FEAT-3KJFH8MDGSGT`
+### [feature] Empréstimo e renovação `PBD-FEAT-W0R8AHXMN0H5`
 
 Capacidade: Emprestar, renovar e consultar empréstimos no balcão.
 
-Trace: PBD-CLM-9V2WKQYH0NT2 (prd.md:4); PBD-CLM-XYDQANYXQ9BN (prd.md:5); PBD-CLM-MBX17P10MWFA (prd.md:6); PBD-CLM-6XJFTDRB9QJZ (prd.md:7)
+Trace: PBD-CLM-ZRJ6KTHDRJV2 (prd.md:4); PBD-CLM-9V10DTS88H75 (prd.md:5); PBD-CLM-JE2VYFG3AKMN (prd.md:6); PBD-CLM-1WZSH049VK0E (prd.md:7)
 
-#### [story] Emprestar livros no balcão `PBD-STORY-QW4WQMTRD4JH`
+#### [story] Emprestar livros no balcão `PBD-STORY-77EJS956XZZ5`
 
 Eu como leitor, gostaria que o sistema registrasse o empréstimo com a data de devolução, para levar os livros para casa.
 
@@ -27,23 +27,23 @@ Eu como leitor, gostaria que o sistema registrasse o empréstimo com a data de d
 - **CA-01** um leitor com 3 empréstimos ativos, ele tenta emprestar outro livro: o empréstimo é recusado
 - **CA-02** um empréstimo registrado hoje, o sistema calcula a devolução: a devolução fica em 14 dias
 
-Trace: PBD-CLM-9V2WKQYH0NT2 (prd.md:4); PBD-CLM-XYDQANYXQ9BN (prd.md:5)
+Trace: PBD-CLM-ZRJ6KTHDRJV2 (prd.md:4); PBD-CLM-9V10DTS88H75 (prd.md:5)
 
-##### [task] Validar o limite de empréstimos ativos `PBD-TASK-JX5KCP620J44`
+##### [task] Validar o limite de empréstimos ativos `PBD-TASK-4BA1PBR0AJPW`
 
 Objetivo: Recusar um quarto empréstimo ativo.
 Verificação: Teste com leitor que já tem 3 empréstimos.
 
-Trace: PBD-CLM-9V2WKQYH0NT2 (prd.md:4)
+Trace: PBD-CLM-ZRJ6KTHDRJV2 (prd.md:4)
 
-##### [task] Registrar o empréstimo com devolução em 14 dias `PBD-TASK-B0ANKVG5C1VP`
+##### [task] Registrar o empréstimo com devolução em 14 dias `PBD-TASK-ETX4GRS23CZ2`
 
 Objetivo: Calcular a data de devolução.
 Verificação: Teste da data calculada.
 
-Trace: PBD-CLM-XYDQANYXQ9BN (prd.md:5)
+Trace: PBD-CLM-9V10DTS88H75 (prd.md:5)
 
-#### [story] Renovar um empréstimo `PBD-STORY-ASH57BMNPKWA`
+#### [story] Renovar um empréstimo `PBD-STORY-NE63V3TNDF92`
 
 Eu como leitor, gostaria que o sistema renovasse meu empréstimo uma vez, para ficar mais tempo com o livro.
 
@@ -52,16 +52,16 @@ Eu como leitor, gostaria que o sistema renovasse meu empréstimo uma vez, para f
 - **CA-01** um empréstimo sem reserva e sem renovação, o leitor pede a renovação: o empréstimo é renovado
 - **CA-02** um empréstimo já renovado, o leitor pede outra renovação: a renovação é recusada
 
-Trace: PBD-CLM-MBX17P10MWFA (prd.md:6)
+Trace: PBD-CLM-JE2VYFG3AKMN (prd.md:6)
 
-##### [task] Renovar uma vez quando não houver reserva `PBD-TASK-RFXZHP2R503C`
+##### [task] Renovar uma vez quando não houver reserva `PBD-TASK-1EXDYH9E2QCR`
 
 Objetivo: Permitir uma renovação e recusar livro reservado.
 Verificação: Testes de segunda renovação e de livro reservado.
 
-Trace: PBD-CLM-MBX17P10MWFA (prd.md:6)
+Trace: PBD-CLM-JE2VYFG3AKMN (prd.md:6)
 
-#### [story] Ver meus empréstimos `PBD-STORY-EGK55E5ZWD5S`
+#### [story] Ver meus empréstimos `PBD-STORY-0JQR1WZ71DDF`
 
 Eu como leitor, gostaria que o sistema mostrasse meus empréstimos e as datas, para devolver no prazo.
 
@@ -69,22 +69,22 @@ Eu como leitor, gostaria que o sistema mostrasse meus empréstimos e as datas, p
 
 - **CA-01** A lista mostra cada livro emprestado com sua data de devolução. → livros e datas listados
 
-Trace: PBD-CLM-6XJFTDRB9QJZ (prd.md:7)
+Trace: PBD-CLM-1WZSH049VK0E (prd.md:7)
 
-##### [task] Listar empréstimos com as datas de devolução `PBD-TASK-4WE68FKGRBHH`
+##### [task] Listar empréstimos com as datas de devolução `PBD-TASK-8DW28H9W4SKE`
 
 Objetivo: Consultar empréstimos ativos do leitor.
 Verificação: Teste com dois empréstimos ativos.
 
-Trace: PBD-CLM-6XJFTDRB9QJZ (prd.md:7)
+Trace: PBD-CLM-1WZSH049VK0E (prd.md:7)
 
-### [feature] Quiosque de autoatendimento `PBD-FEAT-GA56TE29EJ76`
+### [feature] Quiosque de autoatendimento `PBD-FEAT-ZFQ0RBY7T7YV`
 
 Capacidade: Emprestar sem atendente, lendo o cartão do leitor.
 
-Trace: PBD-CLM-6R9PYW1M9M2Y (prd.md:9); PBD-CLM-CBDAZPBS24M7 (prd.md:10)
+Trace: PBD-CLM-A1M4JA0SDH9Z (prd.md:9); PBD-CLM-MDMDGW9T77YW (prd.md:10)
 
-#### [story] Emprestar pelo quiosque `PBD-STORY-63DEJ31QATD7`
+#### [story] Emprestar pelo quiosque `PBD-STORY-E02QS0YHRJRX`
 
 Eu como leitor, gostaria que o quiosque registrasse o empréstimo ao ler meu cartão, para emprestar sem esperar atendimento.
 
@@ -92,36 +92,36 @@ Eu como leitor, gostaria que o quiosque registrasse o empréstimo ao ler meu car
 
 - **CA-01** um cartão de leitor válido no quiosque, o cartão é lido: o empréstimo é registrado para o leitor
 
-Trace: PBD-CLM-6R9PYW1M9M2Y (prd.md:9); PBD-CLM-CBDAZPBS24M7 (prd.md:10)
+Trace: PBD-CLM-A1M4JA0SDH9Z (prd.md:9); PBD-CLM-MDMDGW9T77YW (prd.md:10)
 
-##### [task] Integrar o driver do leitor de cartões `PBD-TASK-2E76NVQP1H8F`
+##### [task] Integrar o driver do leitor de cartões `PBD-TASK-YD45MEEVAN0T`
 
 Objetivo: Ler o cartão pelo driver do modelo escolhido.
 Verificação: Teste com o leitor físico escolhido.
 
-Trace: PBD-CLM-CBDAZPBS24M7 (prd.md:10)
+Trace: PBD-CLM-MDMDGW9T77YW (prd.md:10)
 
-##### [task] Fluxo do quiosque com leitura de cartão simulada `PBD-TASK-MB2W2QKYFA4E`
+##### [task] Fluxo do quiosque com leitura de cartão simulada `PBD-TASK-X8JR278E28MN`
 
 Objetivo: Construir o fluxo sobre um contrato simulado do leitor.
 Verificação: Teste do fluxo com o simulador de cartão.
 
-Trace: PBD-CLM-6R9PYW1M9M2Y (prd.md:9)
+Trace: PBD-CLM-A1M4JA0SDH9Z (prd.md:9)
 
-##### [spike] Comparar os modelos candidatos de leitor de cartões `PBD-SPIKE-HPTFZ88HYG0A`
+##### [spike] Comparar os modelos candidatos de leitor de cartões `PBD-SPIKE-2DSYHYJF8VBJ`
 
 Pergunta a responder: Quais modelos atendem ao quiosque e com que protocolo?
 Decisão esperada: Recomendação para a escolha do modelo.
 
-Trace: PBD-CLM-CBDAZPBS24M7 (prd.md:10)
+Trace: PBD-CLM-MDMDGW9T77YW (prd.md:10)
 
-### [feature] Avisos de vencimento `PBD-FEAT-GRXW4JWQA67M`
+### [feature] Avisos de vencimento `PBD-FEAT-NP52TAT44GV6`
 
 Capacidade: Avisar o leitor antes do vencimento.
 
-Trace: PBD-CLM-FMQQ7ZCQQXF9 (prd.md:12)
+Trace: PBD-CLM-TC13AWGDPTQE (prd.md:12)
 
-#### [story] Receber aviso antes do vencimento `PBD-STORY-TEPECW706H3D`
+#### [story] Receber aviso antes do vencimento `PBD-STORY-H53AYWABTG5M`
 
 Eu como leitor, gostaria que o sistema me avisasse antes do vencimento, para não atrasar a devolução.
 
@@ -129,14 +129,14 @@ Eu como leitor, gostaria que o sistema me avisasse antes do vencimento, para nã
 
 - **CA-01** O aviso chega antes do vencimento com a antecedência definida. → aviso enviado antes do vencimento
 
-Trace: PBD-CLM-FMQQ7ZCQQXF9 (prd.md:12)
+Trace: PBD-CLM-TC13AWGDPTQE (prd.md:12)
 
-##### [task] Agendar o aviso de vencimento `PBD-TASK-JQZG3H24RRTB`
+##### [task] Agendar o aviso de vencimento `PBD-TASK-BGRHZNAGV9HQ`
 
 Objetivo: Agendar o aviso com antecedência parametrizada.
 Verificação: Teste do agendamento com antecedência configurada.
 
-Trace: PBD-CLM-FMQQ7ZCQQXF9 (prd.md:12)
+Trace: PBD-CLM-TC13AWGDPTQE (prd.md:12)
 
 ## Questions
 

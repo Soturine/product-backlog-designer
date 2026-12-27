@@ -1,14 +1,27 @@
 # Product Backlog Designer (PBD)
 
-**From requirements to traceable, reviewable and actionable product backlogs.**
+**Every task shows the sentence it came from.** Give your AI agent the documents and get back a backlog of goals, stories and tasks, plus the questions the documents forgot to answer.
 
-![version 0.9.0](https://img.shields.io/badge/version-0.9.0-blue) ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![license Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green) ![trackers: local packages and mock only](https://img.shields.io/badge/trackers-local%20%2B%20mock%20only-lightgrey)
+### [Visit the site](https://soturine.github.io/product-backlog-designer/) · [Open a real report](https://soturine.github.io/product-backlog-designer/example/report.html) · [Português](README.pt-BR.md)
 
-[Português (Brasil)](README.pt-BR.md) · [Documentation](docs/README.md) · [Example reports](examples/reports/README.md) · [Qualification ledger](benchmarks/qualification-ledger.json) · [Changelog](CHANGELOG.md)
+[![A sentence of the requirements is highlighted and the story and tasks it became light up; then the real report opens on a blocked task](docs/images/site/demo.gif)](https://soturine.github.io/product-backlog-designer/)
+
+![version 0.9.0](https://img.shields.io/badge/version-0.9.0-2a3ec4) ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-2a3ec4) ![license Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-2a3ec4)
+
+## In plain words
+
+A backlog is the list of what a team has to build. Ask an AI for one and the text looks finished, but you cannot tell what came from your document, what was guessed and what was left out. PBD makes those three things visible:
+
+- **Nothing without an origin.** Each item links to the exact quote of the document, or explains why it exists.
+- **No guessing.** When the document does not say, you get a question, and only the work that depends on it is blocked.
+- **Checked twice.** A second reader goes through the documents first, and a small program that does not use AI verifies the rest.
+- **One file to open.** The report works offline with a double click, in English, Portuguese and Spanish, light and dark.
+
+[Documentation](docs/README.md) · [Example reports](examples/reports/README.md) · [Architecture](docs/architecture.md) · [Evidence](docs/evidence/v0.9.0.md) · [Changelog](CHANGELOG.md)
 
 > **Status — v0.9.0, initial release (0.x).** Usable for generating and reviewing backlogs locally; qualification is conditional, not complete. All 18 quality gates are implemented and every run reports what it could not prove. Live Azure DevOps or Jira access does not exist: tracker work is a local package plus an in-memory mock. Known limits are listed under [Quality and evidence](#quality-and-evidence).
 
-## What it does
+## What it does, in detail
 
 PBD is an agent skill plus a small deterministic Python runtime (`pbd`). You point your coding agent (Claude Code, or another host that can read a skill folder and run a command) at the requirement sources you choose and ask in plain language. The agent reads and reasons; the runtime checks.
 
@@ -69,8 +82,6 @@ The report can be shown with a Generic, Azure DevOps or Jira **appearance** (ori
 
 ## See the report
 
-![Report demo: overview, blocked work, item detail, Azure DevOps and Jira appearance, gate explanation, language and theme](docs/images/report/report-demo.png)
-
 | Development readiness and decisions | A blocked task and the question it waits for |
 |---|---|
 | ![Overview with ready, partial and blocked counts and the blocking question](docs/images/report/readiness-overview-1440-light-pt.png) | ![Item detail showing it is blocked by a named open question](docs/images/report/readiness-blocked-item-1280-light-pt.png) |
@@ -79,7 +90,7 @@ The report can be shown with a Generic, Azure DevOps or Jira **appearance** (ori
 | **Azure DevOps appearance** | **Mobile (390 px)** |
 | ![Backlog tree with Azure DevOps-style original icons](docs/images/report/readiness-tree-azure-1280-light-pt.png) | ![Blocked item on a phone-sized screen](docs/images/report/readiness-blocked-item-390-light-pt.png) |
 
-More captures (1440 to 320 px, light/dark, PT/EN/ES) are in [docs/images/report](docs/images/report/). Synthetic examples you can download and open: [generation](examples/reports/generate/report.html), [readiness](examples/reports/readiness/report.html), [audit](examples/reports/audit/report.html), [comparison](examples/reports/compare/report.html), [team plan](examples/reports/plan/plan-report.html) (GitHub shows HTML as source).
+More captures (1440 to 320 px, light/dark, PT/EN/ES) are in [docs/images/report](docs/images/report/). Synthetic examples you can download and open: [generation](examples/reports/generate/report.html), [readiness](examples/reports/readiness/report.html), [audit](examples/reports/audit/report.html), [comparison](examples/reports/compare/report.html), [team plan](examples/reports/plan/plan-report.html) (GitHub shows HTML as source; the [site](https://soturine.github.io/product-backlog-designer/#report) opens it live).
 
 ## Architecture
 

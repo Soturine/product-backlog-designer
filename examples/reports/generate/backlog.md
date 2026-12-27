@@ -1,24 +1,24 @@
 # Horta comunitária
 
-Run `PBD-RUN-MY92343EEQTH` · backlog digest `sha256:2bc864b52c82816f22c5f0a8b750b49dfd397c58cc2283d31634e2d094e54070`
+Run `PBD-RUN-2VHFZ9AKDP9A` · backlog digest `sha256:3f1ffb6126b8c55ae2e371cec8fad64e2737f4d3d88dcb403f97d54c5d4446fb`
 
 > Synthetic content.
 
-## [epic] Reserva de canteiros `PBD-EPIC-0K40YRJHH71M`
+## [epic] Reserva de canteiros `PBD-EPIC-1B7RDR6B0MYK`
 
 Objetivo: Organizar o uso dos canteiros por temporada.
 Fora do escopo
 Pagamentos
 
-Trace: PBD-CLM-WH7BC0TZEV65 (prd.md:4); PBD-CLM-NQJVJ0WZZ5SM (prd.md:5); PBD-CLM-552DFR4D4H5Q (prd.md:6)
+Trace: PBD-CLM-YWCHDCN9MH17 (prd.md:4); PBD-CLM-5Q4BCE3N0WAH (prd.md:5); PBD-CLM-2FV38QM11ZTN (prd.md:6)
 
-### [feature] Reservar canteiro por temporada `PBD-FEAT-YB9XAXYG15QH`
+### [feature] Reservar canteiro por temporada `PBD-FEAT-8BJBWS0Q080V`
 
 Capacidade: Membros reservam canteiros livres.
 
-Trace: PBD-CLM-WH7BC0TZEV65 (prd.md:4); PBD-CLM-NQJVJ0WZZ5SM (prd.md:5); PBD-CLM-552DFR4D4H5Q (prd.md:6); PBD-CLM-5VEHT99ENF86 (adr-001.md:2)
+Trace: PBD-CLM-YWCHDCN9MH17 (prd.md:4); PBD-CLM-5Q4BCE3N0WAH (prd.md:5); PBD-CLM-2FV38QM11ZTN (prd.md:6); PBD-CLM-KYVR4CZQQJ69 (adr-001.md:2)
 
-#### [story] Reservar um canteiro livre `PBD-STORY-0WWNQZ0YCFN4`
+#### [story] Reservar um canteiro livre `PBD-STORY-9QS0MWNSXHVM`
 
 Eu como membro, gostaria que o sistema reservasse um canteiro livre, para cultivar durante a temporada.
 
@@ -28,16 +28,16 @@ Eu como membro, gostaria que o sistema reservasse um canteiro livre, para cultiv
 - **CA-02** um canteiro já reservado na temporada, outro membro solicita a reserva: nenhuma nova reserva é criada
 - **CA-03** Uma reserva válida é confirmada automaticamente. → reserva confirmada sem aprovação manual
 
-Trace: PBD-CLM-WH7BC0TZEV65 (prd.md:4); PBD-CLM-NQJVJ0WZZ5SM (prd.md:5); PBD-CLM-5VEHT99ENF86 (adr-001.md:2)
+Trace: PBD-CLM-YWCHDCN9MH17 (prd.md:4); PBD-CLM-5Q4BCE3N0WAH (prd.md:5); PBD-CLM-KYVR4CZQQJ69 (adr-001.md:2)
 
-##### [task] Implementar verificação de disponibilidade `PBD-TASK-77CKVX30K3KY`
+##### [task] Implementar verificação de disponibilidade `PBD-TASK-B72KVNB5X9T2`
 
 Objetivo: Validar se o canteiro está livre.
 Verificação: Teste com canteiro ocupado.
 
-Trace: PBD-CLM-NQJVJ0WZZ5SM (prd.md:5)
+Trace: PBD-CLM-5Q4BCE3N0WAH (prd.md:5)
 
-#### [story] Consultar minhas reservas `PBD-STORY-Z1DVRQ20VAXF`
+#### [story] Consultar minhas reservas `PBD-STORY-BQ5YDEDMQRY2`
 
 Eu como membro, gostaria que ver minhas reservas, para acompanhar a temporada.
 
@@ -45,7 +45,7 @@ Eu como membro, gostaria que ver minhas reservas, para acompanhar a temporada.
 
 - **CA-01** A reserva registrada aparece em Minhas reservas. → reserva listada
 
-Trace: PBD-CLM-552DFR4D4H5Q (prd.md:6)
+Trace: PBD-CLM-2FV38QM11ZTN (prd.md:6)
 
 ## Questions
 
