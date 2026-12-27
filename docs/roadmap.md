@@ -12,7 +12,7 @@ Status per milestone (owner policy for M2–M6: main agent only, deterministic q
 | M5 Evolution | implemented | pass | agent-led evolution with a decision answering a question (corrective R4b) | [M3–M6](evidence/M3-M6.md), [corrective](evidence/corrective-round.md) |
 | M6 Ecosystem | implemented (FTD handoff and map, packaging, docs); GitHub/Jira adapters not implemented | pass | F1 one-request run; real FTD consumption (R7, designed only); Codex explicit use (R8); automatic discovery unproven | [M3–M6](evidence/M3-M6.md), [corrective](evidence/corrective-round.md) |
 
-Open items live in one [qualification ledger](../benchmarks/qualification-ledger.json). Release **v0.9.0** (initial 0.x release, conditional qualification): [v0.9.0 evidence](evidence/v0.9.0.md). No new milestone is opened by this release.
+Open items live in one [qualification ledger](../benchmarks/qualification-ledger.json). Releases: **v0.10.0** ([evidence](evidence/v0.10.0.md)) and v0.9.0 ([evidence](evidence/v0.9.0.md)), both 0.x with conditional qualification. Neither opens a new milestone.
 
 ## After v0.9.0: the open proposals, item by item
 
@@ -81,7 +81,7 @@ Every qualified checkpoint CP0–CP6 requires its own commit, push and remote ve
 
 State on 2026-12-27, reproducible from the repository alone.
 
-- The work after v0.9.0 is in `main` since pull request [#11](https://github.com/Soturine/product-backlog-designer/pull/11). It has not been released: v0.9.0 is still the latest version. `pyproject.toml`, tags and releases were not changed.
+- v0.10.0 has the work marked implemented above ([changelog](../CHANGELOG.md)).
 - Checks run on the owner's machine, not in CI: `pytest`, `ruff check .`, `ruff format --check .`, `mypy`, `python tools/sync_skill_assets.py --check`.
-- The owner decides the version (0.10.0 is proposed) and the release. #1 to #5 are closed as superseded; their items are in the table above.
+- Pull requests #1 to #5 are closed as superseded; their items are in the table above.
 - Not done, and not claimed: live trackers, a screen-reader pass by a person (QL-011), automatic discovery by Codex (QL-015), repeated agent runs with an independent reviewer.
