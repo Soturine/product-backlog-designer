@@ -1,0 +1,240 @@
+{
+ "schema_version": "2.2",
+ "test_cases": [
+  {
+   "id": "TC-001",
+   "title": "Reservar uma ferramenta disponível",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-002",
+   "title": "Ferramenta reservada aparece como reservada para outro membro",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-003",
+   "title": "Ferramenta já reservada não aceita reserva de outro membro",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-004",
+   "title": "Membro comum não passa de 2 reservas",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-005",
+   "title": "Voluntário não passa de 4 reservas",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-006",
+   "title": "Pedido repetido não cria segunda reserva",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-007",
+   "title": "Cancelar a própria reserva",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-008",
+   "title": "Membro que não é zelador não cancela a reserva de outra pessoa",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-009",
+   "title": "Zelador cancela a reserva de outra pessoa",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-010",
+   "title": "Ferramenta volta a ficar disponível depois do cancelamento",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-011",
+   "title": "Abrir Minhas reservas pelo menu na tela normal",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-012",
+   "title": "Abrir Minhas reservas pelo menu na tela compacta",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-013",
+   "title": "Segunda reserva do membro comum é aceita",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-014",
+   "title": "Quarta reserva do voluntário é aceita",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-015",
+   "title": "Pedido idêntico enviado em paralelo cria uma só reserva",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-016",
+   "title": "Dois membros disputam a mesma ferramenta e só um consegue",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-017",
+   "title": "Cancelar libera vaga no limite do membro",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-018",
+   "title": "Cancelamento pelo zelador libera a ferramenta",
+   "status": "READY",
+   "execution_status": "READY"
+  },
+  {
+   "id": "TC-019",
+   "title": "Da reserva ao cancelamento",
+   "status": "READY",
+   "execution_status": "READY"
+  }
+ ],
+ "guidance_dispositions": [
+  {
+   "item": "instructions.md#guidance-001",
+   "text": "Derive test cases from the functional authority; PBD criteria are seeds, not coverage evidence.",
+   "disposition": "NOT_APPLICABLE_WITH_REASON",
+   "test_refs": [],
+   "question_ref": null,
+   "reason": "orientação de método, seguida em todos os casos"
+  },
+  {
+   "item": "instructions.md#guidance-002",
+   "text": "Write test cases in pt-BR.",
+   "disposition": "NOT_APPLICABLE_WITH_REASON",
+   "test_refs": [],
+   "question_ref": null,
+   "reason": "idioma aplicado a toda a suíte"
+  },
+  {
+   "item": "instructions.md#seed-001",
+   "text": "[PBD-AC-S2JC0GR62GFC · CA-01] uma ferramenta disponível — o membro a reserva — a ferramenta aparece como reservada para todos os membros",
+   "disposition": "MATERIALIZED",
+   "test_refs": [
+    "TC-001",
+    "TC-002"
+   ],
+   "question_ref": null,
+   "reason": null
+  },
+  {
+   "item": "instructions.md#seed-002",
+   "text": "[PBD-AC-45E5KM2WNQ2Y · CA-02] uma ferramenta já reservada por um vizinho — outro membro tenta reservá-la — nenhuma nova reserva é criada — a reserva existente continua com o primeiro vizinho",
+   "disposition": "MATERIALIZED",
+   "test_refs": [
+    "TC-003"
+   ],
+   "question_ref": null,
+   "reason": null
+  },
+  {
+   "item": "instructions.md#seed-003",
+   "text": "[PBD-AC-20JJS39G7KPB · CA-03] um pedido de reserva já atendido — o mesmo membro envia o mesmo pedido de novo — o membro continua com uma única reserva daquela ferramenta",
+   "disposition": "MATERIALIZED",
+   "test_refs": [
+    "TC-006"
+   ],
+   "question_ref": null,
+   "reason": null
+  },
+  {
+   "item": "instructions.md#seed-004",
+   "text": "[PBD-AC-4342JP0N2NY3 · CA-01] um membro comum com 2 reservas ativas — ele tenta reservar mais uma ferramenta — o pedido não cria reserva — ele continua com 2 reservas",
+   "disposition": "MATERIALIZED",
+   "test_refs": [
+    "TC-004"
+   ],
+   "question_ref": null,
+   "reason": null
+  },
+  {
+   "item": "instructions.md#seed-005",
+   "text": "[PBD-AC-X9YSHP8KDQ3N · CA-02] um voluntário com 4 reservas ativas — ele tenta reservar mais uma ferramenta — o pedido não cria reserva — ele continua com 4 reservas",
+   "disposition": "MATERIALIZED",
+   "test_refs": [
+    "TC-005"
+   ],
+   "question_ref": null,
+   "reason": null
+  },
+  {
+   "item": "instructions.md#seed-006",
+   "text": "[PBD-AC-K62Q9S0KK9HH · CA-01] uma reserva ativa do próprio membro — ele a cancela — a reserva deixa de aparecer entre as dele — a ferramenta volta a aparecer como disponível",
+   "disposition": "MATERIALIZED",
+   "test_refs": [
+    "TC-007",
+    "TC-010"
+   ],
+   "question_ref": null,
+   "reason": null
+  },
+  {
+   "item": "instructions.md#seed-007",
+   "text": "[PBD-AC-BMQTADMMF9FE · CA-02] uma reserva ativa de um membro — outro membro que não é zelador tenta cancelá-la — a reserva continua ativa",
+   "disposition": "MATERIALIZED",
+   "test_refs": [
+    "TC-008"
+   ],
+   "question_ref": null,
+   "reason": null
+  },
+  {
+   "item": "instructions.md#seed-008",
+   "text": "[PBD-AC-TDFHP0JSBVQX · CA-03] uma reserva ativa de um membro — o zelador a cancela — a reserva é encerrada — a ferramenta volta a aparecer como disponível",
+   "disposition": "MATERIALIZED",
+   "test_refs": [
+    "TC-009",
+    "TC-018"
+   ],
+   "question_ref": null,
+   "reason": null
+  },
+  {
+   "item": "instructions.md#seed-009",
+   "text": "[PBD-AC-F8S65WSNWVZM · CA-01] o membro na tela normal — ele escolhe Minhas reservas no menu — a lista das reservas dele é aberta",
+   "disposition": "MATERIALIZED",
+   "test_refs": [
+    "TC-011"
+   ],
+   "question_ref": null,
+   "reason": null
+  },
+  {
+   "item": "instructions.md#seed-010",
+   "text": "[PBD-AC-7GG47WYCTY8Q · CA-02] o membro na tela compacta — ele escolhe Minhas reservas no menu — a lista das reservas dele é aberta",
+   "disposition": "MATERIALIZED",
+   "test_refs": [
+    "TC-012"
+   ],
+   "question_ref": null,
+   "reason": null
+  }
+ ]
+}

@@ -4,8 +4,8 @@
       "category": "functional",
       "disposition": {
         "covered_by": [
-          "PBD-STORY-9RAZ399E60H1",
-          "PBD-AC-D1Z2A908E8WF"
+          "PBD-STORY-9QS0MWNSXHVM",
+          "PBD-AC-N96XTV8DAAD4"
         ],
         "rationale": "AC1",
         "status": "COVERED"
@@ -25,7 +25,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-6TPTQV6NJ8D6",
+      "id": "PBD-CLM-YWCHDCN9MH17",
       "temporal": {
         "status": "effective"
       },
@@ -38,8 +38,8 @@
       "category": "error",
       "disposition": {
         "covered_by": [
-          "PBD-AC-9KEFT5PB46B2",
-          "PBD-TASK-GV4BXE5XKFZP"
+          "PBD-AC-54GTDDB7ZVJJ",
+          "PBD-TASK-B72KVNB5X9T2"
         ],
         "rationale": "AC2 e T1",
         "status": "COVERED"
@@ -59,7 +59,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-Z286PSXSCFFG",
+      "id": "PBD-CLM-5Q4BCE3N0WAH",
       "temporal": {
         "status": "effective"
       },
@@ -72,8 +72,8 @@
       "category": "functional",
       "disposition": {
         "covered_by": [
-          "PBD-STORY-VQ1FBE7TY5GS",
-          "PBD-AC-CWE3A8VD65FB"
+          "PBD-STORY-BQ5YDEDMQRY2",
+          "PBD-AC-NEEFA44PZ76X"
         ],
         "rationale": "AC4",
         "status": "COVERED"
@@ -93,7 +93,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-J2DFF9G6P3RQ",
+      "id": "PBD-CLM-2FV38QM11ZTN",
       "temporal": {
         "status": "effective"
       },
@@ -123,11 +123,11 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-TN322RE0GERR",
+      "id": "PBD-CLM-549E12TGRKVD",
       "temporal": {
         "status": "superseded",
         "superseded_by": [
-          "PBD-DEC-5SDEC1TMCHS8"
+          "PBD-DEC-SZM9VJY2YBSV"
         ],
         "superseded_reason": "Confirmação automática substitui aprovação manual."
       },
@@ -140,7 +140,7 @@
       "category": "functional",
       "disposition": {
         "covered_by": [
-          "PBD-AC-PAFC1P0K507S"
+          "PBD-AC-ABA4BNY81ME4"
         ],
         "rationale": "AC3",
         "status": "COVERED"
@@ -160,7 +160,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-B5CA69FHCV75",
+      "id": "PBD-CLM-KYVR4CZQQJ69",
       "temporal": {
         "status": "effective"
       },
@@ -190,7 +190,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-1GKRCSK5PKZ3",
+      "id": "PBD-CLM-5PA3YQN0W4W2",
       "temporal": {
         "status": "effective"
       },
@@ -203,16 +203,16 @@
   "criteria": [
     {
       "claim_refs": [
-        "PBD-CLM-6TPTQV6NJ8D6"
+        "PBD-CLM-YWCHDCN9MH17"
       ],
       "condition": "um canteiro livre na temporada",
       "expected_outcomes": [
         "a reserva é registrada"
       ],
-      "id": "PBD-AC-D1Z2A908E8WF",
+      "id": "PBD-AC-N96XTV8DAAD4",
       "order": 0,
       "origin": "generated",
-      "parent": "PBD-STORY-9RAZ399E60H1",
+      "parent": "PBD-STORY-9QS0MWNSXHVM",
       "status": "confirmed",
       "style": "list",
       "trigger": "o membro solicita a reserva",
@@ -220,16 +220,16 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-Z286PSXSCFFG"
+        "PBD-CLM-5Q4BCE3N0WAH"
       ],
       "condition": "um canteiro já reservado na temporada",
       "expected_outcomes": [
         "nenhuma nova reserva é criada"
       ],
-      "id": "PBD-AC-9KEFT5PB46B2",
+      "id": "PBD-AC-54GTDDB7ZVJJ",
       "order": 1,
       "origin": "generated",
-      "parent": "PBD-STORY-9RAZ399E60H1",
+      "parent": "PBD-STORY-9QS0MWNSXHVM",
       "status": "confirmed",
       "style": "list",
       "trigger": "outro membro solicita a reserva",
@@ -237,15 +237,15 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-B5CA69FHCV75"
+        "PBD-CLM-KYVR4CZQQJ69"
       ],
       "expected_outcomes": [
         "reserva confirmada sem aprovação manual"
       ],
-      "id": "PBD-AC-PAFC1P0K507S",
+      "id": "PBD-AC-ABA4BNY81ME4",
       "order": 2,
       "origin": "generated",
-      "parent": "PBD-STORY-9RAZ399E60H1",
+      "parent": "PBD-STORY-9QS0MWNSXHVM",
       "status": "confirmed",
       "style": "list",
       "text": "Uma reserva válida é confirmada automaticamente.",
@@ -253,15 +253,15 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-J2DFF9G6P3RQ"
+        "PBD-CLM-2FV38QM11ZTN"
       ],
       "expected_outcomes": [
         "reserva listada"
       ],
-      "id": "PBD-AC-CWE3A8VD65FB",
+      "id": "PBD-AC-NEEFA44PZ76X",
       "order": 0,
       "origin": "generated",
-      "parent": "PBD-STORY-VQ1FBE7TY5GS",
+      "parent": "PBD-STORY-BQ5YDEDMQRY2",
       "status": "confirmed",
       "style": "list",
       "text": "A reserva registrada aparece em Minhas reservas.",
@@ -285,10 +285,10 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-DEC-5SDEC1TMCHS8",
+      "id": "PBD-DEC-SZM9VJY2YBSV",
       "status": "approved",
       "supersedes_claims": [
-        "PBD-CLM-TN322RE0GERR"
+        "PBD-CLM-549E12TGRKVD"
       ],
       "text": "Confirmação automática substitui aprovação manual."
     }
@@ -297,7 +297,7 @@
     {
       "actual": "Fonte não define duração.",
       "affects": [
-        "PBD-STORY-9RAZ399E60H1"
+        "PBD-STORY-9QS0MWNSXHVM"
       ],
       "classification": "candidate_concern",
       "evidence": [
@@ -309,7 +309,7 @@
       ],
       "expected": "Duração da temporada definida.",
       "gate": "G06",
-      "id": "PBD-FND-5V0XFTYFBQFS",
+      "id": "PBD-FND-Z3XSATP6MTE9",
       "impact": "Critério pode ficar incompleto.",
       "recommendation": "Responder Q1.",
       "review_status": "confirmed",
@@ -320,9 +320,9 @@
   "items": [
     {
       "claim_refs": [
-        "PBD-CLM-6TPTQV6NJ8D6",
-        "PBD-CLM-Z286PSXSCFFG",
-        "PBD-CLM-J2DFF9G6P3RQ"
+        "PBD-CLM-YWCHDCN9MH17",
+        "PBD-CLM-5Q4BCE3N0WAH",
+        "PBD-CLM-2FV38QM11ZTN"
       ],
       "content": {
         "kind": "epic",
@@ -336,7 +336,7 @@
         "language": "pt-BR",
         "value": "<p><strong>Objetivo</strong>: Organizar o uso dos canteiros por temporada.</p><p><strong>Fora do escopo</strong></p><ul><li>Pagamentos</li></ul>"
       },
-      "id": "PBD-EPIC-7GSWTZVHNNFT",
+      "id": "PBD-EPIC-1B7RDR6B0MYK",
       "origin": "generated",
       "parent": null,
       "status": "reviewed",
@@ -345,10 +345,10 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-6TPTQV6NJ8D6",
-        "PBD-CLM-Z286PSXSCFFG",
-        "PBD-CLM-J2DFF9G6P3RQ",
-        "PBD-CLM-B5CA69FHCV75"
+        "PBD-CLM-YWCHDCN9MH17",
+        "PBD-CLM-5Q4BCE3N0WAH",
+        "PBD-CLM-2FV38QM11ZTN",
+        "PBD-CLM-KYVR4CZQQJ69"
       ],
       "content": {
         "capability": "Membros reservam canteiros livres.",
@@ -359,9 +359,9 @@
         "language": "pt-BR",
         "value": "<p><strong>Capacidade</strong>: Membros reservam canteiros livres.</p>"
       },
-      "id": "PBD-FEAT-ANR1ZGRAR72T",
+      "id": "PBD-FEAT-8BJBWS0Q080V",
       "origin": "generated",
-      "parent": "PBD-EPIC-7GSWTZVHNNFT",
+      "parent": "PBD-EPIC-1B7RDR6B0MYK",
       "status": "reviewed",
       "title": "Reservar canteiro por temporada",
       "type": "feature"
@@ -369,9 +369,9 @@
     {
       "acceptance_style": "gherkin",
       "claim_refs": [
-        "PBD-CLM-6TPTQV6NJ8D6",
-        "PBD-CLM-Z286PSXSCFFG",
-        "PBD-CLM-B5CA69FHCV75"
+        "PBD-CLM-YWCHDCN9MH17",
+        "PBD-CLM-5Q4BCE3N0WAH",
+        "PBD-CLM-KYVR4CZQQJ69"
       ],
       "content": {
         "actor": "membro",
@@ -393,9 +393,9 @@
           "value": 3
         }
       },
-      "id": "PBD-STORY-9RAZ399E60H1",
+      "id": "PBD-STORY-9QS0MWNSXHVM",
       "origin": "generated",
-      "parent": "PBD-FEAT-ANR1ZGRAR72T",
+      "parent": "PBD-FEAT-8BJBWS0Q080V",
       "readiness": {
         "rationale": "Regras de reserva confirmadas pela fonte.",
         "status": "ready"
@@ -408,7 +408,7 @@
     {
       "acceptance_style": "list",
       "claim_refs": [
-        "PBD-CLM-J2DFF9G6P3RQ"
+        "PBD-CLM-2FV38QM11ZTN"
       ],
       "content": {
         "actor": "membro",
@@ -421,9 +421,9 @@
         "language": "pt-BR",
         "value": "<p><strong>Eu como</strong> membro, <strong>gostaria que</strong> ver minhas reservas, <strong>para</strong> acompanhar a temporada.</p>"
       },
-      "id": "PBD-STORY-VQ1FBE7TY5GS",
+      "id": "PBD-STORY-BQ5YDEDMQRY2",
       "origin": "generated",
-      "parent": "PBD-FEAT-ANR1ZGRAR72T",
+      "parent": "PBD-FEAT-8BJBWS0Q080V",
       "readiness": {
         "rationale": "Consulta depende só de reservas registradas.",
         "status": "ready"
@@ -435,7 +435,7 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-Z286PSXSCFFG"
+        "PBD-CLM-5Q4BCE3N0WAH"
       ],
       "content": {
         "kind": "task",
@@ -447,9 +447,9 @@
         "language": "pt-BR",
         "value": "<p><strong>Objetivo</strong>: Validar se o canteiro está livre.</p><p><strong>Verificação</strong>: Teste com canteiro ocupado.</p>"
       },
-      "id": "PBD-TASK-GV4BXE5XKFZP",
+      "id": "PBD-TASK-B72KVNB5X9T2",
       "origin": "generated",
-      "parent": "PBD-STORY-9RAZ399E60H1",
+      "parent": "PBD-STORY-9QS0MWNSXHVM",
       "readiness": {
         "rationale": "Regra de ocupação confirmada.",
         "status": "ready"
@@ -465,18 +465,18 @@
   "questions": [
     {
       "affects": [
-        "PBD-STORY-9RAZ399E60H1"
+        "PBD-STORY-9QS0MWNSXHVM"
       ],
       "alternatives": [],
       "blocking": false,
-      "id": "PBD-Q-WEDWGA91HAY0",
+      "id": "PBD-Q-RF30K9BYH9JM",
       "impact": "Limites da reserva.",
       "status": "open",
       "text": "Por quanto tempo uma temporada dura?"
     }
   ],
   "relations": [],
-  "run_id": "PBD-RUN-BEKZAPJJ07HD",
+  "run_id": "PBD-RUN-2VHFZ9AKDP9A",
   "schema_version": "1.2.0",
   "sources": [
     {

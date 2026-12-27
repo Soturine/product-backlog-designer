@@ -202,3 +202,17 @@ def test_visual_member_needs_agent_vision_transcription(mixed_run: Run) -> None:
         {**rd("fluxo.png"), "path": "fluxo.png", "status": "read", "visual_transcription": {"text": "x"}},
     ]
     assert any("agent_vision" in e for e in validate_ledger(mixed_run, _ledger(mixed_run, bad_vt, [])))
+
+
+def test_pdf_vector_figure_beside_text_is_a_gap(tmp_path: Path) -> None:
+    """No embedded image does not mean no figure (CQ-14); table borders alone are not a figure."""
+    text = ["Fluxo de aprovação", "O pedido segue o desenho abaixo."]
+    drawings = {
+        0: "72 600 m 200 600 l S 72 560 128 40 re S",  # rules and boxes: a table
+        1: "72 600 m 160 540 l 200 600 l h f",  # slanted strokes: an arrow head
+        2: "72 600 m 90 640 120 640 140 600 c S",  # a curve
+        3: "72 600 m 160 540 l h W n",  # clipping path, nothing painted
+    }
+    make_pdf(tmp_path / "v.pdf", [text] * 4, drawings)
+    gaps = extract("v.pdf", (tmp_path / "v.pdf").read_bytes()).gaps
+    assert gaps == [f"page {n}: contains a vector drawing not interpreted" for n in (2, 3)]

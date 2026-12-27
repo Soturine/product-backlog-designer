@@ -17,8 +17,9 @@ from pbd.profiles import load_profile, native_type
 from pbd.render import exports
 from pbd.render.report_html import render_report
 from pbd.security.privacy import scan_text
+from pbd.sources.registry import policy_omissions
 from pbd.validation.gates import check_gate_report
-from pbd.validation.invariants import check_backlog
+from pbd.validation.invariants import check_backlog, inactive_work
 from pbd.validation.schema import validate
 from pbd.validation.verify import verify_gate_report
 
@@ -175,12 +176,25 @@ def _checks(
         if i.code in ("cycle", "self_loop", "duplicate_relation", "readiness") and i.path != "$.items"
     ]
     change = [str(i) for i in issues if i.code in ("stale_scope", "supersession", "asymmetric_supersession")]
-    crit_parents = {c["parent"] for c in backlog["criteria"]}
+    inactive = inactive_work(
+        {i["id"]: i for i in backlog["items"]}, {c["id"]: c for c in backlog["criteria"]}
+    )
+    # A story that waits for the answer to an open question has no expected result to write yet:
+    # demanding criteria from it would demand an invention. Its readiness is judged in G08.
+    open_questions = {q["id"] for q in backlog["questions"] if q["status"] == "open"}
+    waiting = {
+        i["id"]
+        for i in backlog["items"]
+        if (i.get("readiness") or {}).get("status") == "blocked"
+        and any(b["ref"] in open_questions for b in i["readiness"].get("blocked_by", []))
+    }
+    crit_parents = {c["parent"] for c in backlog["criteria"] if c["id"] not in inactive}
     no_criteria = (
         [
             i["id"]
             for i in backlog["items"]
             if i["type"] == "story"
+            and i["id"] not in inactive
             and (i.get("content") or {}).get("kind") in ("role_goal_benefit", "job_story")
             and i["id"] not in crit_parents
         ]
@@ -228,12 +242,14 @@ def _checks(
             "members_partial": partial,
             "reading_complete": total > 0 and read == total,
             "unread": unread,
+            "excluded_by_policy": policy_omissions(backlog["sources"]),
             "reading_methods": dict(sorted(methods.items())),
             "fallback_members": fallbacks,
         },
         "G03": hierarchy,
         "G04": trace,
-        "G06_stories_without_criteria": no_criteria,
+        "G06_stories_without_criteria": [i for i in no_criteria if i not in waiting],
+        "G06_stories_waiting_for_an_answer": [i for i in no_criteria if i in waiting],
         "G08": deps,
         "G11": integrity,
         "G15": change,
@@ -362,7 +378,10 @@ def finalize(run: Run) -> dict[str, Any]:
         return finalize_comparison(run)
     require_stage(run, "independent_review")
     if run.stage_status("render") == "complete":
-        raise RunError("run already finalized; use pbd render to re-render")
+        raise RunError(
+            "run already finalized: its files are in output/ and stay as they are; "
+            "start a new run to change them"
+        )
     request = run.request()
     profile = load_profile(request.get("profile_ref") or request["profile"])
     title = request.get("title") or "Product Backlog"

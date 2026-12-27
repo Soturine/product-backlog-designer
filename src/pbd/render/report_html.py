@@ -31,7 +31,7 @@ from pbd.render.exports import criteria_by_parent, tree_order
 from pbd.render.i18n import LOCALES, Translator, catalog, resolve_locale
 from pbd.render.icons import APPEARANCES, appearance_for_profile, type_icon
 from pbd.render.icons import sprite as type_sprite
-from pbd.render.richtext import criteria_html, criterion_sentence, inline, labels, strip_html
+from pbd.render.richtext import criterion_sentence, inline, labels, strip_html
 from pbd.render.sanitize import sanitize_html
 from pbd.validation.invariants import disputed_items
 
@@ -1920,11 +1920,6 @@ def render_comparison_report(
         version=version,
         synthetic=False,
     )
-
-
-def criteria_preview(crits: list[dict[str, Any]], style: str, language: str) -> str:
-    """Native rendering of a work item's criteria (as written to the tracker field)."""
-    return sanitize_html(criteria_html(crits, style, language))
 
 
 # ------------------------------------------------------------------------------------ publication

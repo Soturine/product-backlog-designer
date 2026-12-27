@@ -31,23 +31,82 @@ _BREAKDOWN = {
 }
 
 
-def compute_gates(
-    run: Run, backlog: dict[str, Any], review: dict[str, Any], checks: dict[str, Any]
-) -> dict[str, Any]:
-    request = run.request()
-    levels = set(request["levels"])
-    det = run.evidence("deterministic_check", CHECKS, "checks", "runtime deterministic checks")
-    rev = run.evidence("review", REVIEW, "independent_review", "independent source-first review")
-    keys = backlog.get("keys", {})
-    items = {keys.get(i["id"], i["id"]): i for i in backlog["items"]}
-    stories = [k for k, i in items.items() if i["type"] == "story"]
-    rev_items = {e["key"]: e for e in review.get("items", [])}
-    rev_crits = {e["key"]: e for e in review.get("criteria", [])}
-    obligations = review.get("independent_obligations", [])
-    separate = review["reviewer"]["independence"] == "separate_agent"
-    results: dict[str, dict[str, Any]] = {}
+_SERIOUS = {"critical", "high"}
+_HANDLED = {"G15"}  # judged with its own evidence, whatever the severity
+
+
+def _fail(results: dict[str, dict[str, Any]], gid: str, reason: str, evidence: dict[str, Any]) -> None:
+    entry = results[gid]
+    if entry["status"] == "FAIL":
+        entry["reason"] += f"; {reason}"
+    else:
+        entry.update(status="FAIL", reason=reason)
+    if evidence not in entry["evidence"]:
+        entry["evidence"].append(evidence)
+
+
+def _apply_failed_items(
+    results: dict[str, dict[str, Any]],
+    items: dict[str, dict[str, Any]],
+    rev_items: dict[str, dict[str, Any]],
+    evidence: dict[str, Any],
+) -> None:
+    """Stories are judged in G05; any other item the reviewer failed also counts against quality."""
+    failed = [k for k, i in items.items() if rev_items.get(k, {}).get("verdict") == "fail"]
+    tasks = [k for k in failed if items[k]["type"] == "task"]
+    others = [k for k in failed if items[k]["type"] not in ("task", "story")]
+    if tasks:
+        _fail(results, "G07", f"tasks failing review: {tasks}", evidence)
+    if others:
+        _fail(results, "G05", f"work items failing review: {others}", evidence)
+
+
+def _apply_findings(
+    results: dict[str, dict[str, Any]], review: dict[str, Any], evidence: dict[str, Any]
+) -> None:
+    """A gate never passes over a confirmed serious finding that names it (CQ-07)."""
+    minor: Counter[str] = Counter()
+    for f in review.get("findings") or []:
+        gid = f.get("gate")
+        if gid not in results or gid in _HANDLED or f.get("review_status", "confirmed") != "confirmed":
+            continue
+        if f["severity"] in _SERIOUS:
+            _fail(
+                results,
+                gid,
+                f"reviewer ({f['severity']}): {f['actual']} (expected: {f['expected']})",
+                evidence,
+            )
+        else:
+            minor[gid] += 1
+    for gid, n in minor.items():
+        results[gid]["reason"] += f"; {n} confirmed minor finding{'s' if n > 1 else ''} recorded"
+
+
+class _Case:
+    """What every gate needs, read once from the run."""
+
+    def __init__(
+        self, run: Run, backlog: dict[str, Any], review: dict[str, Any], checks: dict[str, Any]
+    ) -> None:
+        self.run, self.backlog, self.review, self.checks = run, backlog, review, checks
+        self.request = run.request()
+        self.levels = set(self.request["levels"])
+        self.det = run.evidence("deterministic_check", CHECKS, "checks", "runtime deterministic checks")
+        self.rev = run.evidence("review", REVIEW, "independent_review", "independent source-first review")
+        self.keys: dict[str, str] = backlog.get("keys", {})
+        self.items = {self.keys.get(i["id"], i["id"]): i for i in backlog["items"]}
+        self.stories = [k for k, i in self.items.items() if i["type"] == "story"]
+        self.rev_items = {e["key"]: e for e in review.get("items", [])}
+        self.rev_crits = {e["key"]: e for e in review.get("criteria", [])}
+        self.obligations = review.get("independent_obligations", [])
+        self.separate = review["reviewer"]["independence"] == "separate_agent"
+        judged = {**self.rev_items, **self.rev_crits}
+        self.unsupported = [k for k, e in judged.items() if e["source_support"] == "unsupported"]
+        self.results: dict[str, dict[str, Any]] = {}
 
     def put(
+        self,
         gid: str,
         status: str,
         reason: str,
@@ -64,9 +123,12 @@ def compute_gates(
         }
         if denominator:
             entry["denominator"] = denominator
-        results[gid] = entry
+        self.results[gid] = entry
 
-    # G01 source integrity
+
+def _g01(c: _Case) -> None:
+    """Source integrity."""
+    run, checks, det, rev = c.run, c.checks, c.det, c.rev
     g01 = checks["G01"]
     den01 = {
         "examined": g01["members_read"],
@@ -82,19 +144,24 @@ def compute_gates(
         },
     }
     if g01["reading_complete"]:
+        excluded = len(g01.get("excluded_by_policy") or [])
         how = ", ".join(f"{k}: {v}" for k, v in g01.get("reading_methods", {}).items())
-        put(
+        c.put(
             "G01",
             "PASS",
             "every inventoried member was read and re-read by the reviewer"
-            + (f" (reading methods: {how})" if how else ""),
+            + (f" (reading methods: {how})" if how else "")
+            + (f"; {excluded} excluded by policy, listed as omissions" if excluded else ""),
             [det, rev],
             den01,
         )
     else:
-        put("G01", "BLOCKED", "incomplete reading: " + "; ".join(g01["unread"]), [det, rev], den01)
+        c.put("G01", "BLOCKED", "incomplete reading: " + "; ".join(g01["unread"]), [det, rev], den01)
 
-    # G02 requirements coverage (independent reviewer inventory)
+
+def _g02(c: _Case) -> None:
+    """Requirements coverage, over the inventory of the independent reviewer."""
+    run, checks, det, rev, obligations = c.run, c.checks, c.det, c.rev, c.obligations
     counts = Counter(_BREAKDOWN[o["disposition"]] for o in obligations)
     den02 = {
         "examined": len(obligations),
@@ -102,13 +169,13 @@ def compute_gates(
         "provenance": "independent_inventory",
         "inventory_ref": REVIEW,
         "inventory_digest": run.artifact_digest(REVIEW),
-        "reading_complete": g01["reading_complete"],
+        "reading_complete": checks["G01"]["reading_complete"],
         "breakdown": dict(sorted(counts.items())),
     }
     if counts["not_covered"] or counts["partially_covered"]:
-        put("G02", "FAIL", f"coverage gaps in independent inventory: {dict(counts)}", [det, rev], den02)
-    elif counts["blocked"] or not g01["reading_complete"]:
-        put(
+        c.put("G02", "FAIL", f"coverage gaps in independent inventory: {dict(counts)}", [det, rev], den02)
+    elif counts["blocked"] or not checks["G01"]["reading_complete"]:
+        c.put(
             "G02",
             "BLOCKED",
             "coverage cannot be certified: incomplete reading or blocked obligations",
@@ -116,7 +183,7 @@ def compute_gates(
             den02,
         )
     else:
-        put(
+        c.put(
             "G02",
             "PASS",
             f"{len(obligations)} independent obligations dispositioned without gaps",
@@ -124,51 +191,71 @@ def compute_gates(
             den02,
         )
 
-    # G03 hierarchy
-    put(
+
+def _g03(c: _Case) -> None:
+    """Hierarchy."""
+    checks, det = c.checks, c.det
+    c.put(
         "G03",
         "PASS" if not checks["G03"] else "FAIL",
         "hierarchy invariants hold" if not checks["G03"] else "; ".join(checks["G03"][:5]),
         [det],
     )
 
-    # G04 traceability (deterministic reciprocity + reviewer reverse trace)
-    unsupported = [k for k, e in {**rev_items, **rev_crits}.items() if e["source_support"] == "unsupported"]
+
+def _g04(c: _Case) -> None:
+    """Traceability: deterministic reciprocity and the reverse trace of the reviewer."""
+    checks, det, rev, unsupported = c.checks, c.det, c.rev, c.unsupported
     if checks["G04"] or unsupported:
-        put(
+        c.put(
             "G04",
             "FAIL",
             "; ".join([*checks["G04"][:5], f"unsupported by sources: {unsupported}"]),
             [det, rev],
         )
     else:
-        put("G04", "PASS", "every item and criterion traces to claims or a justified proposal", [det, rev])
+        c.put("G04", "PASS", "every item and criterion traces to claims or a justified proposal", [det, rev])
 
-    # G05 / G06 / G07 semantic quality
+
+def _g05(c: _Case) -> None:
+    """Story quality."""
+    levels, rev, stories, rev_items = c.levels, c.rev, c.stories, c.rev_items
     if "stories" in levels and stories:
         failed = [k for k in stories if rev_items.get(k, {}).get("verdict") == "fail"]
-        put(
+        c.put(
             "G05",
             "FAIL" if failed else "PASS",
             f"stories failing review: {failed}" if failed else f"{len(stories)} stories reviewed with INVEST",
             [rev],
         )
     else:
-        put("G05", "NOT_APPLICABLE", "no stories in the requested levels")
+        c.put("G05", "NOT_APPLICABLE", "no stories in the requested levels")
+
+
+def _g06(c: _Case) -> None:
+    """Acceptance criteria."""
+    checks, levels, det, rev, rev_crits = c.checks, c.levels, c.det, c.rev, c.rev_crits
     if "acceptance" in levels:
         failed = [k for k, e in rev_crits.items() if e["verdict"] == "fail"]
         missing = checks["G06_stories_without_criteria"]
         if failed or missing:
-            put(
+            c.put(
                 "G06",
                 "FAIL",
                 f"criteria failing review: {failed}; functional stories without criteria: {missing}",
                 [det, rev],
             )
         else:
-            put("G06", "PASS", f"{len(rev_crits)} criteria reviewed individually", [det, rev])
+            waiting = checks.get("G06_stories_waiting_for_an_answer") or []
+            later = f"; written after the open question is answered: {waiting}" if waiting else ""
+            c.put("G06", "PASS", f"{len(rev_crits)} criteria reviewed individually{later}", [det, rev])
     else:
-        put("G06", "NOT_APPLICABLE", "acceptance criteria not requested")
+        c.put("G06", "NOT_APPLICABLE", "acceptance criteria not requested")
+
+
+def _g07(c: _Case) -> None:
+    """Task sufficiency."""
+    levels, rev, stories, rev_items = c.levels, c.rev, c.stories, c.rev_items
     if "tasks" in levels and stories:
         insufficient = [k for k in stories if rev_items.get(k, {}).get("task_sufficiency") == "insufficient"]
         unknown = [
@@ -178,16 +265,28 @@ def compute_gates(
             not in ("sufficient", "insufficient", "not_applicable")
         ]
         if insufficient:
-            put("G07", "FAIL", f"stories with insufficient tasks: {insufficient}", [rev])
+            c.put("G07", "FAIL", f"stories with insufficient tasks: {insufficient}", [rev])
         elif unknown:
-            put("G07", "NOT_RUN", f"task sufficiency not reviewed for {unknown}")
+            c.put("G07", "NOT_RUN", f"task sufficiency not reviewed for {unknown}")
         else:
-            put("G07", "PASS", "task sufficiency reviewed per story", [rev])
+            c.put("G07", "PASS", "task sufficiency reviewed per story", [rev])
     else:
-        put("G07", "NOT_APPLICABLE", "tasks not requested")
+        c.put("G07", "NOT_APPLICABLE", "tasks not requested")
 
-    # G08 dependencies and blockers. Readiness (schema 1.2.0) is judged by the designer, checked
-    # for contradictions by the runtime and agreed or disputed by the reviewer (QL-019).
+
+def _g08(c: _Case) -> None:
+    """Dependencies and blockers. Readiness (schema 1.2.0) is judged by the designer, checked for
+    contradictions by the runtime and agreed or disputed by the reviewer (QL-019)."""
+    backlog, review, checks, levels, det, rev, keys, rev_items = (
+        c.backlog,
+        c.review,
+        c.checks,
+        c.levels,
+        c.det,
+        c.rev,
+        c.keys,
+        c.rev_items,
+    )
     buildable = [i for i in backlog["items"] if i["type"] not in ("epic", "feature")]
     assessed = [i for i in buildable if i.get("readiness")]
     readiness = Counter((i.get("readiness") or {}).get("status", "unassessed") for i in buildable)
@@ -200,7 +299,7 @@ def compute_gates(
     summary = "readiness " + ", ".join(f"{k}: {v}" for k, v in sorted(readiness.items()))
     if "dependencies" in levels or assessed:
         if checks["G08"] or disputes:
-            put(
+            c.put(
                 "G08",
                 "FAIL",
                 "; ".join(
@@ -209,9 +308,9 @@ def compute_gates(
                 [det, rev],
             )
         elif "dependencies" in levels and review.get("dependencies_reviewed") is not True:
-            put("G08", "NOT_RUN", "relations not confirmed by the reviewer")
+            c.put("G08", "NOT_RUN", "relations not confirmed by the reviewer")
         elif unchecked:
-            put("G08", "NOT_RUN", f"declared readiness not checked by the reviewer for {unchecked}")
+            c.put("G08", "NOT_RUN", f"declared readiness not checked by the reviewer for {unchecked}")
         else:
             what = (
                 f"{len(backlog['relations'])} relations valid and reviewed"
@@ -220,11 +319,14 @@ def compute_gates(
             )
             if assessed:
                 what = "; ".join(filter(None, [what, f"{summary} (agreed by the reviewer)"]))
-            put("G08", "PASS", what, [det, rev])
+            c.put("G08", "PASS", what, [det, rev])
     else:
-        put("G08", "NOT_APPLICABLE", "dependencies not requested and no readiness declared")
+        c.put("G08", "NOT_APPLICABLE", "dependencies not requested and no readiness declared")
 
-    # G09 scope
+
+def _g09(c: _Case) -> None:
+    """Scope."""
+    review, rev, unsupported = c.review, c.rev, c.unsupported
     scope_issues = [
         f["affects"]
         for f in review.get("findings", [])
@@ -232,17 +334,23 @@ def compute_gates(
         and f.get("review_status", "confirmed") == "confirmed"
     ]
     if unsupported or scope_issues:
-        put("G09", "FAIL", f"unsupported scope: {unsupported + [a for s in scope_issues for a in s]}", [rev])
+        c.put(
+            "G09", "FAIL", f"unsupported scope: {unsupported + [a for s in scope_issues for a in s]}", [rev]
+        )
     else:
-        put("G09", "PASS", "no unsupported scope; exclusions and conflicts recorded", [rev])
+        c.put("G09", "PASS", "no unsupported scope; exclusions and conflicts recorded", [rev])
 
-    put(
+
+def _g10_g12(c: _Case) -> None:
+    """Planning, consistency of the exports and publication."""
+    checks, det = c.checks, c.det
+    c.put(
         "G10",
         "NOT_APPLICABLE",
         "no sprint planning requested; generated fields contain no assignments, dates or "
         "completed work (enforced at design submission)",
     )
-    put(
+    c.put(
         "G11",
         "PASS" if not checks["G11"] else "FAIL",
         "exports deterministic and consistent across formats"
@@ -250,25 +358,40 @@ def compute_gates(
         else "; ".join(checks["G11"]),
         [det],
     )
-    put(
+    c.put(
         "G12",
         "NOT_APPLICABLE",
         "no publication requested; a local package is not an authorization to publish",
     )
+
+
+def _g13(c: _Case) -> None:
+    """Independence of the review."""
+    backlog, checks, det, rev, items, rev_items, rev_crits, obligations, separate = (
+        c.backlog,
+        c.checks,
+        c.det,
+        c.rev,
+        c.items,
+        c.rev_items,
+        c.rev_crits,
+        c.obligations,
+        c.separate,
+    )
     total = len(rev_items) + len(rev_crits)
     if not separate:
-        put(
+        c.put(
             "G13",
             "BLOCKED",
             "review ran as a sequential role of the same agent (reduced independence)",
             [rev],
         )
     elif total != len(items) + len(backlog["criteria"]) or not obligations:
-        put("G13", "FAIL", "review does not cover every item and criterion", [rev])
+        c.put("G13", "FAIL", "review does not cover every item and criterion", [rev])
     elif checks["G13"]:
-        put("G13", "FAIL", "; ".join(checks["G13"]), [det, rev])
+        c.put("G13", "FAIL", "; ".join(checks["G13"]), [det, rev])
     else:
-        put(
+        c.put(
             "G13",
             "PASS",
             f"reviewer distinct from every reader, orchestrator and designer; own verified-quote inventory "
@@ -276,8 +399,13 @@ def compute_gates(
             "items/criteria. Agent identities are self-reported by the host.",
             [det, rev],
         )
+
+
+def _g14(c: _Case) -> None:
+    """Duplication."""
+    review, rev = c.review, c.rev
     dups = [d for d in review.get("duplicates", []) if d["assessment"] == "duplicate"]
-    put(
+    c.put(
         "G14",
         "FAIL" if dups else "PASS",
         f"confirmed duplicates: {[d.get('items') for d in dups]}"
@@ -285,6 +413,11 @@ def compute_gates(
         else "duplicate candidates assessed",
         [rev],
     )
+
+
+def _g15(c: _Case) -> None:
+    """Change safety."""
+    backlog, review, checks, det, rev = c.backlog, c.review, c.checks, c.det, c.rev
     change_findings = [
         f
         for f in review.get("findings") or []
@@ -299,15 +432,20 @@ def compute_gates(
         if imported and not problems:
             # imported work carries no claim trace: only the reviewer's reading can see supersession
             reason += "; imported work is assessed by the independent reviewer only (no claim trace)"
-        put(
+        c.put(
             "G15",
             "PASS" if not problems else "FAIL",
             reason if not problems else "; ".join(problems),
             [det, rev],
         )
     else:
-        put("G15", "NOT_APPLICABLE", "no decisions or prior versions in this run")
-    put(
+        c.put("G15", "NOT_APPLICABLE", "no decisions or prior versions in this run")
+
+
+def _g16_g18(c: _Case) -> None:
+    """Privacy, target compatibility and round trip."""
+    checks, request, det = c.checks, c.request, c.det
+    c.put(
         "G16",
         "PASS" if not checks["G16"] else "FAIL",
         "outputs privacy-clean; run made zero remote calls"
@@ -316,7 +454,7 @@ def compute_gates(
         [det],
     )
     if "azure" in request["formats"]:
-        put(
+        c.put(
             "G17",
             "BLOCKED",
             "target compatibility needs a discovered or mock target schema; only unverified "
@@ -324,16 +462,29 @@ def compute_gates(
             + (f" ({'; '.join(checks['G17'])})" if checks["G17"] else ""),
         )
     else:
-        put("G17", "NOT_APPLICABLE", "no target package requested")
-    put(
+        c.put("G17", "NOT_APPLICABLE", "no target package requested")
+    c.put(
         "G18",
         "NOT_RUN",
         "no live round-trip: nothing was published from this run; a mock round-trip "
         "(pbd azure apply/verify) never counts as live; live qualification requires separate authorization",
     )
+
+
+_GATES = (_g01, _g02, _g03, _g04, _g05, _g06, _g07, _g08, _g09, _g10_g12, _g13, _g14, _g15, _g16_g18)
+
+
+def compute_gates(
+    run: Run, backlog: dict[str, Any], review: dict[str, Any], checks: dict[str, Any]
+) -> dict[str, Any]:
+    c = _Case(run, backlog, review, checks)
+    for judge in _GATES:
+        judge(c)
+    _apply_failed_items(c.results, c.items, c.rev_items, c.rev)
+    _apply_findings(c.results, review, c.rev)
     return {
         "schema_version": SCHEMA_VERSION,
         "kind": "pbd.gate-report",
         "run_id": run.run_id,
-        "gates": [results[g.id] for g in GATES],
+        "gates": [c.results[g.id] for g in GATES],
     }

@@ -152,7 +152,11 @@ def test_split_and_merge_record_lineage(base: dict[str, Any]) -> None:
                 "target": us1,
                 "rationale": "two flows",
                 "into": [
-                    {"title": "Reservar canteiro livre", "claim_refs": [_by_key(base, "C1")]},
+                    {
+                        "title": "Reservar canteiro livre",
+                        "claim_refs": [_by_key(base, "C1")],
+                        "criteria": [_by_key(base, "AC3")],
+                    },
                     {"title": "Rejeitar canteiro ocupado", "claim_refs": [_by_key(base, "C2")]},
                 ],
             },
@@ -359,3 +363,77 @@ def test_evolve_cli_round_trip(
         )
         == 1
     )
+
+
+def _new_rule(base: dict[str, Any], *extra: dict[str, Any]) -> dict[str, Any]:
+    """An approved decision replaces the rule of C3 with a new value; AC4 and its owners follow it."""
+    old = _by_key(base, "C3")
+    decision = _supersede_c3(base)["changes"][0]
+    changes = [
+        decision,
+        {
+            "key": "N1",
+            "op": "add_claim",
+            "text": "Minhas reservas mostra apenas as reservas ativas.",
+            "decision": "change:K1",
+            "rationale": "ADR-002",
+        },
+        *(
+            {
+                "key": f"T{n}",
+                "op": "retrace",
+                "target": node["id"],
+                "claim_refs": [r for r in node["claim_refs"] if r != old] + ["change:N1"],
+                "rationale": "ADR-002",
+            }
+            for n, node in enumerate([*base["items"], *base["criteria"]])
+            if old in node["claim_refs"]
+        ),
+        *extra,
+    ]
+    return {"author": {"agent": "evolver"}, "changes": changes}
+
+
+def _covered(base: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "key": "S1",
+        "op": "set_disposition",
+        "target": "change:N1",
+        "status": "COVERED",
+        "covered_by": [_by_key(base, "AC4")],
+        "rationale": "the same criterion, with the new rule",
+    }
+
+
+def test_a_changed_rule_is_traced_to_the_decision_that_states_it(base: dict[str, Any]) -> None:
+    b = _clean(base)
+    plan = refine.plan(b, _new_rule(base, _covered(base)))
+    out = refine.apply(b, plan, ["all"], plan["plan_digest"])["backlog"]
+    claim = out["claims"][-1]
+    assert claim["evidence"][-1]["ref"] == out["decisions"][-1]["id"]
+    assert next(c for c in out["criteria"] if c["id"] == _by_key(base, "AC4"))["claim_refs"] == [claim["id"]]
+    assert claim["disposition"]["covered_by"] == [_by_key(base, "AC4")]
+    summary = summarize(b, plan)
+    assert [c["id"] for c in summary["claims_added"]] == [claim["id"]]
+    assert summary["counts"]["unchanged"] and claim["id"] not in {r["item"] for r in summary["items"]}
+
+
+def test_a_new_claim_needs_an_authority_an_answer_and_a_new_text(base: dict[str, Any]) -> None:
+    b = _clean(base)
+    with pytest.raises(refine.RefineError) as err:
+        refine.plan(b, _new_rule(base))
+    assert any("set_disposition with target change:N1" in e for e in err.value.errors)
+    for field, value, message in (
+        ("decision", None, "needs evidence"),
+        ("decision", "PBD-DEC-000000000000", "approved decision"),
+        (
+            "text",
+            next(c["text"] for c in b["claims"] if c["id"] == _by_key(base, "C1")),
+            "already states this",
+        ),
+    ):
+        prop = _new_rule(base, _covered(base))
+        prop["changes"][1][field] = value
+        with pytest.raises(refine.RefineError) as err:
+            refine.plan(b, prop)
+        assert any(message in e for e in err.value.errors), (field, err.value.errors)

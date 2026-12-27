@@ -57,6 +57,8 @@ def _check_obligations(
     obligations = payload.get("independent_obligations") or []
     if not obligations:
         return ["independent_obligations is required (the reviewer's own inventory from the sources)"]
+    transcribed = payload.get("visual_transcriptions")
+    own = transcribed if isinstance(transcribed, dict) else {}
     lines = _source_lines(run, payload)
     errors: list[str] = []
     seen: set[str] = set()
@@ -72,7 +74,7 @@ def _check_obligations(
                 continue
             merged = {**ob, **part}
             side_keys = keys[side]["items"] | keys[side]["criteria"]
-            for e in _check_obligation(label, merged, lines, claim_keys, side_keys):
+            for e in _check_obligation(label, merged, lines, claim_keys, side_keys, own):
                 # the quote and locator are shared: report them once, under the left side
                 shared = e.startswith(f"{label}: quote") or "locator" in e or "lines " in e
                 if side == "left" or not shared:

@@ -36,9 +36,11 @@ Read all ledgers. Merge equivalent reader obligations into atomic claims (keep e
  "claims": [{"key": "C1", "text": "...", "category": "functional", "sources": ["<SRC-ID>:R1"],
              "uncertainty": {"level": "confirmed"}}],
  "decisions": [{"key": "D1", "text": "...", "status": "approved", "supersedes": ["C4"], "sources": ["<SRC-ID>:D1"]}],
- "rejected": [{"ref": "<SRC-ID>:R9", "reason": "informative heading, not an obligation"}]}
+ "rejected": [{"ref": "<SRC-ID>:R9", "reason": "informative heading, not an obligation"}],
+ "reader_notes": [{"ref": "<SRC-ID>:ambiguity:1", "status": "QUESTION", "reason": "sets the limit of the rule"},
+                  {"ref": "<SRC-ID>:exclusion:1", "status": "CLAIM", "claims": ["C6"]}]}
 ```
-A decision may supersede claims only when the source says it is approved. Submit: `pbd submit claims --file claims.json`.
+Every ambiguity and exclusion a reader recorded (`reader_notes` in the work order) ends somewhere: `CLAIM` (with `claims`), `DECISION` (with `decisions`), `QUESTION` (with a `reason`; the designer must then ask it, citing the ref) or `DISMISSED` (with a `reason`). A decision may supersede claims only when the source says it is approved. Submit: `pbd submit claims --file claims.json`.
 
 ## 5. Design
 Run the designer role ([designer.md](designer.md)) — yourself or a subagent — on `stages/claims.json` and the requested levels. Submit: `pbd submit design --file design.json`.

@@ -76,7 +76,7 @@ Depois reinicie a sessão do agente e peça, por exemplo: *"Gere o backlog compl
 | Refinar / Evoluir | Plano revisável, aprovação ligada ao digest, sem exclusão; decisões substituem claims e respondem perguntas; planos obsoletos detectados |
 | Planejar | Ordem segura por dependências; sprints só com capacidade conhecida; responsável pela história x executor da task, proposto x atual x derivado; story points e horas nunca convertidos nem somados entre pai e filho; desconhecido nunca vira zero |
 | Pacote | Pacote local para Azure DevOps (perfis Agile, Scrum, Basic, CMMI) → aprovação do plano exato → aplicação e releitura no **mock** (`MOCK_VERIFIED`); nunca escrita real |
-| Handoff | `ftd-handoff.json` + `ftd-instructions.md` para o FTD; `pbd handoff ftd-map` liga os Test Cases do FTD aos IDs da PBD só por ID exato |
+| Handoff | `ftd-handoff.json` + `instructions.md` para o FTD; `pbd handoff ftd-map` liga os Test Cases do FTD aos IDs da PBD só por ID exato; `pbd handoff ftd-impact` mostra quais histórias um resultado de teste atinge |
 
 O relatório pode usar a **aparência** Genérica, Azure DevOps ou Jira (só ícones originais e cores). O Jira não tem adaptador, mapeamento nem exportação na PBD; a aparência não muda a hierarquia nem o perfil de destino. A interface alterna entre português, inglês e espanhol offline; o conteúdo do backlog mantém o próprio idioma. [Relatório](docs/reporting.md) · [Azure (mock)](docs/azure.md) · [Planejamento](docs/planning-engineering.md) · [Itens de trabalho](docs/work-items.md)
 
@@ -94,7 +94,7 @@ Mais capturas e exemplos sintéticos para baixar e abrir estão no [README em in
 - **Qualificação determinística da v0.9.0** (só o agente principal, local): commit exato, testes, cobertura, catálogo de mutantes, Playwright, axe-core, empacotamento e execução em Linux em [docs/evidence/v0.9.0.md](docs/evidence/v0.9.0.md).
 - **As evidências semânticas são de commits anteriores** e não são reivindicadas para esta versão: [rodada corretiva](docs/evidence/corrective-round.md) e [qualificação final](docs/evidence/final-qualification.md), incluindo uma execução real do FTD que projetou 48 Test Cases (projetados, não executados). Num caso pequeno, um agente sem a skill igualou a PBD no gold com um terço dos tokens; a diferença medida foi a verificabilidade, não a cobertura.
 - **Acessibilidade.** O scan do axe-core reporta 0 violações em todas as visões; é um scan automático, não uma declaração de conformidade WCAG 2.2 AA.
-- **Limites em aberto** ([ledger](benchmarks/qualification-ledger.json)): variação dos geradores ao classificar perguntas bloqueantes (QL-020), leitura nativa de DOCX/XLSX indisponível no host Claude Code (QL-017), descoberta automática no Codex (QL-015), revisão com leitor de tela (QL-011), o FTD não grava IDs da PBD nativamente (QL-021).
+- **Limites em aberto** ([ledger](benchmarks/qualification-ledger.json)): variação dos geradores ao classificar perguntas bloqueantes (QL-020), leitura nativa de DOCX/XLSX indisponível no host Claude Code (QL-017), descoberta automática no Codex (QL-015), revisão com leitor de tela (QL-011), uma função grande de planejamento ainda por dividir (QL-022).
 
 ## Licença, atribuição e segurança
 

@@ -16,7 +16,9 @@ from xml.sax.saxutils import escape as xml_escape
 
 from pbd.core.canonical import digest, pretty_bytes
 from pbd.profiles import has_acceptance_field, native_type
+from pbd.render.i18n import Translator, resolve_locale
 from pbd.render.richtext import criteria_html, criterion_sentence, labels, strip_html
+from pbd.validation.invariants import disputed_items, inactive_work
 
 # Link reference names as used by the Azure DevOps work item API. Mapping adapted from
 # microsoft/azure-devops-mcp src/tools/work-items.ts (MIT, commit 2db70041); see ATTRIBUTION.md.
@@ -28,7 +30,6 @@ AZURE_LINK_TYPES = {
     "successor": "System.LinkTypes.Dependency-Forward",
     "predecessor": "System.LinkTypes.Dependency-Reverse",
 }
-TYPE_ORDER = {"epic": 0, "feature": 1, "story": 2, "enabler": 2, "spike": 2, "bug": 2, "task": 3}
 CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 
 
@@ -199,10 +200,10 @@ def item_rows(backlog: dict[str, Any]) -> list[list[str]]:
         "origin",
         "readiness",
         "readiness_review",
+        "in_scope",
     ]
     rows = [header]
-    from pbd.validation.invariants import disputed_items
-
+    replaced = inactive_work({i["id"]: i for i in backlog["items"]}, {})
     disputed = disputed_items(backlog)
     for item in tree_order(backlog):
         crits = by_parent.get(item["id"], [])
@@ -219,6 +220,7 @@ def item_rows(backlog: dict[str, Any]) -> list[list[str]]:
                 item["origin"],
                 (item.get("readiness") or {}).get("status", "unassessed"),
                 "disputed" if item["id"] in disputed else "",
+                "no" if item["id"] in replaced else "yes",
             ]
         )
     return rows
@@ -381,6 +383,29 @@ def mermaid(backlog: dict[str, Any]) -> str:
 
 
 # ---------------------------------------------------------------------------- Azure local package
+def _waiting_html(backlog: dict[str, Any], item: dict[str, Any], disputes: dict[str, str]) -> str:
+    """Why work cannot start now, in the language of the backlog, for whoever only sees the tracker.
+    Work that is ready, or that nobody assessed, gets no text."""
+    readiness = item.get("readiness") or {}
+    status = readiness.get("status")
+    dispute = disputes.get(item["id"])
+    if status not in ("partial", "blocked", "deferred") and dispute is None:
+        return ""
+    t = Translator(resolve_locale(backlog["language"]))
+    named = {q["id"]: q["text"] for q in backlog["questions"]}
+    named |= {i["id"]: i["title"] for i in backlog["items"]}
+    shown = t.enum("readiness", status if dispute is None else "disputed")
+    out = f"<p><strong>{t('rd.title')}:</strong> {xml_escape(shown)}. "
+    out += f"{xml_escape(str(readiness.get('rationale', '')))}</p>"
+    if dispute:
+        out += f"<p><strong>{t('rd.review')}:</strong> {xml_escape(dispute)}</p>"
+    refs = [str(named.get(b["ref"], b["ref"])) for b in readiness.get("blocked_by", [])]
+    if refs:
+        listed = "".join(f"<li>{xml_escape(r)}</li>" for r in refs)
+        out += f"<p><strong>{t('rd.blocked_by')}:</strong></p><ul>{listed}</ul>"
+    return out
+
+
 def azure_package(backlog: dict[str, Any], profile: dict[str, Any]) -> tuple[dict[str, Any], list[list[str]]]:
     """Local import package (never an authorization to publish). Relation URLs are placeholders
     ``pbd:<PBD-ID>`` resolved only by an approved publisher after target discovery (M3)."""
@@ -388,20 +413,28 @@ def azure_package(backlog: dict[str, Any], profile: dict[str, Any]) -> tuple[dic
     lab = labels(backlog["language"])
     by_parent = criteria_by_parent(backlog)
     limitations = list(profile.get("limitations", []))
-    work_items = []
+    work_items: list[dict[str, Any]] = []
     graph: dict[str, set[str]] = {
         i["id"]: ({i["parent"]} if i["parent"] else set()) for i in backlog["items"]
     }
     order = list(TopologicalSorter(graph).static_order())
     items = {i["id"]: i for i in backlog["items"]}
+    disputes = disputed_items(backlog)
+    inactive = inactive_work(items, {c["id"]: c for c in backlog["criteria"]})
     for iid in order:
         item = items[iid]
+        if iid in inactive:
+            limitations.append(f"{iid}: replaced or out of scope, not sent; close it by hand if it is there")
+            continue
+        parent = item["parent"] if item["parent"] not in inactive else None
+        if parent != item["parent"]:
+            limitations.append(f"{iid}: sent without a parent, because {item['parent']} was replaced")
         ntype = native_type(profile, item["type"])
         if ntype is None:
             limitations.append(f"{iid}: profile {profile['id']} has no native type for {item['type']}")
             continue
         description = item.get("description", {}).get("value", "")
-        crits = by_parent.get(iid, [])
+        crits = [c for c in by_parent.get(iid, []) if c["id"] not in inactive]
         values: dict[str, Any] = {fields["title"]: item["title"]}
         if crits:
             rendered = criteria_html(crits, item.get("acceptance_style", "list"), backlog["language"])
@@ -410,7 +443,7 @@ def azure_package(backlog: dict[str, Any], profile: dict[str, Any]) -> tuple[dic
             else:
                 description += f"<p><strong>{lab['acceptance']}</strong></p>{rendered}"
                 limitations.append(f"{iid}: acceptance criteria appended to description (no separate field)")
-        values[fields["description"]] = description
+        values[fields["description"]] = description + _waiting_html(backlog, item, disputes)
         tag = profile.get("type_tags", {}).get(item["type"])
         if tag and fields.get("tags"):
             values[fields["tags"]] = tag
@@ -433,15 +466,17 @@ def azure_package(backlog: dict[str, Any], profile: dict[str, Any]) -> tuple[dic
             for k in values
             if k in (fields.get("description"), fields.get("acceptance"))
         ]
-        if item["parent"]:
+        if parent:
             patch.append(
                 {
                     "op": "add",
                     "path": "/relations/-",
-                    "value": {"rel": AZURE_LINK_TYPES["parent"], "url": f"pbd:{item['parent']}"},
+                    "value": {"rel": AZURE_LINK_TYPES["parent"], "url": f"pbd:{parent}"},
                 }
             )
         for rel in backlog["relations"]:
+            if rel["source"] in inactive:
+                continue
             if rel["type"] == "predecessor" and rel["target"] == iid and rel["status"] != "rejected":
                 patch.append(
                     {
@@ -454,7 +489,7 @@ def azure_package(backlog: dict[str, Any], profile: dict[str, Any]) -> tuple[dic
             {
                 "pbd_id": iid,
                 "work_item_type": ntype,
-                "parent_pbd_id": item["parent"],
+                "parent_pbd_id": parent,
                 "fields": values,
                 "proposed_fields_not_written": proposals,
                 "patch": patch,

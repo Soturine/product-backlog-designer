@@ -164,3 +164,18 @@ def test_journal_detects_entry_spliced_from_another_journal(tmp_path: Path) -> N
     a.path.write_bytes(b"\n".join([a_lines[0], b_lines[1]]) + b"\n")
     with pytest.raises(JournalError, match="chain broken"):
         a.verify()
+
+
+def test_timeline_reports_waiting_and_rejections_without_inventing_cost(tmp_path: Path) -> None:
+    state = RunState.create(tmp_path, "generate")
+    state.journal.append("submission_rejected", {"stage": "design", "errors": 3})
+    state.complete("inventory", "sha256:" + "1" * 64, "sha256:" + "2" * 64)
+    timeline = state.timeline()
+    assert [e["event"] for e in timeline["events"]] == [
+        "run_created",
+        "submission_rejected",
+        "stage_complete",
+    ]
+    assert timeline["events"][0]["since_previous_s"] is None
+    assert all(e["since_previous_s"] >= 0 for e in timeline["events"][1:])
+    assert timeline["rejected_submissions"] == {"design": 1} and timeline["cost"].startswith("unknown")

@@ -37,6 +37,7 @@ markers = ["property: hypothesis property tests", "playwright: browser tests (of
 line-length = 110
 target-version = "py311"
 src = ["src", "tests", "tools"]
+extend-exclude = ["benchmarks/cases"]  # frozen example sources
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF"]

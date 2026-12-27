@@ -1,0 +1,937 @@
+{
+  "authority_note": "PBD is not an authority for test design. Read the original sources below independently; use requirements, criteria and questions only as context and seeds.",
+  "backlog_digest": "sha256:4305d11ad5f49904b15f504d3d5530f444373f6b2e18247ee6e1f7d406dc2853",
+  "decisions": [],
+  "ftd_request_draft": {
+    "ambiguities": [
+      "Qual é o valor da caução e quais ferramentas são consideradas caras?"
+    ],
+    "guidance": [
+      "Derive test cases from the functional authority; PBD criteria are seeds, not coverage evidence.",
+      "Write test cases in pt-BR."
+    ],
+    "seeds": [
+      {
+        "section": "Reservar uma ferramenta disponível",
+        "text": "[PBD-AC-S2JC0GR62GFC · CA-01] uma ferramenta disponível — o membro a reserva — a ferramenta aparece como reservada para todos os membros"
+      },
+      {
+        "section": "Reservar uma ferramenta disponível",
+        "text": "[PBD-AC-45E5KM2WNQ2Y · CA-02] uma ferramenta já reservada por um vizinho — outro membro tenta reservá-la — nenhuma nova reserva é criada — a reserva existente continua com o primeiro vizinho"
+      },
+      {
+        "section": "Reservar uma ferramenta disponível",
+        "text": "[PBD-AC-20JJS39G7KPB · CA-03] um pedido de reserva já atendido — o mesmo membro envia o mesmo pedido de novo — o membro continua com uma única reserva daquela ferramenta"
+      },
+      {
+        "section": "Respeitar o limite de reservas da categoria",
+        "text": "[PBD-AC-4342JP0N2NY3 · CA-01] um membro comum com 2 reservas ativas — ele tenta reservar mais uma ferramenta — o pedido não cria reserva — ele continua com 2 reservas"
+      },
+      {
+        "section": "Respeitar o limite de reservas da categoria",
+        "text": "[PBD-AC-X9YSHP8KDQ3N · CA-02] um voluntário com 4 reservas ativas — ele tenta reservar mais uma ferramenta — o pedido não cria reserva — ele continua com 4 reservas"
+      },
+      {
+        "section": "Cancelar uma reserva",
+        "text": "[PBD-AC-K62Q9S0KK9HH · CA-01] uma reserva ativa do próprio membro — ele a cancela — a reserva deixa de aparecer entre as dele — a ferramenta volta a aparecer como disponível"
+      },
+      {
+        "section": "Cancelar uma reserva",
+        "text": "[PBD-AC-BMQTADMMF9FE · CA-02] uma reserva ativa de um membro — outro membro que não é zelador tenta cancelá-la — a reserva continua ativa"
+      },
+      {
+        "section": "Cancelar uma reserva",
+        "text": "[PBD-AC-TDFHP0JSBVQX · CA-03] uma reserva ativa de um membro — o zelador a cancela — a reserva é encerrada — a ferramenta volta a aparecer como disponível"
+      },
+      {
+        "section": "Chegar às próprias reservas pelo menu",
+        "text": "[PBD-AC-F8S65WSNWVZM · CA-01] o membro na tela normal — ele escolhe Minhas reservas no menu — a lista das reservas dele é aberta"
+      },
+      {
+        "section": "Chegar às próprias reservas pelo menu",
+        "text": "[PBD-AC-7GG47WYCTY8Q · CA-02] o membro na tela compacta — ele escolhe Minhas reservas no menu — a lista das reservas dele é aberta"
+      }
+    ],
+    "sources": [
+      {
+        "path": "docs/prd.md",
+        "purpose": "functional source selected for PBD",
+        "role": "FUNCTIONAL_AUTHORITY"
+      },
+      {
+        "path": "docs/limites.csv",
+        "purpose": "functional source selected for PBD",
+        "role": "FUNCTIONAL_AUTHORITY"
+      },
+      {
+        "path": "docs/api.yaml",
+        "purpose": "technical source selected for PBD",
+        "role": "TECHNICAL_CONTEXT"
+      }
+    ]
+  },
+  "handoff_version": "1.2",
+  "kind": "pbd.ftd-handoff",
+  "language": "pt-BR",
+  "note": "PBD does not create Test Cases; FTD owns them.",
+  "open_questions": [
+    {
+      "affects": [
+        "PBD-CLM-4R9TD60AXZQ7",
+        "PBD-SPIKE-YHBQ5KMHP7V0",
+        "PBD-STORY-WK0AV2WSM38A"
+      ],
+      "blocking": true,
+      "id": "PBD-Q-0BTCFSJ2B63W",
+      "impact": "Impede construir e verificar a caução; o resto da reserva não depende disso.",
+      "text": "Qual é o valor da caução e quais ferramentas são consideradas caras?"
+    }
+  ],
+  "pbd_version": "0.9.0",
+  "requirements": [
+    {
+      "category": "functional",
+      "disposition": "COVERED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 7,
+            "line_start": 7,
+            "member": "prd.md",
+            "quote_digest": "sha256:62d23fe1677c4f783825403961eed49ed723136454257764abe8c19247b94c4f",
+            "source_id": "PBD-SRC-WDH568ZP3ME7",
+            "source_version": "ef9a270503a95501"
+          },
+          "quote": "O membro reserva uma ferramenta disponível"
+        },
+        {
+          "locator": {
+            "line_end": 7,
+            "line_start": 7,
+            "member": "prd.md",
+            "quote_digest": "sha256:785a6c62dbcc7b87eee8ae1db6f16e8f32bcc39f11deac3e02ed7d627c6dd746",
+            "source_id": "PBD-SRC-WDH568ZP3ME7",
+            "source_version": "ef9a270503a95501"
+          },
+          "quote": "a ferramenta aparece como reservada para todos"
+        }
+      ],
+      "id": "PBD-CLM-E9012B7WXE36",
+      "key": null,
+      "superseded": false,
+      "text": "O membro reserva uma ferramenta disponível, que passa a aparecer como reservada para todos"
+    },
+    {
+      "category": "functional",
+      "disposition": "COVERED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 8,
+            "line_start": 8,
+            "member": "prd.md",
+            "quote_digest": "sha256:3db20a1b5138e26c4d830e1fb2f90d0515ea7e93e96847fd5606ea4a203e1cbf",
+            "source_id": "PBD-SRC-WDH568ZP3ME7",
+            "source_version": "ef9a270503a95501"
+          },
+          "quote": "não pode ser reservada por outra pessoa"
+        }
+      ],
+      "id": "PBD-CLM-7K7S2J5DHZPH",
+      "key": null,
+      "superseded": false,
+      "text": "Uma ferramenta já reservada não pode ser reservada por outra pessoa"
+    },
+    {
+      "category": "functional",
+      "disposition": "COVERED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 9,
+            "line_start": 9,
+            "member": "prd.md",
+            "quote_digest": "sha256:0def33efabee50f33512060c553e95215fc2e11018ed8878e695b7d39dd18df1",
+            "source_id": "PBD-SRC-WDH568ZP3ME7",
+            "source_version": "ef9a270503a95501"
+          },
+          "quote": "no máximo o número de reservas da sua categoria"
+        },
+        {
+          "locator": {
+            "line_end": 2,
+            "line_start": 2,
+            "member": "limites.csv",
+            "quote_digest": "sha256:6ad898cbcd09c4c61166e12cc5622ebeb09958a8ceba7c08ad24772d9c9353e6",
+            "source_id": "PBD-SRC-EFCKGGPY91QV",
+            "source_version": "7701d4f8630b8530"
+          },
+          "quote": "comum,2"
+        }
+      ],
+      "id": "PBD-CLM-957CVQHJ2B1G",
+      "key": null,
+      "superseded": false,
+      "text": "O membro comum tem no máximo 2 reservas ao mesmo tempo"
+    },
+    {
+      "category": "functional",
+      "disposition": "COVERED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 3,
+            "line_start": 3,
+            "member": "limites.csv",
+            "quote_digest": "sha256:add9f1134affa21a2aecf86b9ea352a505515ad01bbc3a4eb11b681567c49c86",
+            "source_id": "PBD-SRC-EFCKGGPY91QV",
+            "source_version": "7701d4f8630b8530"
+          },
+          "quote": "voluntario,4"
+        }
+      ],
+      "id": "PBD-CLM-DZKVA5CZ151K",
+      "key": null,
+      "superseded": false,
+      "text": "O voluntário tem no máximo 4 reservas ao mesmo tempo"
+    },
+    {
+      "category": "functional",
+      "disposition": "COVERED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 10,
+            "line_start": 10,
+            "member": "prd.md",
+            "quote_digest": "sha256:db8f522b710bcf31ad0a83ef8eb095881a427edb87aea16daeb1f8ccb43f238e",
+            "source_id": "PBD-SRC-WDH568ZP3ME7",
+            "source_version": "ef9a270503a95501"
+          },
+          "quote": "duas vezes não cria duas reservas"
+        },
+        {
+          "locator": {
+            "line_end": 20,
+            "line_start": 20,
+            "member": "api.yaml",
+            "quote_digest": "sha256:87a905589b2aaf310c084a5795c630e750fd850840445e151af81a11e1f662a3",
+            "source_id": "PBD-SRC-JKYMJ21TCWBM",
+            "source_version": "c967ba07a1e523a8"
+          },
+          "quote": "O pedido repetido devolve a reserva que ja existe"
+        }
+      ],
+      "id": "PBD-CLM-QWVC8G1S9HK2",
+      "key": null,
+      "superseded": false,
+      "text": "O mesmo pedido de reserva enviado duas vezes não cria duas reservas"
+    },
+    {
+      "category": "functional",
+      "disposition": "COVERED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 14,
+            "line_start": 14,
+            "member": "prd.md",
+            "quote_digest": "sha256:334732d7a3da429d5da942ad9d4c7eb58d7ef6c64b5d6563678d01e9982e724d",
+            "source_id": "PBD-SRC-WDH568ZP3ME7",
+            "source_version": "ef9a270503a95501"
+          },
+          "quote": "O membro cancela a própria reserva"
+        }
+      ],
+      "id": "PBD-CLM-H5N6FVPT89E0",
+      "key": null,
+      "superseded": false,
+      "text": "O membro cancela a própria reserva"
+    },
+    {
+      "category": "security",
+      "disposition": "COVERED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 15,
+            "line_start": 15,
+            "member": "prd.md",
+            "quote_digest": "sha256:7d1af1550065b91969f2002bb87c008f9135db666f4ab343ebfcdc0e18fe6bea",
+            "source_id": "PBD-SRC-WDH568ZP3ME7",
+            "source_version": "ef9a270503a95501"
+          },
+          "quote": "Só o zelador cancela a reserva de outra pessoa"
+        },
+        {
+          "locator": {
+            "line_end": 27,
+            "line_start": 27,
+            "member": "api.yaml",
+            "quote_digest": "sha256:54fa35351dc9526e03d33a5949e7f6b3f92c848abc2444aa9216067e17a9f721",
+            "source_id": "PBD-SRC-JKYMJ21TCWBM",
+            "source_version": "c967ba07a1e523a8"
+          },
+          "quote": "Quem pediu nao pode cancelar"
+        }
+      ],
+      "id": "PBD-CLM-716RR08JH39X",
+      "key": null,
+      "superseded": false,
+      "text": "Só o zelador cancela a reserva de outra pessoa"
+    },
+    {
+      "category": "functional",
+      "disposition": "COVERED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 16,
+            "line_start": 16,
+            "member": "prd.md",
+            "quote_digest": "sha256:86a36065f540ae2dc8c851cbdee26f59a186bee9fdce32b0ceee2b7a78c21e0c",
+            "source_id": "PBD-SRC-WDH568ZP3ME7",
+            "source_version": "ef9a270503a95501"
+          },
+          "quote": "a ferramenta volta a ficar disponível"
+        }
+      ],
+      "id": "PBD-CLM-PSDR3Y3VTFBP",
+      "key": null,
+      "superseded": false,
+      "text": "Depois de um cancelamento a ferramenta volta a ficar disponível"
+    },
+    {
+      "category": "functional",
+      "disposition": "COVERED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 20,
+            "line_start": 20,
+            "member": "prd.md",
+            "quote_digest": "sha256:0e8f50a831417d35d059ea7629f9bc203ed4f4476deb063f78a1a77f963e2e74",
+            "source_id": "PBD-SRC-WDH568ZP3ME7",
+            "source_version": "ef9a270503a95501"
+          },
+          "quote": "tanto na tela normal quanto na tela compacta"
+        }
+      ],
+      "id": "PBD-CLM-P4QXSD6G0DNJ",
+      "key": null,
+      "superseded": false,
+      "text": "O membro chega às suas reservas pelo item Minhas reservas do menu, na tela normal e na compacta"
+    },
+    {
+      "category": "functional",
+      "disposition": "QUESTION_REQUIRED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 24,
+            "line_start": 24,
+            "member": "prd.md",
+            "quote_digest": "sha256:250727d0509aa4533274053a8a835e081563d5e3ce04eb51deeefba4d2c34a4c",
+            "source_id": "PBD-SRC-WDH568ZP3ME7",
+            "source_version": "ef9a270503a95501"
+          },
+          "quote": "Ferramentas caras exigem caução"
+        }
+      ],
+      "id": "PBD-CLM-4R9TD60AXZQ7",
+      "key": null,
+      "superseded": false,
+      "text": "Ferramentas caras exigem caução, com valor e lista ainda por definir"
+    },
+    {
+      "category": "integration",
+      "disposition": "DEFERRED",
+      "evidence": [
+        {
+          "locator": {
+            "line_end": 6,
+            "line_start": 6,
+            "member": "api.yaml",
+            "quote_digest": "sha256:38897e20a3ffc64ea37f8270456bc199b03f7f80e1843457d0f404d78b80ce13",
+            "source_id": "PBD-SRC-JKYMJ21TCWBM",
+            "source_version": "c967ba07a1e523a8"
+          },
+          "quote": "operationId: listTools"
+        }
+      ],
+      "id": "PBD-CLM-VTDK70MG2M5F",
+      "key": null,
+      "superseded": false,
+      "text": "O contrato da API nomeia listTools, listMyReservations, createReservation e cancelReservation"
+    }
+  ],
+  "run_id": "PBD-RUN-AHM6Z6QHJC3A",
+  "seed_links": [
+    {
+      "pbd_ids": [
+        "PBD-AC-S2JC0GR62GFC",
+        "PBD-STORY-AJTTWXXSGB1F"
+      ],
+      "seed": 1
+    },
+    {
+      "pbd_ids": [
+        "PBD-AC-45E5KM2WNQ2Y",
+        "PBD-STORY-AJTTWXXSGB1F"
+      ],
+      "seed": 2
+    },
+    {
+      "pbd_ids": [
+        "PBD-AC-20JJS39G7KPB",
+        "PBD-STORY-AJTTWXXSGB1F"
+      ],
+      "seed": 3
+    },
+    {
+      "pbd_ids": [
+        "PBD-AC-4342JP0N2NY3",
+        "PBD-STORY-ZDT6XEF034WM"
+      ],
+      "seed": 4
+    },
+    {
+      "pbd_ids": [
+        "PBD-AC-X9YSHP8KDQ3N",
+        "PBD-STORY-ZDT6XEF034WM"
+      ],
+      "seed": 5
+    },
+    {
+      "pbd_ids": [
+        "PBD-AC-K62Q9S0KK9HH",
+        "PBD-STORY-AFDPWCBSSYTA"
+      ],
+      "seed": 6
+    },
+    {
+      "pbd_ids": [
+        "PBD-AC-BMQTADMMF9FE",
+        "PBD-STORY-AFDPWCBSSYTA"
+      ],
+      "seed": 7
+    },
+    {
+      "pbd_ids": [
+        "PBD-AC-TDFHP0JSBVQX",
+        "PBD-STORY-AFDPWCBSSYTA"
+      ],
+      "seed": 8
+    },
+    {
+      "pbd_ids": [
+        "PBD-AC-F8S65WSNWVZM",
+        "PBD-STORY-TZFCK2NR7TJK"
+      ],
+      "seed": 9
+    },
+    {
+      "pbd_ids": [
+        "PBD-AC-7GG47WYCTY8Q",
+        "PBD-STORY-TZFCK2NR7TJK"
+      ],
+      "seed": 10
+    }
+  ],
+  "sources": [
+    {
+      "authority": "functional",
+      "digest": "sha256:ef9a270503a9550170d10e216fe4502e52dcfc2ce40ddb8fb39b4256fa565adb",
+      "ftd_role": "FUNCTIONAL_AUTHORITY",
+      "members": [
+        {
+          "digest": "sha256:56cae0748cba79aac383a37bd2b58c4ecd39808218062ded104e878471ce08b9",
+          "path": "prd.md",
+          "status": "read"
+        }
+      ],
+      "read_status": "complete",
+      "selector": "docs/prd.md"
+    },
+    {
+      "authority": "functional",
+      "digest": "sha256:7701d4f8630b8530a65a9a8b3dad449e38f4e8c0f9adff4de880f6e027689440",
+      "ftd_role": "FUNCTIONAL_AUTHORITY",
+      "members": [
+        {
+          "digest": "sha256:5f6c1b4b7322fdbe136c814826ef155a83033180b820ffd5bd8f2b4f22b8f0e3",
+          "path": "limites.csv",
+          "status": "read"
+        }
+      ],
+      "read_status": "complete",
+      "selector": "docs/limites.csv"
+    },
+    {
+      "authority": "technical",
+      "digest": "sha256:c967ba07a1e523a832416425283c741db6d4c5f8101f321cd66a47441c3d9503",
+      "ftd_role": "TECHNICAL_CONTEXT",
+      "members": [
+        {
+          "digest": "sha256:d467c7a1feab627f1a227c33ae14d249d35b58ed194d9b79f35a8f4383cee75e",
+          "path": "api.yaml",
+          "status": "read"
+        }
+      ],
+      "read_status": "complete",
+      "selector": "docs/api.yaml"
+    }
+  ],
+  "synthetic": false,
+  "test_cases": [],
+  "work_items": [
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-E9012B7WXE36",
+        "PBD-CLM-H5N6FVPT89E0",
+        "PBD-CLM-P4QXSD6G0DNJ"
+      ],
+      "id": "PBD-EPIC-25R6V5FRFHTK",
+      "key": null,
+      "parent": null,
+      "status": "reviewed",
+      "title": "Empréstimo de ferramentas entre vizinhos",
+      "tracker_links": [],
+      "type": "epic"
+    },
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-E9012B7WXE36",
+        "PBD-CLM-7K7S2J5DHZPH",
+        "PBD-CLM-957CVQHJ2B1G",
+        "PBD-CLM-DZKVA5CZ151K",
+        "PBD-CLM-QWVC8G1S9HK2"
+      ],
+      "id": "PBD-FEAT-NSXKW7GKN6ZV",
+      "key": null,
+      "parent": "PBD-EPIC-25R6V5FRFHTK",
+      "status": "reviewed",
+      "title": "Reservar com limite por categoria",
+      "tracker_links": [],
+      "type": "feature"
+    },
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-H5N6FVPT89E0",
+        "PBD-CLM-716RR08JH39X",
+        "PBD-CLM-PSDR3Y3VTFBP",
+        "PBD-CLM-P4QXSD6G0DNJ"
+      ],
+      "id": "PBD-FEAT-VNJJGBXC3F6W",
+      "key": null,
+      "parent": "PBD-EPIC-25R6V5FRFHTK",
+      "status": "reviewed",
+      "title": "Cancelar e acompanhar reservas",
+      "tracker_links": [],
+      "type": "feature"
+    },
+    {
+      "acceptance": [
+        {
+          "claim_refs": [
+            "PBD-CLM-E9012B7WXE36"
+          ],
+          "condition": "uma ferramenta disponível",
+          "expected_outcomes": [
+            "a ferramenta aparece como reservada para todos os membros"
+          ],
+          "id": "PBD-AC-S2JC0GR62GFC",
+          "key": null,
+          "status": "confirmed",
+          "text": null,
+          "trigger": "o membro a reserva",
+          "visible_id": "CA-01"
+        },
+        {
+          "claim_refs": [
+            "PBD-CLM-7K7S2J5DHZPH"
+          ],
+          "condition": "uma ferramenta já reservada por um vizinho",
+          "expected_outcomes": [
+            "nenhuma nova reserva é criada",
+            "a reserva existente continua com o primeiro vizinho"
+          ],
+          "id": "PBD-AC-45E5KM2WNQ2Y",
+          "key": null,
+          "status": "confirmed",
+          "text": null,
+          "trigger": "outro membro tenta reservá-la",
+          "visible_id": "CA-02"
+        },
+        {
+          "claim_refs": [
+            "PBD-CLM-QWVC8G1S9HK2"
+          ],
+          "condition": "um pedido de reserva já atendido",
+          "expected_outcomes": [
+            "o membro continua com uma única reserva daquela ferramenta"
+          ],
+          "id": "PBD-AC-20JJS39G7KPB",
+          "key": null,
+          "status": "confirmed",
+          "text": null,
+          "trigger": "o mesmo membro envia o mesmo pedido de novo",
+          "visible_id": "CA-03"
+        }
+      ],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-E9012B7WXE36",
+        "PBD-CLM-7K7S2J5DHZPH",
+        "PBD-CLM-QWVC8G1S9HK2"
+      ],
+      "id": "PBD-STORY-AJTTWXXSGB1F",
+      "key": null,
+      "parent": "PBD-FEAT-NSXKW7GKN6ZV",
+      "readiness": {
+        "rationale": "A regra e o resultado esperado estão nas fontes.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Reservar uma ferramenta disponível",
+      "tracker_links": [],
+      "type": "story"
+    },
+    {
+      "acceptance": [
+        {
+          "claim_refs": [
+            "PBD-CLM-957CVQHJ2B1G"
+          ],
+          "condition": "um membro comum com 2 reservas ativas",
+          "expected_outcomes": [
+            "o pedido não cria reserva",
+            "ele continua com 2 reservas"
+          ],
+          "id": "PBD-AC-4342JP0N2NY3",
+          "key": null,
+          "status": "confirmed",
+          "text": null,
+          "trigger": "ele tenta reservar mais uma ferramenta",
+          "visible_id": "CA-01"
+        },
+        {
+          "claim_refs": [
+            "PBD-CLM-DZKVA5CZ151K"
+          ],
+          "condition": "um voluntário com 4 reservas ativas",
+          "expected_outcomes": [
+            "o pedido não cria reserva",
+            "ele continua com 4 reservas"
+          ],
+          "id": "PBD-AC-X9YSHP8KDQ3N",
+          "key": null,
+          "status": "confirmed",
+          "text": null,
+          "trigger": "ele tenta reservar mais uma ferramenta",
+          "visible_id": "CA-02"
+        }
+      ],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-957CVQHJ2B1G",
+        "PBD-CLM-DZKVA5CZ151K"
+      ],
+      "id": "PBD-STORY-ZDT6XEF034WM",
+      "key": null,
+      "parent": "PBD-FEAT-NSXKW7GKN6ZV",
+      "readiness": {
+        "rationale": "Os dois limites estão na tabela da associação.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Respeitar o limite de reservas da categoria",
+      "tracker_links": [],
+      "type": "story"
+    },
+    {
+      "acceptance": [
+        {
+          "claim_refs": [
+            "PBD-CLM-H5N6FVPT89E0",
+            "PBD-CLM-PSDR3Y3VTFBP"
+          ],
+          "condition": "uma reserva ativa do próprio membro",
+          "expected_outcomes": [
+            "a reserva deixa de aparecer entre as dele",
+            "a ferramenta volta a aparecer como disponível"
+          ],
+          "id": "PBD-AC-K62Q9S0KK9HH",
+          "key": null,
+          "status": "confirmed",
+          "text": null,
+          "trigger": "ele a cancela",
+          "visible_id": "CA-01"
+        },
+        {
+          "claim_refs": [
+            "PBD-CLM-716RR08JH39X"
+          ],
+          "condition": "uma reserva ativa de um membro",
+          "expected_outcomes": [
+            "a reserva continua ativa"
+          ],
+          "id": "PBD-AC-BMQTADMMF9FE",
+          "key": null,
+          "status": "confirmed",
+          "text": null,
+          "trigger": "outro membro que não é zelador tenta cancelá-la",
+          "visible_id": "CA-02"
+        },
+        {
+          "claim_refs": [
+            "PBD-CLM-716RR08JH39X",
+            "PBD-CLM-PSDR3Y3VTFBP"
+          ],
+          "condition": "uma reserva ativa de um membro",
+          "expected_outcomes": [
+            "a reserva é encerrada",
+            "a ferramenta volta a aparecer como disponível"
+          ],
+          "id": "PBD-AC-TDFHP0JSBVQX",
+          "key": null,
+          "status": "confirmed",
+          "text": null,
+          "trigger": "o zelador a cancela",
+          "visible_id": "CA-03"
+        }
+      ],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-H5N6FVPT89E0",
+        "PBD-CLM-716RR08JH39X",
+        "PBD-CLM-PSDR3Y3VTFBP"
+      ],
+      "id": "PBD-STORY-AFDPWCBSSYTA",
+      "key": null,
+      "parent": "PBD-FEAT-VNJJGBXC3F6W",
+      "readiness": {
+        "rationale": "A regra e o resultado esperado estão nas fontes.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Cancelar uma reserva",
+      "tracker_links": [],
+      "type": "story"
+    },
+    {
+      "acceptance": [
+        {
+          "claim_refs": [
+            "PBD-CLM-P4QXSD6G0DNJ"
+          ],
+          "condition": "o membro na tela normal",
+          "expected_outcomes": [
+            "a lista das reservas dele é aberta"
+          ],
+          "id": "PBD-AC-F8S65WSNWVZM",
+          "key": null,
+          "status": "confirmed",
+          "text": null,
+          "trigger": "ele escolhe Minhas reservas no menu",
+          "visible_id": "CA-01"
+        },
+        {
+          "claim_refs": [
+            "PBD-CLM-P4QXSD6G0DNJ"
+          ],
+          "condition": "o membro na tela compacta",
+          "expected_outcomes": [
+            "a lista das reservas dele é aberta"
+          ],
+          "id": "PBD-AC-7GG47WYCTY8Q",
+          "key": null,
+          "status": "confirmed",
+          "text": null,
+          "trigger": "ele escolhe Minhas reservas no menu",
+          "visible_id": "CA-02"
+        }
+      ],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-P4QXSD6G0DNJ"
+      ],
+      "id": "PBD-STORY-TZFCK2NR7TJK",
+      "key": null,
+      "parent": "PBD-FEAT-VNJJGBXC3F6W",
+      "readiness": {
+        "rationale": "A regra e o resultado esperado estão nas fontes.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Chegar às próprias reservas pelo menu",
+      "tracker_links": [],
+      "type": "story"
+    },
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-4R9TD60AXZQ7"
+      ],
+      "id": "PBD-SPIKE-YHBQ5KMHP7V0",
+      "key": null,
+      "parent": "PBD-FEAT-NSXKW7GKN6ZV",
+      "readiness": {
+        "independent_of": [
+          {
+            "rationale": "A investigação serve para obter a resposta.",
+            "ref": "PBD-Q-0BTCFSJ2B63W"
+          }
+        ],
+        "rationale": "A conversa com a associação pode acontecer já; ela é que responde à pergunta.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Definir a caução com a associação",
+      "tracker_links": [],
+      "type": "spike"
+    },
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-4R9TD60AXZQ7"
+      ],
+      "id": "PBD-STORY-WK0AV2WSM38A",
+      "key": null,
+      "parent": "PBD-FEAT-NSXKW7GKN6ZV",
+      "readiness": {
+        "blocked_by": [
+          {
+            "rationale": "A regra depende do valor e da lista.",
+            "ref": "PBD-Q-0BTCFSJ2B63W"
+          }
+        ],
+        "rationale": "Sem valor e sem lista não há o que construir nem como verificar.",
+        "status": "blocked"
+      },
+      "status": "reviewed",
+      "title": "Pedir caução nas ferramentas caras",
+      "tracker_links": [],
+      "type": "story"
+    },
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-E9012B7WXE36",
+        "PBD-CLM-7K7S2J5DHZPH"
+      ],
+      "id": "PBD-TASK-ATX176H5EC76",
+      "key": null,
+      "parent": "PBD-STORY-AJTTWXXSGB1F",
+      "readiness": {
+        "rationale": "A regra e o resultado esperado estão nas fontes.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Gravar a reserva de forma única por ferramenta",
+      "tracker_links": [],
+      "type": "task"
+    },
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-QWVC8G1S9HK2"
+      ],
+      "id": "PBD-TASK-BPASD879ZDKZ",
+      "key": null,
+      "parent": "PBD-STORY-AJTTWXXSGB1F",
+      "readiness": {
+        "rationale": "A regra e o resultado esperado estão nas fontes.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Reconhecer o pedido repetido",
+      "tracker_links": [],
+      "type": "task"
+    },
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-957CVQHJ2B1G",
+        "PBD-CLM-DZKVA5CZ151K"
+      ],
+      "id": "PBD-TASK-13YQE5CMEZ1N",
+      "key": null,
+      "parent": "PBD-STORY-ZDT6XEF034WM",
+      "readiness": {
+        "rationale": "A regra e o resultado esperado estão nas fontes.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Aplicar o limite conforme a categoria",
+      "tracker_links": [],
+      "type": "task"
+    },
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-H5N6FVPT89E0",
+        "PBD-CLM-716RR08JH39X"
+      ],
+      "id": "PBD-TASK-NH13FJADXAV5",
+      "key": null,
+      "parent": "PBD-STORY-AFDPWCBSSYTA",
+      "readiness": {
+        "rationale": "A regra e o resultado esperado estão nas fontes.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Autorizar o cancelamento",
+      "tracker_links": [],
+      "type": "task"
+    },
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-PSDR3Y3VTFBP"
+      ],
+      "id": "PBD-TASK-M3A370JVQ805",
+      "key": null,
+      "parent": "PBD-STORY-AFDPWCBSSYTA",
+      "readiness": {
+        "rationale": "A regra e o resultado esperado estão nas fontes.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Devolver a ferramenta ao acervo",
+      "tracker_links": [],
+      "type": "task"
+    },
+    {
+      "acceptance": [],
+      "active": true,
+      "claim_refs": [
+        "PBD-CLM-P4QXSD6G0DNJ"
+      ],
+      "id": "PBD-TASK-MV8GCZ2FA1E3",
+      "key": null,
+      "parent": "PBD-STORY-TZFCK2NR7TJK",
+      "readiness": {
+        "rationale": "A regra e o resultado esperado estão nas fontes.",
+        "status": "ready"
+      },
+      "status": "reviewed",
+      "title": "Mostrar o item de menu nas duas telas",
+      "tracker_links": [],
+      "type": "task"
+    }
+  ]
+}

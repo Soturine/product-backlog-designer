@@ -8,7 +8,7 @@
           "partially_covered": 0
         },
         "examined": 1,
-        "inventory_digest": "sha256:195f96f6ad5bbf92baa525b558fd9c5fbfeba724796caf03a90bddfe743b30a7",
+        "inventory_digest": "sha256:dfaf0603f378c4231fa43595a89ebf26e11a4e5a8116fbc9fefaedc518fda389",
         "inventory_ref": "sources/inventory.json",
         "provenance": "independent_inventory",
         "reading_complete": true,
@@ -16,9 +16,9 @@
       },
       "evidence": [
         {
-          "digest": "sha256:320bb248a15ae1d3bde03af879ef9ae81c2890baf4398af23b97e62e375abc03",
+          "digest": "sha256:577477dce1d5b212ad4f74b7302d1b4a3387acd08a8b10f6cc934310f1fb559a",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -26,7 +26,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -56,9 +56,9 @@
       },
       "evidence": [
         {
-          "digest": "sha256:320bb248a15ae1d3bde03af879ef9ae81c2890baf4398af23b97e62e375abc03",
+          "digest": "sha256:577477dce1d5b212ad4f74b7302d1b4a3387acd08a8b10f6cc934310f1fb559a",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -66,7 +66,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -81,9 +81,9 @@
     {
       "evidence": [
         {
-          "digest": "sha256:320bb248a15ae1d3bde03af879ef9ae81c2890baf4398af23b97e62e375abc03",
+          "digest": "sha256:577477dce1d5b212ad4f74b7302d1b4a3387acd08a8b10f6cc934310f1fb559a",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -99,9 +99,9 @@
     {
       "evidence": [
         {
-          "digest": "sha256:320bb248a15ae1d3bde03af879ef9ae81c2890baf4398af23b97e62e375abc03",
+          "digest": "sha256:577477dce1d5b212ad4f74b7302d1b4a3387acd08a8b10f6cc934310f1fb559a",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -109,7 +109,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -127,7 +127,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -143,9 +143,9 @@
     {
       "evidence": [
         {
-          "digest": "sha256:320bb248a15ae1d3bde03af879ef9ae81c2890baf4398af23b97e62e375abc03",
+          "digest": "sha256:577477dce1d5b212ad4f74b7302d1b4a3387acd08a8b10f6cc934310f1fb559a",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -153,14 +153,14 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
         }
       ],
       "id": "G06",
-      "reason": "7 criteria reviewed individually",
+      "reason": "7 criteria reviewed individually; 1 confirmed minor finding recorded",
       "scope": "Acceptance Quality",
       "status": "PASS",
       "validator_version": "0.9.0",
@@ -171,7 +171,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -187,9 +187,9 @@
     {
       "evidence": [
         {
-          "digest": "sha256:320bb248a15ae1d3bde03af879ef9ae81c2890baf4398af23b97e62e375abc03",
+          "digest": "sha256:577477dce1d5b212ad4f74b7302d1b4a3387acd08a8b10f6cc934310f1fb559a",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -197,7 +197,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -215,7 +215,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -239,9 +239,9 @@
     {
       "evidence": [
         {
-          "digest": "sha256:320bb248a15ae1d3bde03af879ef9ae81c2890baf4398af23b97e62e375abc03",
+          "digest": "sha256:577477dce1d5b212ad4f74b7302d1b4a3387acd08a8b10f6cc934310f1fb559a",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -265,9 +265,9 @@
     {
       "evidence": [
         {
-          "digest": "sha256:320bb248a15ae1d3bde03af879ef9ae81c2890baf4398af23b97e62e375abc03",
+          "digest": "sha256:577477dce1d5b212ad4f74b7302d1b4a3387acd08a8b10f6cc934310f1fb559a",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -275,7 +275,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -293,7 +293,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -317,9 +317,9 @@
     {
       "evidence": [
         {
-          "digest": "sha256:320bb248a15ae1d3bde03af879ef9ae81c2890baf4398af23b97e62e375abc03",
+          "digest": "sha256:577477dce1d5b212ad4f74b7302d1b4a3387acd08a8b10f6cc934310f1fb559a",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-CPMWEJDRSVM2",
+          "run_id": "PBD-RUN-7DK5CNBVWCJY",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -350,6 +350,6 @@
     }
   ],
   "kind": "pbd.gate-report",
-  "run_id": "PBD-RUN-CPMWEJDRSVM2",
+  "run_id": "PBD-RUN-7DK5CNBVWCJY",
   "schema_version": "1.2.0"
 }

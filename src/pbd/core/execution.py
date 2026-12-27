@@ -11,8 +11,6 @@ from __future__ import annotations
 
 from typing import Any
 
-TIERS = ("economy", "standard", "strong")
-
 PROFILES: dict[str, dict[str, Any]] = {
     "economical": {
         "summary": "Lowest cost: few concurrent agents, cheapest capable tier, context reused where safe.",

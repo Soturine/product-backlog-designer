@@ -5,7 +5,7 @@
    text after normalisation — NOT proof of an administrative change; an agent must compare the originals) and
    **content** changes with line hunks. Interpreting a content change is agent work.
 2. The agent writes an evolution proposal: the refinement operations plus lineage and decisions
-   (``split_item``, ``merge_items``, ``add_decision`` superseding claims, ``supersede_item``).
+   (``split_item``, ``merge_items``, ``add_decision`` superseding claims, ``add_claim``, ``supersede_item``).
    ``plan`` (refine) keeps every ID, refuses recreating an item only because its title changed,
    refuses silent overwrites of human edits and never deletes; ``summarize`` classifies the result
    as create / update / unchanged / conflict / deferred per item.
@@ -25,27 +25,42 @@ from typing import Any
 from pbd.core.canonical import bytes_digest, digest
 from pbd.pipeline import extract
 from pbd.pipeline.refine import base_digest
+from pbd.sources.scope import IGNORED_DIRS, is_link
 
 DIGEST_KEYS = ("backlog_digest", "base_digest")
 
 
 def _norm(text: str) -> str:
+    """Drop formatting only. Signs, separators and operators next to a number are content."""
     t = unicodedata.normalize("NFKC", text).casefold()
-    t = re.sub(r"[\s ]+", " ", t)
-    return re.sub(r"[*_`#>|\-–—•·.,;:!?\"'()\[\]]", "", t).strip()
+    t = re.sub(r"(?m)^\s*(?:[#>]+|[-*•·]|\d+[.)])\s+", " ", t)
+    t = re.sub(r"[*`|–—•·;!?\"'()\[\]]|(?<!\w)_|_(?!\w)", " ", t)
+    t = re.sub(r"(?<!\d)[.,:]|[.,:](?!\d)|-(?!\d)", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
 
 
 def _members(root: Path) -> dict[str, Path]:
+    if is_link(root):
+        return {}
     if root.is_file():
         return {root.name: root}
-    return {p.relative_to(root).as_posix(): p for p in sorted(root.rglob("*")) if p.is_file()}
+    found = {}
+    for p in sorted(root.rglob("*")):
+        parts = p.relative_to(root).parts
+        if any(part in IGNORED_DIRS for part in parts) or not p.is_file():
+            continue
+        if any(is_link(root.joinpath(*parts[: n + 1])) for n in range(len(parts))):
+            continue
+        found["/".join(parts)] = p
+    return found
 
 
-def _text(path: Path) -> str:
+def _text(path: Path) -> str | None:
+    """Extracted text, or None when this runtime cannot read the format."""
     try:
         return extract.extract(path.name, path.read_bytes()).text
-    except (extract.ExtractionError, ValueError, OSError):
-        return ""
+    except extract.FAILURES:
+        return None
 
 
 def diff_sources(old: Path, new: Path, selectors: list[str]) -> dict[str, Any]:
@@ -79,7 +94,13 @@ def diff_sources(old: Path, new: Path, selectors: list[str]) -> dict[str, Any]:
             else:
                 ot, nt = _text(om[name]), _text(nm[name])
                 fmt = extract.extractor_for(name) or "unknown"
-                if _norm(ot) == _norm(nt):
+                if ot is None or nt is None or not (ot.strip() or nt.strip()):
+                    # nothing was compared: saying "equivalent" would be a guess
+                    entry["change"] = "not_comparable"
+                    entry["format"] = fmt
+                    entry["needs_agent_review"] = True
+                    entry["unverified"] = "the bytes differ and no text could be extracted to compare"
+                elif _norm(ot) == _norm(nt):
                     # equal normalised text proves only that: figures, layout, drawings, hidden
                     # cells or punctuation-bearing values may still differ; an agent decides
                     entry["change"] = "text_equivalent"
@@ -115,7 +136,7 @@ def diff_sources(old: Path, new: Path, selectors: list[str]) -> dict[str, Any]:
                 "selector": sel,
                 "change": "content"
                 if changes & {"content", "added", "removed"}
-                else ("text_equivalent" if "text_equivalent" in changes else "identical"),
+                else next((c for c in ("not_comparable", "text_equivalent") if c in changes), "identical"),
                 "members": members,
             }
         )
@@ -124,7 +145,7 @@ def diff_sources(old: Path, new: Path, selectors: list[str]) -> dict[str, Any]:
         "sources": sources,
         "summary": {
             k: sum(1 for s in sources for m in s["members"] if m["change"] == k)
-            for k in ("identical", "text_equivalent", "content", "added", "removed")
+            for k in ("identical", "text_equivalent", "not_comparable", "content", "added", "removed")
         },
         "note": (
             "text_equivalent means the extracted text is equal after normalisation; it is NOT proof of a "
@@ -150,7 +171,7 @@ def summarize(base: dict[str, Any], plan_doc: dict[str, Any]) -> dict[str, Any]:
             created.append(c["target"])
             for t in c["before"]:
                 touched.setdefault(t, []).append(c["key"])
-        elif c["op"] != "add_decision" and not c.get("noop"):
+        elif c["op"] not in ("add_decision", "add_claim") and not c.get("noop"):
             touched.setdefault(c["target"], []).append(c["key"])
     explicit = {c["target"] for c in plan_doc["changes"] if c.get("requires_explicit_approval")}
     rows = []
@@ -175,6 +196,7 @@ def summarize(base: dict[str, Any], plan_doc: dict[str, Any]) -> dict[str, Any]:
         "items": rows,
         "deletions": 0,
         "decisions": [c["after"] for c in plan_doc["changes"] if c["op"] == "add_decision"],
+        "claims_added": [c["after"] for c in plan_doc["changes"] if c["op"] == "add_claim"],
         "note": "No item is deleted; superseded items stay visible with their lineage.",
     }
 

@@ -105,8 +105,8 @@ def _proposal(doc: dict[str, Any]) -> dict[str, Any]:
                 "key": "R3",
                 "op": "set_criterion_status",
                 "target": crit["id"],
-                "status": "superseded",
-                "rationale": "substituído por decisão",
+                "status": "blocked",
+                "rationale": "depende de decisão",
             },
             {
                 "key": "R4",
@@ -210,7 +210,7 @@ def test_refine_cli_round_trip(
     ]
     assert main(args) == 0
     refined = json.loads((tmp_path / "backlog.refined.json").read_text(encoding="utf-8"))
-    assert any(c["status"] == "superseded" for c in refined["criteria"])
+    assert any(c["status"] == "blocked" for c in refined["criteria"])
 
 
 def test_execution_profiles_are_portable() -> None:

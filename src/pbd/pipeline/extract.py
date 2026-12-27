@@ -75,6 +75,10 @@ class ExtractionError(ValueError):
     pass
 
 
+#: Everything a damaged or unknown document may raise while it is turned into text.
+FAILURES = (ExtractionError, OSError, KeyError, ValueError, SyntaxError, zipfile.BadZipFile)
+
+
 @dataclass
 class Extraction:
     text: str
@@ -87,6 +91,15 @@ class Extraction:
     pages: list[list[int]] = field(default_factory=list)  # [page, line_start, line_end]
     sheets: list[list[object]] = field(default_factory=list)  # [sheet, line_start, line_end]
     visual: bool = False
+
+
+def looks_like_text(data: bytes) -> bool:
+    """Strict UTF-8 (or UTF-16 with a BOM) without control characters: safe to read as text."""
+    try:
+        text = data.decode("utf-16" if data.startswith((b"\xff\xfe", b"\xfe\xff")) else "utf-8")
+    except UnicodeDecodeError:
+        return False
+    return not any(ord(c) < 32 and c not in "\t\n\r\f\x1b" for c in text)
 
 
 def extractor_for(name: str) -> str | None:
@@ -206,12 +219,6 @@ def _docx(data: bytes) -> Extraction:
 
 
 # ----------------------------------------------------------------------------- xlsx
-def _col_index(ref: str) -> int:
-    letters = re.match(r"[A-Z]+", ref)
-    n = 0
-    for ch in letters.group(0) if letters else "":
-        n = n * 26 + (ord(ch) - 64)
-    return n
 
 
 def _xlsx(data: bytes) -> Extraction:
@@ -279,6 +286,30 @@ def _xlsx(data: bytes) -> Extraction:
 
 
 # ----------------------------------------------------------------------------- pdf
+def _has_vector_figure(page: Any) -> bool:
+    """True when the page paints curves or slanted lines: a drawing, not the borders of a table.
+
+    A page can have a full text layer and still carry a flowchart made of vector shapes; the absence
+    of an embedded image proves nothing (CQ-14). Boxes and straight rules alone are not reported.
+    """
+    content = page.get_contents()
+    point: tuple[float, float] | None = None
+    figure = False
+    for operands, operator in getattr(content, "operations", []):
+        if operator in (b"c", b"v", b"y"):
+            figure = True
+        elif operator in (b"m", b"l"):
+            new = (float(operands[0]), float(operands[1]))
+            if operator == b"l" and point and abs(new[0] - point[0]) > 1 and abs(new[1] - point[1]) > 1:
+                figure = True
+            point = new
+        elif operator in (b"n",):  # a clipping path is not painted
+            figure = False
+        elif figure and operator in (b"S", b"s", b"f", b"F", b"f*", b"B", b"B*", b"b", b"b*"):
+            return True
+    return False
+
+
 def _pdf(data: bytes) -> Extraction:
     try:
         from pypdf import PdfReader
@@ -319,6 +350,11 @@ def _pdf(data: bytes) -> Extraction:
                 gaps.append(f"page {number}: no extractable text layer (scanned or image)")
             if "/XObject" in str(page.get("/Resources", {})):
                 gaps.append(f"page {number}: contains images not interpreted")
+            try:
+                if _has_vector_figure(page):
+                    gaps.append(f"page {number}: contains a vector drawing not interpreted")
+            except Exception:
+                gaps.append(f"page {number}: its drawings could not be checked")
             lines.extend(page_lines)
             pages.append([number, start, len(lines)])
     except ExtractionError:
@@ -335,6 +371,8 @@ def _pdf(data: bytes) -> Extraction:
 
 def extract(name: str, data: bytes) -> Extraction:
     kind = extractor_for(name)
+    if kind is None and len(data) <= MAX_TEXT_BYTES and looks_like_text(data):
+        kind = "text"  # the suffix list is a shortcut, not the definition of text
     if kind == "text":
         text, enc = decode_text(data)
         return Extraction(text, "text", encoding=enc)
@@ -405,6 +443,11 @@ READING_POLICY: dict[str, dict[str, Any]] = {
         "native": "open the original .xlsx natively if the host can; otherwise use the cell extraction",
         "extracted_layer": "cell values and formulas with cached values; no charts, colours or shapes",
         "fallback_complete": True,
+    },
+    "other": {
+        "native": "open the original with a host tool that reads this format and transcribe what you see",
+        "extracted_layer": "none",
+        "fallback_complete": False,
     },
     "image": {
         "native": "look at the original image with the host's native vision and transcribe what you see",

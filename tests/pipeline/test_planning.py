@@ -251,3 +251,59 @@ def test_plan_cli_writes_report_and_detects_staleness(
         == 1
     )
     capsys.readouterr()
+
+
+def _hours_backlog() -> dict[str, Any]:
+    """Two stories sized by their tasks' hours; the second story waits for the first."""
+    epic = _item(1, "epic")
+    first, second = _item(2, parent=epic["id"]), _item(3, parent=epic["id"])
+    tasks = []
+    for n, story in ((10, first), (11, first), (20, second)):
+        task = _item(n, parent=story["id"], original_estimate=_sp(4))
+        tasks.append({**task, "id": f"PBD-TASK-{n:012d}", "type": "task"})
+    rel = {
+        "id": "PBD-REL-000000000001",
+        "type": "predecessor",
+        "source": first["id"],
+        "target": second["id"],
+        "status": "confirmed",
+        "reason": "the second needs the first",
+    }
+    return {
+        "run_id": "PBD-RUN-000000000000",
+        "items": [epic, first, second, *tasks],
+        "criteria": [],
+        "relations": [rel],
+    }
+
+
+def test_tasks_wait_for_the_predecessor_of_their_story() -> None:
+    doc = plan(_hours_backlog(), {"capacity": {"unit": "hours", "per_sprint": 40}})
+    sprint = {i: s["index"] for s in doc["sprints"] for i in s["items"]}
+    assert sprint["PBD-TASK-000000000010"] == sprint["PBD-TASK-000000000011"] == 1
+    assert sprint["PBD-TASK-000000000020"] == 2
+
+
+def test_tasks_of_blocked_work_are_not_scheduled_unless_declared_ready() -> None:
+    backlog = _hours_backlog()
+    backlog["relations"] = []
+    first, own = backlog["items"][1], backlog["items"][3]
+    first["readiness"] = {"status": "blocked", "rationale": "waits for a decision"}
+    own["readiness"] = {"status": "ready", "rationale": "independent spike"}
+    doc = plan(backlog, {"capacity": {"unit": "hours", "per_sprint": 40}})
+    planned = {i for s in doc["sprints"] for i in s["items"]}
+    assert planned == {"PBD-TASK-000000000010", "PBD-TASK-000000000020"}
+    reason = next(u["reason"] for u in doc["unplanned"] if u["item"] == "PBD-TASK-000000000011")
+    assert "blocked" in reason and "waits for a decision" in reason
+
+
+def test_a_feature_predecessor_means_all_of_its_work() -> None:
+    backlog = _hours_backlog()
+    epic, first = backlog["items"][:2]
+    feature = {**_item(7, parent=epic["id"]), "id": "PBD-FEAT-000000000007", "type": "feature"}
+    first["parent"] = feature["id"]
+    backlog["items"].append(feature)
+    backlog["relations"][0]["source"] = feature["id"]
+    doc = plan(backlog, {"capacity": {"unit": "hours", "per_sprint": 40}})
+    sprint = {i: s["index"] for s in doc["sprints"] for i in s["items"]}
+    assert sprint["PBD-TASK-000000000020"] == 2

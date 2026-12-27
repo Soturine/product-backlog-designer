@@ -10,7 +10,7 @@ from __future__ import annotations
 from typing import Any
 
 from pbd.core.identity import derive
-from pbd.sources.scope import Scope, SourceInventory
+from pbd.sources.scope import POLICY, Scope, SourceInventory
 
 AUTHORITIES = {
     "functional",
@@ -40,7 +40,8 @@ def source_record(inv: SourceInventory, authority: str, version: str | None = No
         "version": version or ledger.removeprefix("sha256:")[:16],
         "digest": ledger,
         "read_status": "unreadable" if inv.errors and not inv.members else "not_read",
-        "members": [m.to_json() for m in inv.members],
+        # what policy leaves out was never a source to read: it is reported in ``omissions``
+        "members": [m.to_json() for m in inv.members if not (m.reason or "").startswith(POLICY)],
     }
     omissions = list(inv.errors) + [
         f"{m.path}: {m.reason}" for m in inv.members if m.status in ("rejected", "skipped", "unreadable")
@@ -48,6 +49,11 @@ def source_record(inv: SourceInventory, authority: str, version: str | None = No
     if omissions:
         record["omissions"] = omissions
     return record
+
+
+def policy_omissions(sources: list[dict[str, Any]]) -> list[str]:
+    """What the intake policy left out of the selected sources, ready to report."""
+    return [f"{s['selector']}: {o}" for s in sources for o in s.get("omissions", []) if POLICY in o]
 
 
 def build_sources(scope: Scope, selections: list[tuple[str, str]]) -> list[dict[str, Any]]:

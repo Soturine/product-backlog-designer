@@ -336,6 +336,21 @@ _INACTIVE_CLAIM = {"SUPERSEDED", "OUT_OF_SCOPE"}
 _INACTIVE_WORK = {"superseded", "out_of_scope"}
 
 
+_COVERING = {"COVERED", "PARTIALLY_COVERED"}
+
+
+def inactive_work(items: dict[str, dict[str, Any]], criteria: dict[str, dict[str, Any]]) -> set[str]:
+    """Superseded or out-of-scope work, and the criteria of such items."""
+
+    def own(node: dict[str, Any]) -> bool:
+        return (
+            node.get("status") in _INACTIVE_WORK or (node.get("temporal") or {}).get("status") == "superseded"
+        )
+
+    out = {iid for iid, item in items.items() if own(item)}
+    return out | {cid for cid, c in criteria.items() if own(c) or c.get("parent") in out}
+
+
 def _reciprocity(
     claims: dict[str, dict[str, Any]],
     items: dict[str, dict[str, Any]],
@@ -346,6 +361,26 @@ def _reciprocity(
     """Two-way consistency between claims, work, criteria, decisions and relations."""
     issues: list[Issue] = []
     work = {**items, **criteria}
+    inactive = inactive_work(items, criteria)
+
+    # Coverage needs somebody to build it: work out of scope or superseded is history, not a witness.
+    for cid, claim in claims.items():
+        disposition = claim.get("disposition", {})
+        if disposition.get("status") not in _COVERING:
+            continue
+        witnesses = [r for r in disposition.get("covered_by", []) if r in work]
+        by_criteria = [r for r in witnesses if r in criteria]
+        for group in (by_criteria, witnesses):
+            if group and all(r in inactive for r in group):
+                issues.append(
+                    Issue(
+                        cid,
+                        f"covered only by inactive work {sorted(group)}: cover it with active work or change "
+                        "its disposition",
+                        "coverage_witness",
+                    )
+                )
+                break
 
     # Forward coverage must be backed by a reverse trace link.
     for cid, claim in claims.items():
@@ -358,9 +393,7 @@ def _reciprocity(
 
     # Active work must not rely on superseded or out-of-scope obligations.
     for wid, w in work.items():
-        active = (
-            w.get("status") not in _INACTIVE_WORK and (w.get("temporal") or {}).get("status") != "superseded"
-        )
+        active = wid not in inactive
         for ref in w.get("claim_refs", []):
             traced = claims.get(ref)
             if traced is None or not active:

@@ -11,10 +11,11 @@ You did not reconcile claims or design this backlog. Your review is the independ
 Duplication · ambiguity (vague adjectives, missing thresholds) · underspecification (missing outcome, actor, error behavior) · alignment with sources and approved decisions · coverage gaps (both directions) · inconsistency (terminology, contradicting criteria, wrong state transitions). Sizing signals (adapted from HVE Core story quality) are *candidates*: a feature whose only child restates it, an epic without children, a task with beneficiary framing, a story whose criteria cannot be verified without splitting.
 
 ## Mandatory checks
-- Re-read the ORIGINAL sources with your host's native tools (as readers do: native first, extracted text to locate and verify lines); a quote of figure or diagram content must come from your own `visual_transcriptions`.
+- Re-read the ORIGINAL sources with your host's native tools (as readers do: native first, extracted text to locate and verify lines); a quote of figure or diagram content must come from your own `visual_transcriptions` (`{"<SRC-ID>/<member>": "text"}`) and is located by `page`, `section` or `table` instead of lines. A confirmed `critical` or `high` finding that names a `gate` fails that gate; keep a doubt as `review_status: candidate`.
 - Confirmed behavior that resolves an ambiguity the sources leave open is an `unsupported_assumption` finding, even if plausible.
 - An effective obligation represented only in an Epic/Feature (see `signals.claims_only_in_containers` in `output/checks.json` after finalize, or check it yourself) is PARTIALLY_COVERED unless a criterion, verifiable rule or task carries it.
 - Work on a superseded mechanism without implementation evidence of that mechanism is a finding.
+- For an API, service or event: a criterion that only checks a response, or an invented path, code, role or limit, is a finding; so is the contract or the current code taken as a business rule against an approved requirement.
 - Values stated by the sources (priorities, estimates) missing from the fields are a gap.
 
 ## Audit mode

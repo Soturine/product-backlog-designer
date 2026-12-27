@@ -21,6 +21,7 @@ from typing import Any
 from pbd.core.canonical import digest
 
 MAP_VERSION = "1.0"
+OBSERVATION_SCHEMA = "ftd-execution-observation/1"
 PBD_ID = re.compile(r"\bPBD-(?:AC|EPIC|FEAT|STORY|ENAB|SPIKE|BUG|TASK)-[0-9A-HJKMNP-TV-Z]{12}\b")
 EXECUTED = frozenset(
     {"PASSED", "FAILED", "EXECUTED", "EXECUTED_PASS", "EXECUTED_FAIL", "BLOCKED_IN_EXECUTION"}
@@ -108,6 +109,77 @@ def build_map(
             "designed": len(cases),
             "executed": len(executed),
             "blocked": sum(1 for tc in cases.values() if str(tc.get("status", "")).startswith("BLOCKED")),
+        },
+    }
+
+
+def build_impact(
+    mapping: dict[str, Any], observations: list[dict[str, Any]], backlog: dict[str, Any] | None = None
+) -> dict[str, Any]:
+    """Which criteria and items an execution observation reaches, through the map's exact links.
+
+    Read-only: an observation is a fact about one build, not a requirement. What to do with it (fix the
+    product, the test or the requirement) is a person's decision, and a requirement only changes through
+    ``pbd evolve`` with an approved decision.
+    """
+    if mapping.get("kind") != "pbd.ftd-map":
+        raise ValueError("not a PBD FTD map (kind pbd.ftd-map)")
+    owners = {pid: link["pbd_items"] for link in mapping["links"] for pid in link["pbd_ids"]}
+    reached: dict[str, dict[str, list[dict[str, Any]]]] = {}
+    unlinked = []
+    seen: set[str] = set()
+    for doc in observations:
+        if doc.get("schema") != OBSERVATION_SCHEMA or not doc.get("case_id") or not doc.get("kind"):
+            raise ValueError(f"not an execution observation ({OBSERVATION_SCHEMA}) with case_id and kind")
+        key = digest(doc)
+        if key in seen:
+            continue
+        seen.add(key)
+        result: dict[str, Any] = doc["result"] if isinstance(doc.get("result"), dict) else {}
+        row = {
+            "test_case": str(doc["case_id"]),
+            "kind": str(doc["kind"]),
+            "status": result.get("status"),
+            "verified": result.get("verification_level") == "ASSERTION_VERIFIED",
+            "statement": str(doc.get("statement", "")),
+            "observed_by": doc.get("observed_by"),
+            "environment": doc.get("environment"),
+            "observation_digest": key,
+        }
+        ids = [pid for pid, cases in mapping["by_pbd_id"].items() if row["test_case"] in cases]
+        if not ids:
+            unlinked.append(row)
+        for pid in ids:
+            for item in owners[pid]:
+                reached.setdefault(item, {}).setdefault(pid, []).append(row)
+    titles = {i["id"]: i["title"] for i in (backlog or {}).get("items", [])}
+    active = {
+        c["id"]: c["status"] not in ("superseded", "out_of_scope")
+        for c in (backlog or {}).get("criteria", [])
+    }
+    return {
+        "kind": "pbd.ftd-impact",
+        "impact_version": "1.0",
+        "map_digest": digest(mapping),
+        "note": "An observation is a fact about one build, never a requirement. Nothing in the backlog "
+        "changed; a requirement changes only through pbd evolve with an approved decision.",
+        "items": [
+            {
+                "item": item,
+                "title": titles.get(item),
+                "criteria": [
+                    {"id": pid, "active": active.get(pid), "observations": rows}
+                    for pid, rows in sorted(criteria.items())
+                ],
+            }
+            for item, criteria in sorted(reached.items())
+        ],
+        "unlinked": unlinked,
+        "counts": {
+            "observations": len(seen),
+            "items_reached": len(reached),
+            "criteria_reached": len({pid for criteria in reached.values() for pid in criteria}),
+            "unlinked": len(unlinked),
         },
     }
 

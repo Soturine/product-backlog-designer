@@ -21,7 +21,7 @@ from pbd.core.host import doctor
 from pbd.core.identity import KINDS, mint
 from pbd.persistence.state import RunState, StateError
 from pbd.security.network import offline
-from pbd.security.privacy import scan_paths
+from pbd.security.privacy import scan_selection
 from pbd.sources.registry import AUTHORITIES, build_sources
 from pbd.sources.scope import Scope, ScopeError
 from pbd.validation.gates import check_gate_report
@@ -145,6 +145,7 @@ def cmd_run(args: argparse.Namespace) -> int:
             "mode": state.manifest["mode"],
             "status": state.manifest["status"],
             "stages": state.manifest["stages"],
+            "timeline": state.timeline(),
             "manifest": str(state.manifest_path),
         }
     )
@@ -152,23 +153,13 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 
 def cmd_privacy(args: argparse.Namespace) -> int:
-    root = Path(args.root).resolve()
-    paths: list[Path] = []
-    for raw in args.paths:
-        p = (root / raw).resolve()
-        if p.is_dir():
-            paths.extend(
-                x
-                for x in sorted(p.rglob("*"))
-                if x.is_file()
-                and not set(x.relative_to(root).parts)
-                & {".git", ".venv", ".pbd", "__pycache__", ".mypy_cache", ".pytest_cache", ".ruff_cache"}
-            )
-        elif p.is_file():
-            paths.append(p)
-    findings = scan_paths(paths, root)
-    _emit({"scanned_files": len(paths), "findings": [str(f) for f in findings]})
-    return EXIT_OK if not findings else EXIT_INVALID
+    try:
+        report = scan_selection(args.paths, Path(args.root))
+    except (ScopeError, OSError) as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return EXIT_REFUSED
+    _emit(report.to_json())
+    return EXIT_INVALID if report.findings or report.unreadable else EXIT_OK
 
 
 def _out_root(args: argparse.Namespace) -> Path:
@@ -221,11 +212,14 @@ def cmd_submit(args: argparse.Namespace) -> int:
         "review": submit_review,
         "comparison": submit_comparison,
     }
+    run = None
     try:
         run = current(_out_root(args), args.run_id)
         payload = load_json_file(Path(args.file))
         result = handlers[args.stage](run, payload)
     except RunError as exc:
+        if run is not None:
+            run.state.journal.append("submission_rejected", {"stage": args.stage, "errors": len(exc.errors)})
         _emit({"accepted": False, "errors": exc.errors})
         return EXIT_INVALID
     except (OSError, ValueError, CanonicalError) as exc:
@@ -475,7 +469,7 @@ def cmd_evolve(args: argparse.Namespace) -> int:
 
 def cmd_handoff(args: argparse.Namespace) -> int:
     from pbd.persistence.atomic import atomic_write_bytes, atomic_write_json
-    from pbd.pipeline.ftd_map import build_map, instructions_markdown
+    from pbd.pipeline.ftd_map import build_impact, build_map, instructions_markdown
     from pbd.pipeline.handoff import build_handoff
     from pbd.pipeline.modes import load_json_backlog
 
@@ -501,6 +495,25 @@ def cmd_handoff(args: argparse.Namespace) -> int:
             }
         )
         return EXIT_OK
+    if args.target == "ftd-impact":
+        try:
+            if not args.map or not args.observations:
+                raise ValueError("ftd-impact needs --map and --observations")
+            files = [
+                f
+                for p in map(Path, args.observations)
+                for f in (sorted(p.glob("*.json")) if p.is_dir() else [p])
+            ]
+            backlog_doc = load_json_backlog(Path(args.backlog)) if args.backlog else None
+            doc = build_impact(
+                load_json_file(Path(args.map)), [load_json_file(f) for f in files], backlog_doc
+            )
+        except (OSError, ValueError, CanonicalError, KeyError) as exc:
+            print(f"refused: {exc}", file=sys.stderr)
+            return EXIT_REFUSED
+        atomic_write_json(Path(args.out) / "ftd-impact.json", doc)
+        _emit({"impact": str(Path(args.out) / "ftd-impact.json"), **doc["counts"]})
+        return EXIT_OK
     try:
         if not args.backlog:
             raise ValueError("handoff ftd needs --backlog")
@@ -512,7 +525,7 @@ def cmd_handoff(args: argparse.Namespace) -> int:
         print(f"refused: {exc}", file=sys.stderr)
         return EXIT_REFUSED
     atomic_write_json(Path(args.out) / "ftd-handoff.json", doc)
-    atomic_write_bytes(Path(args.out) / "ftd-instructions.md", instructions_markdown(doc).encode("utf-8"))
+    atomic_write_bytes(Path(args.out) / "instructions.md", instructions_markdown(doc).encode("utf-8"))
     _emit(
         {
             "handoff": str(Path(args.out) / "ftd-handoff.json"),
@@ -681,10 +694,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_evolve)
 
     p = sub.add_parser("handoff", help="versioned handoff to Functional Test Designer (no test cases)")
-    p.add_argument("target", choices=["ftd", "ftd-map"])
+    p.add_argument("target", choices=["ftd", "ftd-map", "ftd-impact"])
     p.add_argument("--backlog", help="ftd: canonical backlog; ftd-map: optional, to detect a stale handoff")
     p.add_argument("--handoff", help="ftd-map: the ftd-handoff.json given to FTD")
     p.add_argument("--ftd-test-cases", help="ftd-map: FTD's output test-cases.json")
+    p.add_argument("--map", help="ftd-impact: the ftd-map.json")
+    p.add_argument(
+        "--observations", nargs="+", help="ftd-impact: execution observation files, or folders that hold them"
+    )
     p.add_argument("--keys", help="optional id->key map (traceability.json keys) to show design keys")
     p.add_argument("--out", default="pbd-handoff")
     p.set_defaults(func=cmd_handoff)
