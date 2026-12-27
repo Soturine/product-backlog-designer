@@ -21,7 +21,7 @@ from pbd.core.host import doctor
 from pbd.core.identity import KINDS, mint
 from pbd.persistence.state import RunState, StateError
 from pbd.security.network import offline
-from pbd.security.privacy import scan_paths
+from pbd.security.privacy import scan_selection
 from pbd.sources.registry import AUTHORITIES, build_sources
 from pbd.sources.scope import Scope, ScopeError
 from pbd.validation.gates import check_gate_report
@@ -152,23 +152,13 @@ def cmd_run(args: argparse.Namespace) -> int:
 
 
 def cmd_privacy(args: argparse.Namespace) -> int:
-    root = Path(args.root).resolve()
-    paths: list[Path] = []
-    for raw in args.paths:
-        p = (root / raw).resolve()
-        if p.is_dir():
-            paths.extend(
-                x
-                for x in sorted(p.rglob("*"))
-                if x.is_file()
-                and not set(x.relative_to(root).parts)
-                & {".git", ".venv", ".pbd", "__pycache__", ".mypy_cache", ".pytest_cache", ".ruff_cache"}
-            )
-        elif p.is_file():
-            paths.append(p)
-    findings = scan_paths(paths, root)
-    _emit({"scanned_files": len(paths), "findings": [str(f) for f in findings]})
-    return EXIT_OK if not findings else EXIT_INVALID
+    try:
+        report = scan_selection(args.paths, Path(args.root))
+    except (ScopeError, OSError) as exc:
+        print(f"refused: {exc}", file=sys.stderr)
+        return EXIT_REFUSED
+    _emit(report.to_json())
+    return EXIT_INVALID if report.findings or report.unreadable else EXIT_OK
 
 
 def _out_root(args: argparse.Namespace) -> Path:

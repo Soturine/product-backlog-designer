@@ -104,7 +104,8 @@ def _within(path: Path, root: Path) -> bool:
     return True
 
 
-def _is_link_or_junction(path: Path) -> bool:
+def is_link(path: Path) -> bool:
+    """Symlink, Windows junction or any other reparse point."""
     if path.is_symlink():
         return True
     is_junction = getattr(path, "is_junction", None)  # Python 3.12+
@@ -155,11 +156,7 @@ class Scope:
         # Reject links anywhere along the selected path before resolving.
         probe = candidate
         while True:
-            if (
-                (probe.exists() or probe.is_symlink())
-                and _is_link_or_junction(probe)
-                and probe != self.workspace
-            ):
+            if (probe.exists() or probe.is_symlink()) and is_link(probe) and probe != self.workspace:
                 raise ScopeError(f"selector traverses a link: {selector}")
             if probe.parent == probe or probe == self.workspace:
                 break
@@ -201,7 +198,7 @@ class Scope:
             for d in sorted(dirs):
                 dpath = cur / d
                 member = dpath.relative_to(root).as_posix()
-                if _is_link_or_junction(dpath):
+                if is_link(dpath):
                     inv.members.append(Member(member + "/", "rejected", reason="link not followed"))
                 elif d in IGNORED_DIRS:
                     inv.members.append(Member(member + "/", "skipped", reason="ignored directory"))
@@ -211,7 +208,7 @@ class Scope:
             for f in sorted(files):
                 fpath = cur / f
                 member = fpath.relative_to(root).as_posix()
-                if _is_link_or_junction(fpath):
+                if is_link(fpath):
                     inv.members.append(Member(member, "rejected", reason="link not followed"))
                 elif not fpath.is_file():
                     inv.members.append(Member(member, "rejected", reason="not a regular file"))

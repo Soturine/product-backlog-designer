@@ -5,6 +5,7 @@
 - Upstream maintenance policy: `docs/upstream-maintenance.md`, linked from `SKILL.md` and packaged with the skill assets, says how a defect of PBD found during real use is reproduced, fixed and integrated. It grants no authority by itself. Documentation only.
 - The privacy scan no longer reports a pinned version such as `tool@v8.30.0` as an e-mail address. The last part of an address is alphabetic (or punycode), as every top-level domain is; addresses are still found.
 - The privacy scan accepts any address in a domain reserved for tests and documentation, such as `owner@shop.test`: before, only the bare `test` and `invalid` passed. Real domains that merely resemble them are still found.
+- **Privacy scan coverage** (PBD-DF-01/02). Text is recognized by content instead of a list of extensions: the same secret in `.ts`, `.sql`, `.env` or `.go` was silently ignored while the file counted as scanned. The result now separates selected, examined, skipped and unreadable files, and `complete` says whether anything was left out. A path outside the root, a missing path and a link are refused with exit 3 instead of a traceback or a clean result. New signals: credentials inside a URL and unquoted assignments in configuration files; a psql variable in a SQL file is no longer reported.
 
 ## [0.9.0] — 2026-11-26
 
