@@ -1,6 +1,7 @@
 {
   "values": {
     "key": "pbd",
+    "license": "Apache 2.0",
     "name": "Product Backlog Designer",
     "url": "https://soturine.github.io/product-backlog-designer/",
     "repo": "https://github.com/Soturine/product-backlog-designer",
