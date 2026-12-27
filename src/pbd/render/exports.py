@@ -30,7 +30,6 @@ AZURE_LINK_TYPES = {
     "successor": "System.LinkTypes.Dependency-Forward",
     "predecessor": "System.LinkTypes.Dependency-Reverse",
 }
-TYPE_ORDER = {"epic": 0, "feature": 1, "story": 2, "enabler": 2, "spike": 2, "bug": 2, "task": 3}
 CSV_FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 
 

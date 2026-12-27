@@ -17,7 +17,7 @@ from pbd.core.canonical import digest
 from pbd.core.identity import derive
 from pbd.pipeline.reading import normalize_for_match, quote_verification
 from pbd.pipeline.run import Run, RunError, require_stage
-from pbd.render.richtext import CONTENT_KINDS, RichTextError, description_html, validate_content
+from pbd.render.richtext import RichTextError, description_html, validate_content
 from pbd.validation.invariants import check_backlog
 from pbd.validation.schema import validate
 from pbd.validation.shapes import CLAIMS, DESIGN, shape_errors
@@ -865,7 +865,3 @@ def compile_design(run: Run, payload: Any) -> tuple[list[str], dict[str, Any]]:
         **{d["id"]: d["key"] for d in claims_doc["decisions"]},
     }
     return [], backlog
-
-
-def content_kinds() -> list[str]:
-    return sorted(CONTENT_KINDS)

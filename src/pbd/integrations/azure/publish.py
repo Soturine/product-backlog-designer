@@ -562,16 +562,3 @@ def published_state(
         "verification": verified["verification"]["status"],
         "items": items,
     }
-
-
-def compensation_candidates(receipt: dict[str, Any]) -> list[dict[str, Any]]:
-    """Items created by a run, listed for a PERSON to review. PBD never deletes or reverts them."""
-    return [
-        {
-            "op_id": r["op_id"],
-            "remote_id": r["external_ref"]["native_id"],
-            "action": "review manually; no automatic delete",
-        }
-        for r in receipt["results"]
-        if r["outcome"] in ("APPLIED", "PARTIAL") and r.get("external_ref")
-    ]

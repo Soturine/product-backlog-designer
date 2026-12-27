@@ -219,12 +219,6 @@ def _docx(data: bytes) -> Extraction:
 
 
 # ----------------------------------------------------------------------------- xlsx
-def _col_index(ref: str) -> int:
-    letters = re.match(r"[A-Z]+", ref)
-    n = 0
-    for ch in letters.group(0) if letters else "":
-        n = n * 26 + (ord(ch) - 64)
-    return n
 
 
 def _xlsx(data: bytes) -> Extraction:

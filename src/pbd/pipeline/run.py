@@ -33,11 +33,6 @@ BASELINE_FILES = {
     "left": "stages/baseline-left.json",
     "right": "stages/baseline-right.json",
 }
-STAGE_FILES = {
-    "claims": "stages/claims.json",
-    "design": "stages/design.json",
-    "independent_review": "stages/review.json",
-}
 
 
 class RunError(RuntimeError):
