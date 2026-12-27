@@ -20,7 +20,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-AAN2EQAYNBQM",
+      "id": "PBD-CLM-SH89BGXF61MY",
       "temporal": {
         "status": "effective"
       },
@@ -49,7 +49,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-4T64PETYJA9M",
+      "id": "PBD-CLM-A5C66R4A6A7F",
       "temporal": {
         "status": "effective"
       },
@@ -78,7 +78,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-DDKF2JP6TWXX",
+      "id": "PBD-CLM-F9VX5B1Q8XRX",
       "temporal": {
         "status": "effective"
       },
@@ -108,11 +108,11 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-C3N9N18XYZSC",
+      "id": "PBD-CLM-7VVD9XJ72EVK",
       "temporal": {
         "status": "superseded",
         "superseded_by": [
-          "PBD-DEC-R5PS0Q9PAFB1"
+          "PBD-DEC-GVTHCPB45R8P"
         ],
         "superseded_reason": "Confirmação automática substitui aprovação manual."
       },
@@ -141,7 +141,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-3QJM1C0C9BMY",
+      "id": "PBD-CLM-GWMNFGTZKN8Q",
       "temporal": {
         "status": "effective"
       },
@@ -170,7 +170,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-WCAGVVJ2VZST",
+      "id": "PBD-CLM-CNWN45XYCHVT",
       "temporal": {
         "status": "effective"
       },
@@ -231,10 +231,10 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-DEC-R5PS0Q9PAFB1",
+      "id": "PBD-DEC-GVTHCPB45R8P",
       "status": "approved",
       "supersedes_claims": [
-        "PBD-CLM-C3N9N18XYZSC"
+        "PBD-CLM-7VVD9XJ72EVK"
       ],
       "text": "Confirmação automática substitui aprovação manual."
     }
@@ -244,7 +244,7 @@
       "actual": "Critério exige aprovação manual.",
       "affects": [
         "PBD-AC-DHQHTDGD6X40",
-        "PBD-CLM-3QJM1C0C9BMY"
+        "PBD-CLM-GWMNFGTZKN8Q"
       ],
       "classification": "confirmed_divergence",
       "evidence": [
@@ -256,7 +256,7 @@
       ],
       "expected": "Reservas válidas confirmadas automaticamente (ADR-001).",
       "gate": "G15",
-      "id": "PBD-FND-T7TMTHS97Q66",
+      "id": "PBD-FND-9XMK4S5BV2B3",
       "impact": "Fluxo implementado contraria a decisão vigente.",
       "recommendation": "Substituir o critério pela confirmação automática.",
       "review_status": "confirmed",
@@ -278,7 +278,7 @@
       ],
       "expected": "Pagamentos fora do escopo.",
       "gate": "G09",
-      "id": "PBD-FND-DMWBYTVD6FEQ",
+      "id": "PBD-FND-DQ3DFR6TBNQS",
       "impact": "Escopo indevido.",
       "recommendation": "Remover ou mover para fora do escopo após decisão.",
       "review_status": "confirmed",
@@ -354,7 +354,7 @@
   "profile": "generic",
   "questions": [],
   "relations": [],
-  "run_id": "PBD-RUN-MNKXA54GK3P9",
+  "run_id": "PBD-RUN-Q8ZXGMD2TF7Q",
   "schema_version": "1.2.0",
   "sources": [
     {

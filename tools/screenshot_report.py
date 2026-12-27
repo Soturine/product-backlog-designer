@@ -81,7 +81,7 @@ def _prepare(page: Any, report: Path, hash_: str, theme: str, locale: str) -> No
     if hash_ == "#table":
         page.goto(report.resolve().as_uri() + "#backlog")
         page.click(".seg [data-xview=table]")
-    page.wait_for_timeout(450)
+    page.wait_for_timeout(1100)
     page.evaluate("document.getElementById('toast').hidden = true")
 
 
@@ -90,7 +90,7 @@ def _demo_frames(browser: Any, report: Path) -> list[bytes]:
     page = browser.new_page(viewport={"width": 1280, "height": 800}, device_scale_factor=1)
     page.route("**/*", _guard)
     page.goto(report.resolve().as_uri())
-    page.wait_for_timeout(400)
+    page.wait_for_timeout(1100)
     frames = [page.screenshot()]
     steps = [
         lambda: page.click(".side a[data-view=backlog]"),
@@ -107,7 +107,7 @@ def _demo_frames(browser: Any, report: Path) -> list[bytes]:
     ]
     for step in steps:
         step()
-        page.wait_for_timeout(450)
+        page.wait_for_timeout(1100)
         frames.append(page.screenshot())
     page.close()
     return frames
