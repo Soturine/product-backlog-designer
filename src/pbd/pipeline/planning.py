@@ -126,6 +126,69 @@ def _graph(backlog: dict[str, Any]) -> tuple[dict[str, set[str]], list[dict[str,
     return deps, blockers, invalid
 
 
+STORY_TYPES = {"story", "enabler", "spike", "bug"}
+CONTAINERS = {"epic", "feature"}
+
+
+def _ancestors(iid: str, items: dict[str, dict[str, Any]]) -> list[str]:
+    out: list[str] = []
+    parent = items[iid].get("parent")
+    while parent in items and parent not in out:
+        out.append(parent)
+        parent = items[parent].get("parent")
+    return out
+
+
+def _work_deps(deps: dict[str, set[str]], items: dict[str, dict[str, Any]]) -> dict[str, set[str]]:
+    """The same dependencies between work items: an epic or feature stands for all of its work."""
+    inside: dict[str, set[str]] = defaultdict(set)
+    for iid, item in items.items():
+        if item["type"] in STORY_TYPES:
+            for container in _ancestors(iid, items):
+                inside[container].add(iid)
+    out: dict[str, set[str]] = {}
+    for iid, item in items.items():
+        if item["type"] in CONTAINERS:
+            out[iid] = set(deps[iid])
+            continue
+        above = _ancestors(iid, items)
+        waits = set(deps[iid])
+        if item["type"] in STORY_TYPES:
+            waits |= {d for a in above if items[a]["type"] in CONTAINERS for d in deps[a]}
+        found: set[str] = set()
+        for d in waits - {iid, *above}:
+            found |= (inside[d] or {d}) if items[d]["type"] in CONTAINERS else {d}
+        out[iid] = found - {iid, *above}
+    return out
+
+
+def _allocation_deps(
+    deps: dict[str, set[str]], items: dict[str, dict[str, Any]], effort: dict[str, float | int | None]
+) -> dict[str, set[str]]:
+    """Dependencies between the items that carry the estimate.
+
+    When hours live on tasks, a task waits for what its story waits for, and a story that
+    others wait for is finished when its tasks are.
+    """
+    sized: dict[str, set[str]] = defaultdict(set)
+    for iid in effort:
+        parent = items[iid]["parent"]
+        if parent in effort and effort[parent] is None:
+            sized[str(parent)].add(iid)
+    out = {}
+    for iid in effort:
+        waits = set(deps[iid])
+        for a in _ancestors(iid, items):
+            if items[a]["type"] in STORY_TYPES:
+                waits |= deps[a]
+        found: set[str] = set()
+        for d in waits:
+            kids = sized[d] if any(effort[k] is not None for k in sized[d]) else set()
+            found |= kids or {d}
+        out[iid] = found - {iid}
+    return out
+
+
 def _scores(
     items: list[dict[str, Any]], technique: str, inputs: dict[str, Any], use_proposed: bool, effort_field: str
 ) -> tuple[dict[str, float | int], dict[str, list[str]]]:
@@ -273,7 +336,9 @@ def plan(backlog: dict[str, Any], inp: dict[str, Any] | None = None) -> dict[str
     deps, blockers, invalid = _graph(backlog)
     cycles: list[str] = []
     try:
-        topo = list(TopologicalSorter({k: v for k, v in deps.items()}).static_order())
+        TopologicalSorter(deps).prepare()
+        deps = _work_deps(deps, items)
+        topo = list(TopologicalSorter(deps).static_order())
     except CycleError as exc:
         cycles = [str(x) for x in exc.args[1]] if len(exc.args) > 1 else ["cycle"]
         topo = [i["id"] for i in tree_order(backlog)]
@@ -310,6 +375,16 @@ def plan(backlog: dict[str, Any], inp: dict[str, Any] | None = None) -> dict[str
         if effort_field == "original_estimate" and any(effort.get(k) is not None for k in kids):
             effort[iid] = None
             provenance[iid]["effort"] = "parent hours not added: its tasks carry the hours"
+    carried = {
+        w["parent"]
+        for w in work
+        if effort_field == "original_estimate"
+        and effort[w["id"]] is not None
+        and effort.get(w["parent"] or "", 0) is None
+    }
+    for iid in carried:
+        if "tasks carry" not in provenance[str(iid)]["effort"]:
+            provenance[str(iid)]["effort"] = "its tasks carry the hours"
 
     def rank(iid: str) -> tuple[Any, ...]:
         s = scores.get(iid)
@@ -368,7 +443,7 @@ def plan(backlog: dict[str, Any], inp: dict[str, Any] | None = None) -> dict[str
             "invalid_relations": invalid,
             "external_blockers": blockers,
             "cross_team_dependencies": cross,
-            "unknown_estimates": [i for i in order if effort.get(i) is None],
+            "unknown_estimates": [i for i in order if effort.get(i) is None and i not in carried],
             "zero_estimates": [i for i in order if effort.get(i) == 0],
             "not_ready": [{"item": i, "reason": r} for i, r in sorted(not_ready.items())],
         },
@@ -385,7 +460,18 @@ def plan(backlog: dict[str, Any], inp: dict[str, Any] | None = None) -> dict[str
         )
     per = cap.get("per_sprint")
     if per:
-        sprints, unplanned = _allocate(order, deps, effort, float(per), cap.get("sprints"), not_ready)
+        placeable = [i for i in order if i not in carried]
+        waits = _allocation_deps(deps, items, effort)
+        # a predecessor's tasks must come before the tasks that wait for them
+        done: set[str] = set()
+        sorted_work: list[str] = []
+        rest = list(placeable)
+        while rest:
+            nxt = next((i for i in rest if waits[i] & set(placeable) <= done), rest[0])
+            sorted_work.append(nxt)
+            done.add(nxt)
+            rest.remove(nxt)
+        sprints, unplanned = _allocate(sorted_work, waits, effort, float(per), cap.get("sprints"), not_ready)
         result["sprints"] = sprints
         result["unplanned"] = unplanned
         cal = inp.get("calendar") or {}
@@ -402,7 +488,7 @@ def plan(backlog: dict[str, Any], inp: dict[str, Any] | None = None) -> dict[str
             if not isinstance(sc.get("per_sprint"), int | float) or sc["per_sprint"] <= 0:
                 continue
             s_sprints, s_unplanned = _allocate(
-                order, deps, effort, float(sc["per_sprint"]), sc.get("sprints"), not_ready
+                sorted_work, waits, effort, float(sc["per_sprint"]), sc.get("sprints"), not_ready
             )
             result["scenarios"].append(
                 {
@@ -424,7 +510,6 @@ def plan(backlog: dict[str, Any], inp: dict[str, Any] | None = None) -> dict[str
 # ------------------------------------------------------------------------------ team planning
 RESPONSIBILITY = {"story_owner", "task_split", "whole_story_delegation"}
 LEVELS3 = {"low", "medium", "high"}
-STORY_TYPES = {"story", "enabler", "spike", "bug"}
 
 
 def _validate_team(inp: dict[str, Any], items: dict[str, dict[str, Any]]) -> list[str]:
@@ -727,6 +812,14 @@ def _not_ready(items: dict[str, dict[str, Any]], backlog: dict[str, Any]) -> dic
     for iid, notes in disputed_items(backlog).items():
         # QL-020: the independent review disputes this readiness; never schedule it as cleared work
         out.setdefault(iid, f"readiness disputed by the independent review (G08): {notes}")
+    direct = dict(out)
+    for iid, item in items.items():
+        # work inside blocked work is blocked too, unless it declares its own readiness
+        if iid in direct or (item.get("readiness") or {}).get("status") in ("ready", "partial"):
+            continue
+        above = next((a for a in _ancestors(iid, items) if a in direct), None)
+        if above:
+            out[iid] = f"its {items[above]['type']} {above} is {direct[above]}"
     return out
 
 

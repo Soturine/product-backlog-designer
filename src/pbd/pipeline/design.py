@@ -20,6 +20,7 @@ from pbd.pipeline.run import Run, RunError, require_stage
 from pbd.render.richtext import CONTENT_KINDS, RichTextError, description_html, validate_content
 from pbd.validation.invariants import check_backlog
 from pbd.validation.schema import validate
+from pbd.validation.shapes import CLAIMS, DESIGN, shape_errors
 
 TYPE_LEVEL = {
     "epic": "epics",
@@ -226,6 +227,8 @@ def compile_claims(run: Run, payload: Any) -> tuple[list[str], dict[str, Any]]:
     errors: list[str] = []
     if not isinstance(payload, dict):
         return ["claims payload must be an object"], {}
+    if wrong := shape_errors(payload, CLAIMS):
+        return wrong, {}
     orch = payload.get("orchestrator")
     if not isinstance(orch, dict) or not orch.get("agent") or not orch.get("model"):
         errors.append("orchestrator.agent and orchestrator.model are required")
@@ -785,6 +788,8 @@ def _strip_keys(rows: list[dict[str, Any]], drop: tuple[str, ...] = ("key",)) ->
 def compile_design(run: Run, payload: Any) -> tuple[list[str], dict[str, Any]]:
     if not isinstance(payload, dict):
         return ["design payload must be an object"], {}
+    if wrong := shape_errors(payload, DESIGN):
+        return wrong, {}
     claims_doc = run.read("stages/claims.json")
     ctx = _Ctx(run, run.request(), {c["key"]: c for c in claims_doc["claims"]}, claims_doc)
     designer = payload.get("designer")

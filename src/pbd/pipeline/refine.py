@@ -19,6 +19,7 @@ from pbd.core.identity import derive
 from pbd.render.sanitize import sanitize_html
 from pbd.validation.invariants import check_backlog
 from pbd.validation.schema import validate
+from pbd.validation.shapes import CHANGES, shape_errors
 
 OPS = {
     "update_title",
@@ -644,6 +645,8 @@ def plan(backlog: dict[str, Any], proposal: Any) -> dict[str, Any]:
         or not proposal["changes"]
     ):
         raise RefineError("refinement rejected", ["proposal needs a non-empty changes list"])
+    if wrong := shape_errors(proposal, CHANGES):
+        raise RefineError("refinement rejected", wrong)
     author = proposal.get("author") or {}
     errors = [] if author.get("agent") else ["author.agent is required (who proposed the changes)"]
     anchor = base_digest(backlog)

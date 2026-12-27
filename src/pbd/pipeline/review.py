@@ -15,6 +15,7 @@ from pbd.core.canonical import digest
 from pbd.pipeline.design import _VISIBLE_ID, BUILDABLE
 from pbd.pipeline.reading import normalize_for_match
 from pbd.pipeline.run import Run, RunError, require_stage
+from pbd.validation.shapes import REVIEW, shape_errors
 
 VERDICTS = vocab.VERDICTS
 SUPPORT = vocab.SOURCE_SUPPORT
@@ -239,6 +240,8 @@ def _check_prose(review: dict[str, Any]) -> list[str]:
 def validate_review(run: Run, review: Any) -> list[str]:
     if not isinstance(review, dict):
         return ["review must be an object"]
+    if wrong := shape_errors(review, REVIEW):
+        return wrong
     design = run.read("stages/design.json")
     claims = run.read("stages/claims.json")
     design_keys = {i["key"] for i in design.get("items", [])} | {c["key"] for c in design.get("criteria", [])}

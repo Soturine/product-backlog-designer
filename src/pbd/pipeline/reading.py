@@ -21,6 +21,7 @@ from pbd import vocab
 from pbd.core.canonical import digest
 from pbd.pipeline.extract import NATIVE_METHODS, READING_METHODS, READING_POLICY
 from pbd.pipeline.run import Run, RunError, require_stage
+from pbd.validation.shapes import LEDGER, shape_errors
 
 READER_FIELDS = {
     "source_id",
@@ -133,6 +134,8 @@ def quote_verification(
 def validate_ledger(run: Run, ledger: Any) -> list[str]:
     if not isinstance(ledger, dict):
         return ["ledger must be a JSON object"]
+    if wrong := shape_errors(ledger, LEDGER):
+        return wrong
     errors: list[str] = []
     forbidden = sorted(set(ledger) & FORBIDDEN)
     if forbidden:
