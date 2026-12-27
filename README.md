@@ -6,7 +6,7 @@
 
 [![A sentence of the requirements is highlighted and the story and tasks it became light up; then the real report opens on a blocked task](docs/images/site/demo.gif)](https://soturine.github.io/product-backlog-designer/)
 
-![version 0.9.0](https://img.shields.io/badge/version-0.9.0-2a3ec4) ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-2a3ec4) ![license Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-2a3ec4)
+![version 0.10.0](https://img.shields.io/badge/version-0.10.0-2a3ec4) ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-2a3ec4) ![license Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-2a3ec4)
 
 ## In plain words
 
@@ -17,9 +17,9 @@ A backlog is the list of what a team has to build. Ask an AI for one and the tex
 - **Checked twice.** A second reader goes through the documents first, and a small program that does not use AI verifies the rest.
 - **One file to open.** The report works offline with a double click, in English, Portuguese and Spanish, light and dark.
 
-[Documentation](docs/README.md) · [Example reports](examples/reports/README.md) · [Architecture](docs/architecture.md) · [Evidence](docs/evidence/v0.9.0.md) · [Changelog](CHANGELOG.md)
+[Documentation](docs/README.md) · [Example reports](examples/reports/README.md) · [Architecture](docs/architecture.md) · [Evidence](docs/evidence/v0.10.0.md) · [Changelog](CHANGELOG.md)
 
-> **Status — v0.9.0, initial release (0.x).** Usable for generating and reviewing backlogs locally; qualification is conditional, not complete. All 18 quality gates are implemented and every run reports what it could not prove. Live Azure DevOps or Jira access does not exist: tracker work is a local package plus an in-memory mock. Known limits are listed under [Quality and evidence](#quality-and-evidence).
+> **Status — v0.10.0 (0.x).** Usable for generating and reviewing backlogs locally; qualification is conditional, not complete. All 18 quality gates are implemented and every run reports what it could not prove. Live Azure DevOps or Jira access does not exist: tracker work is a local package plus an in-memory mock. Known limits are listed under [Quality and evidence](#quality-and-evidence).
 
 ## What it does, in detail
 
@@ -43,7 +43,7 @@ Requirements: Python 3.11+ and an agent host. The runtime needs only `jsonschema
 ```powershell
 python -m venv $HOME\pbd-venv
 & $HOME\pbd-venv\Scripts\Activate.ps1
-python -m pip install https://github.com/Soturine/product-backlog-designer/releases/download/v0.9.0/product_backlog_designer-0.9.0-py3-none-any.whl
+python -m pip install https://github.com/Soturine/product-backlog-designer/releases/download/v0.10.0/product_backlog_designer-0.10.0-py3-none-any.whl
 pbd --version
 pbd doctor
 pbd skill install --scope user          # or: --scope project --project C:\path\to\your\project
@@ -52,7 +52,7 @@ pbd skill install --scope user          # or: --scope project --project C:\path\
 **macOS / Linux**
 ```sh
 python3 -m venv ~/pbd-venv && . ~/pbd-venv/bin/activate
-python -m pip install https://github.com/Soturine/product-backlog-designer/releases/download/v0.9.0/product_backlog_designer-0.9.0-py3-none-any.whl
+python -m pip install https://github.com/Soturine/product-backlog-designer/releases/download/v0.10.0/product_backlog_designer-0.10.0-py3-none-any.whl
 pbd --version && pbd doctor
 pbd skill install --scope user
 ```
@@ -113,7 +113,7 @@ Agent-first (agents read and judge), native-first (originals are read with the h
 ## Quality and evidence
 
 - **Gates.** G01–G18 are implemented. Each reports PASS, FAIL, BLOCKED, NOT_RUN or NOT_APPLICABLE with evidence; a benchmark threshold is a separate thing from a gate PASS, and a threshold pass never turns a FAIL into PASS. G18 (live round-trip) is always NOT_RUN: there is no live tracker. [Quality gates](docs/quality-gates.md)
-- **v0.9.0 deterministic qualification** (main agent only, local, Windows 11, Python 3.11, system Edge): see [docs/evidence/v0.9.0.md](docs/evidence/v0.9.0.md) for the exact commit, test counts, branch coverage, the targeted mutation catalogue, Playwright and axe-core scans, packaging and a Linux run.
+- **v0.10.0 deterministic qualification** (main agent only, local, Windows 10, Python 3.11 and 3.12, system Edge): see [docs/evidence/v0.10.0.md](docs/evidence/v0.10.0.md) for the exact commit, test counts, branch coverage, the targeted mutation catalogue, Playwright and axe-core scans and packaging. The last Linux run belongs to [v0.9.0](docs/evidence/v0.9.0.md).
 - **Semantic evidence comes from earlier commits** and is not re-claimed here: agent-led runs of generation (c08 ×3, a new holdout), comparison, refinement, planning, evolution, mock publication, native PDF reading, a second host (Codex) and a real FTD run that designed 48 Test Cases (designed, not executed; 8/8 FTD gates) — [corrective round](docs/evidence/corrective-round.md), [final qualification](docs/evidence/final-qualification.md). On one small case, a bare agent with no skill matched PBD on the gold at a third of the tokens; PBD's measured difference there was verifiability, not coverage. No superiority claim is made.
 - **Accessibility.** An axe-core scan reports 0 violations on every report view (two themes, desktop and mobile); this is an automated scan, not a WCAG 2.2 AA conformance claim — manual screen-reader review was not done.
 - **Open limits** ([ledger](benchmarks/qualification-ledger.json)): variance in how generators classify blocking questions (surfaced by the reviewer, QL-020); DOCX/XLSX originals cannot be opened natively by the Claude Code host (declared fallback, QL-017); automatic skill discovery on Codex unproven (QL-015); no screen-reader review (QL-011); one large planning function is a refactoring candidate (QL-022).

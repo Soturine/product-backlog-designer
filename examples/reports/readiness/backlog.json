@@ -4,9 +4,9 @@
       "category": "functional",
       "disposition": {
         "covered_by": [
-          "PBD-STORY-77EJS956XZZ5",
-          "PBD-AC-079HJMEPPW8Y",
-          "PBD-TASK-4BA1PBR0AJPW"
+          "PBD-STORY-3NF76QMKT4XA",
+          "PBD-AC-CMRDWEYVKYCF",
+          "PBD-TASK-FZM7T2K9YF0K"
         ],
         "rationale": "Limite verificado.",
         "status": "COVERED"
@@ -26,7 +26,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-ZRJ6KTHDRJV2",
+      "id": "PBD-CLM-WE77GMCCHADB",
       "temporal": {
         "status": "effective"
       },
@@ -39,9 +39,9 @@
       "category": "functional",
       "disposition": {
         "covered_by": [
-          "PBD-STORY-77EJS956XZZ5",
-          "PBD-AC-NB8WGEF084B9",
-          "PBD-TASK-ETX4GRS23CZ2"
+          "PBD-STORY-3NF76QMKT4XA",
+          "PBD-AC-51T0ENKFYSGG",
+          "PBD-TASK-H3ZKDZYA1Q18"
         ],
         "rationale": "Prazo verificado.",
         "status": "COVERED"
@@ -61,7 +61,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-9V10DTS88H75",
+      "id": "PBD-CLM-B7S65CHEAJCJ",
       "temporal": {
         "status": "effective"
       },
@@ -74,10 +74,10 @@
       "category": "functional",
       "disposition": {
         "covered_by": [
-          "PBD-STORY-NE63V3TNDF92",
-          "PBD-AC-3YBKJ1C94KPF",
-          "PBD-AC-93M8QAYV412C",
-          "PBD-TASK-1EXDYH9E2QCR"
+          "PBD-STORY-7ZQ195JJS33N",
+          "PBD-AC-0YGJ9J6NXC12",
+          "PBD-AC-TD69GRDPBDJ5",
+          "PBD-TASK-2RAXS615W495"
         ],
         "rationale": "Renovação verificada.",
         "status": "COVERED"
@@ -97,7 +97,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-JE2VYFG3AKMN",
+      "id": "PBD-CLM-H5FYGBM88P59",
       "temporal": {
         "status": "effective"
       },
@@ -110,9 +110,9 @@
       "category": "functional",
       "disposition": {
         "covered_by": [
-          "PBD-STORY-0JQR1WZ71DDF",
-          "PBD-AC-W7CGTGG77YFB",
-          "PBD-TASK-8DW28H9W4SKE"
+          "PBD-STORY-ANMS4PZ1NA5M",
+          "PBD-AC-4HJERJZ7B2Z3",
+          "PBD-TASK-B24C1KV4FBN2"
         ],
         "rationale": "Lista verificada.",
         "status": "COVERED"
@@ -132,7 +132,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-1WZSH049VK0E",
+      "id": "PBD-CLM-DK98YZNHG8KF",
       "temporal": {
         "status": "effective"
       },
@@ -145,9 +145,9 @@
       "category": "functional",
       "disposition": {
         "covered_by": [
-          "PBD-STORY-E02QS0YHRJRX",
-          "PBD-AC-24ZTFGNW38RG",
-          "PBD-TASK-X8JR278E28MN"
+          "PBD-STORY-7FJCHFVYQ05G",
+          "PBD-AC-KQ0VA6GKBWM9",
+          "PBD-TASK-JWJH8TVQVNXG"
         ],
         "rationale": "Fluxo do quiosque.",
         "status": "COVERED"
@@ -167,7 +167,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-A1M4JA0SDH9Z",
+      "id": "PBD-CLM-6FE43QXN7077",
       "temporal": {
         "status": "effective"
       },
@@ -197,7 +197,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-MDMDGW9T77YW",
+      "id": "PBD-CLM-2ZQ42T84WW70",
       "temporal": {
         "status": "effective"
       },
@@ -210,9 +210,9 @@
       "category": "functional",
       "disposition": {
         "covered_by": [
-          "PBD-STORY-H53AYWABTG5M",
-          "PBD-AC-6SMNCZMDCHWA",
-          "PBD-TASK-BGRHZNAGV9HQ"
+          "PBD-STORY-960YDP9M25S3",
+          "PBD-AC-V8MH8D96D741",
+          "PBD-TASK-SV47RV3K8QCC"
         ],
         "rationale": "Antecedência em aberto.",
         "status": "PARTIALLY_COVERED"
@@ -232,7 +232,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-TC13AWGDPTQE",
+      "id": "PBD-CLM-B1QV8EB05PM2",
       "temporal": {
         "status": "effective"
       },
@@ -262,7 +262,7 @@
           "verification": "mechanical"
         }
       ],
-      "id": "PBD-CLM-WDV6NRCBST9Z",
+      "id": "PBD-CLM-NARDW1N8E90S",
       "temporal": {
         "status": "effective"
       },
@@ -275,16 +275,16 @@
   "criteria": [
     {
       "claim_refs": [
-        "PBD-CLM-ZRJ6KTHDRJV2"
+        "PBD-CLM-WE77GMCCHADB"
       ],
       "condition": "um leitor com 3 empréstimos ativos",
       "expected_outcomes": [
         "o empréstimo é recusado"
       ],
-      "id": "PBD-AC-079HJMEPPW8Y",
+      "id": "PBD-AC-CMRDWEYVKYCF",
       "order": 0,
       "origin": "generated",
-      "parent": "PBD-STORY-77EJS956XZZ5",
+      "parent": "PBD-STORY-3NF76QMKT4XA",
       "status": "confirmed",
       "style": "list",
       "trigger": "ele tenta emprestar outro livro",
@@ -292,16 +292,16 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-9V10DTS88H75"
+        "PBD-CLM-B7S65CHEAJCJ"
       ],
       "condition": "um empréstimo registrado hoje",
       "expected_outcomes": [
         "a devolução fica em 14 dias"
       ],
-      "id": "PBD-AC-NB8WGEF084B9",
+      "id": "PBD-AC-51T0ENKFYSGG",
       "order": 1,
       "origin": "generated",
-      "parent": "PBD-STORY-77EJS956XZZ5",
+      "parent": "PBD-STORY-3NF76QMKT4XA",
       "status": "confirmed",
       "style": "list",
       "trigger": "o sistema calcula a devolução",
@@ -309,16 +309,16 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-JE2VYFG3AKMN"
+        "PBD-CLM-H5FYGBM88P59"
       ],
       "condition": "um empréstimo sem reserva e sem renovação",
       "expected_outcomes": [
         "o empréstimo é renovado"
       ],
-      "id": "PBD-AC-3YBKJ1C94KPF",
+      "id": "PBD-AC-0YGJ9J6NXC12",
       "order": 0,
       "origin": "generated",
-      "parent": "PBD-STORY-NE63V3TNDF92",
+      "parent": "PBD-STORY-7ZQ195JJS33N",
       "status": "confirmed",
       "style": "list",
       "trigger": "o leitor pede a renovação",
@@ -326,16 +326,16 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-JE2VYFG3AKMN"
+        "PBD-CLM-H5FYGBM88P59"
       ],
       "condition": "um empréstimo já renovado",
       "expected_outcomes": [
         "a renovação é recusada"
       ],
-      "id": "PBD-AC-93M8QAYV412C",
+      "id": "PBD-AC-TD69GRDPBDJ5",
       "order": 1,
       "origin": "generated",
-      "parent": "PBD-STORY-NE63V3TNDF92",
+      "parent": "PBD-STORY-7ZQ195JJS33N",
       "status": "confirmed",
       "style": "list",
       "trigger": "o leitor pede outra renovação",
@@ -343,15 +343,15 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-1WZSH049VK0E"
+        "PBD-CLM-DK98YZNHG8KF"
       ],
       "expected_outcomes": [
         "livros e datas listados"
       ],
-      "id": "PBD-AC-W7CGTGG77YFB",
+      "id": "PBD-AC-4HJERJZ7B2Z3",
       "order": 0,
       "origin": "generated",
-      "parent": "PBD-STORY-0JQR1WZ71DDF",
+      "parent": "PBD-STORY-ANMS4PZ1NA5M",
       "status": "confirmed",
       "style": "list",
       "text": "A lista mostra cada livro emprestado com sua data de devolução.",
@@ -359,16 +359,16 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-A1M4JA0SDH9Z"
+        "PBD-CLM-6FE43QXN7077"
       ],
       "condition": "um cartão de leitor válido no quiosque",
       "expected_outcomes": [
         "o empréstimo é registrado para o leitor"
       ],
-      "id": "PBD-AC-24ZTFGNW38RG",
+      "id": "PBD-AC-KQ0VA6GKBWM9",
       "order": 0,
       "origin": "generated",
-      "parent": "PBD-STORY-E02QS0YHRJRX",
+      "parent": "PBD-STORY-7FJCHFVYQ05G",
       "status": "confirmed",
       "style": "list",
       "trigger": "o cartão é lido",
@@ -376,15 +376,15 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-TC13AWGDPTQE"
+        "PBD-CLM-B1QV8EB05PM2"
       ],
       "expected_outcomes": [
         "aviso enviado antes do vencimento"
       ],
-      "id": "PBD-AC-6SMNCZMDCHWA",
+      "id": "PBD-AC-V8MH8D96D741",
       "order": 0,
       "origin": "proposed",
-      "parent": "PBD-STORY-H53AYWABTG5M",
+      "parent": "PBD-STORY-960YDP9M25S3",
       "rationale": "A fonte não define quanto tempo antes é 'rápido'.",
       "status": "proposed",
       "style": "list",
@@ -397,8 +397,8 @@
     {
       "actual": "A fonte diz apenas 'rápido'.",
       "affects": [
-        "PBD-AC-6SMNCZMDCHWA",
-        "PBD-STORY-H53AYWABTG5M"
+        "PBD-AC-V8MH8D96D741",
+        "PBD-STORY-960YDP9M25S3"
       ],
       "classification": "ambiguous_source",
       "evidence": [
@@ -410,7 +410,7 @@
       ],
       "expected": "Antecedência do aviso definida pela fonte.",
       "gate": "G06",
-      "id": "PBD-FND-0XP57YW8737Q",
+      "id": "PBD-FND-Q0KJ3PWABY8N",
       "impact": "O aviso pode chegar tarde demais.",
       "recommendation": "Responder Q2 e atualizar AC7.",
       "review_status": "confirmed",
@@ -421,13 +421,13 @@
   "items": [
     {
       "claim_refs": [
-        "PBD-CLM-ZRJ6KTHDRJV2",
-        "PBD-CLM-9V10DTS88H75",
-        "PBD-CLM-JE2VYFG3AKMN",
-        "PBD-CLM-1WZSH049VK0E",
-        "PBD-CLM-A1M4JA0SDH9Z",
-        "PBD-CLM-MDMDGW9T77YW",
-        "PBD-CLM-TC13AWGDPTQE"
+        "PBD-CLM-WE77GMCCHADB",
+        "PBD-CLM-B7S65CHEAJCJ",
+        "PBD-CLM-H5FYGBM88P59",
+        "PBD-CLM-DK98YZNHG8KF",
+        "PBD-CLM-6FE43QXN7077",
+        "PBD-CLM-2ZQ42T84WW70",
+        "PBD-CLM-B1QV8EB05PM2"
       ],
       "content": {
         "kind": "epic",
@@ -441,7 +441,7 @@
         "language": "pt-BR",
         "value": "<p><strong>Objetivo</strong>: Leitores emprestam, renovam e acompanham livros.</p><p><strong>Fora do escopo</strong></p><ul><li>Multas por atraso</li></ul>"
       },
-      "id": "PBD-EPIC-0VHWEQY6ZKTG",
+      "id": "PBD-EPIC-4FWXMFATRJDS",
       "origin": "generated",
       "parent": null,
       "status": "reviewed",
@@ -450,10 +450,10 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-ZRJ6KTHDRJV2",
-        "PBD-CLM-9V10DTS88H75",
-        "PBD-CLM-JE2VYFG3AKMN",
-        "PBD-CLM-1WZSH049VK0E"
+        "PBD-CLM-WE77GMCCHADB",
+        "PBD-CLM-B7S65CHEAJCJ",
+        "PBD-CLM-H5FYGBM88P59",
+        "PBD-CLM-DK98YZNHG8KF"
       ],
       "content": {
         "capability": "Emprestar, renovar e consultar empréstimos no balcão.",
@@ -464,17 +464,17 @@
         "language": "pt-BR",
         "value": "<p><strong>Capacidade</strong>: Emprestar, renovar e consultar empréstimos no balcão.</p>"
       },
-      "id": "PBD-FEAT-W0R8AHXMN0H5",
+      "id": "PBD-FEAT-RHGMKJ3TJ6MN",
       "origin": "generated",
-      "parent": "PBD-EPIC-0VHWEQY6ZKTG",
+      "parent": "PBD-EPIC-4FWXMFATRJDS",
       "status": "reviewed",
       "title": "Empréstimo e renovação",
       "type": "feature"
     },
     {
       "claim_refs": [
-        "PBD-CLM-A1M4JA0SDH9Z",
-        "PBD-CLM-MDMDGW9T77YW"
+        "PBD-CLM-6FE43QXN7077",
+        "PBD-CLM-2ZQ42T84WW70"
       ],
       "content": {
         "capability": "Emprestar sem atendente, lendo o cartão do leitor.",
@@ -485,16 +485,16 @@
         "language": "pt-BR",
         "value": "<p><strong>Capacidade</strong>: Emprestar sem atendente, lendo o cartão do leitor.</p>"
       },
-      "id": "PBD-FEAT-ZFQ0RBY7T7YV",
+      "id": "PBD-FEAT-HV4HE3KHH0VC",
       "origin": "generated",
-      "parent": "PBD-EPIC-0VHWEQY6ZKTG",
+      "parent": "PBD-EPIC-4FWXMFATRJDS",
       "status": "reviewed",
       "title": "Quiosque de autoatendimento",
       "type": "feature"
     },
     {
       "claim_refs": [
-        "PBD-CLM-TC13AWGDPTQE"
+        "PBD-CLM-B1QV8EB05PM2"
       ],
       "content": {
         "capability": "Avisar o leitor antes do vencimento.",
@@ -505,9 +505,9 @@
         "language": "pt-BR",
         "value": "<p><strong>Capacidade</strong>: Avisar o leitor antes do vencimento.</p>"
       },
-      "id": "PBD-FEAT-NP52TAT44GV6",
+      "id": "PBD-FEAT-SXA25KNGV9PG",
       "origin": "generated",
-      "parent": "PBD-EPIC-0VHWEQY6ZKTG",
+      "parent": "PBD-EPIC-4FWXMFATRJDS",
       "status": "reviewed",
       "title": "Avisos de vencimento",
       "type": "feature"
@@ -515,8 +515,8 @@
     {
       "acceptance_style": "list",
       "claim_refs": [
-        "PBD-CLM-ZRJ6KTHDRJV2",
-        "PBD-CLM-9V10DTS88H75"
+        "PBD-CLM-WE77GMCCHADB",
+        "PBD-CLM-B7S65CHEAJCJ"
       ],
       "content": {
         "actor": "leitor",
@@ -538,9 +538,9 @@
           "value": 3
         }
       },
-      "id": "PBD-STORY-77EJS956XZZ5",
+      "id": "PBD-STORY-3NF76QMKT4XA",
       "origin": "generated",
-      "parent": "PBD-FEAT-W0R8AHXMN0H5",
+      "parent": "PBD-FEAT-RHGMKJ3TJ6MN",
       "readiness": {
         "rationale": "Limite e prazo estão definidos pela fonte.",
         "status": "ready"
@@ -553,7 +553,7 @@
     {
       "acceptance_style": "list",
       "claim_refs": [
-        "PBD-CLM-JE2VYFG3AKMN"
+        "PBD-CLM-H5FYGBM88P59"
       ],
       "content": {
         "actor": "leitor",
@@ -575,9 +575,9 @@
           "value": 2
         }
       },
-      "id": "PBD-STORY-NE63V3TNDF92",
+      "id": "PBD-STORY-7ZQ195JJS33N",
       "origin": "generated",
-      "parent": "PBD-FEAT-W0R8AHXMN0H5",
+      "parent": "PBD-FEAT-RHGMKJ3TJ6MN",
       "readiness": {
         "rationale": "A regra de renovação está definida.",
         "status": "ready"
@@ -590,7 +590,7 @@
     {
       "acceptance_style": "list",
       "claim_refs": [
-        "PBD-CLM-1WZSH049VK0E"
+        "PBD-CLM-DK98YZNHG8KF"
       ],
       "content": {
         "actor": "leitor",
@@ -612,9 +612,9 @@
           "value": 2
         }
       },
-      "id": "PBD-STORY-0JQR1WZ71DDF",
+      "id": "PBD-STORY-ANMS4PZ1NA5M",
       "origin": "generated",
-      "parent": "PBD-FEAT-W0R8AHXMN0H5",
+      "parent": "PBD-FEAT-RHGMKJ3TJ6MN",
       "readiness": {
         "rationale": "Depende só dos empréstimos registrados.",
         "status": "ready"
@@ -627,8 +627,8 @@
     {
       "acceptance_style": "list",
       "claim_refs": [
-        "PBD-CLM-A1M4JA0SDH9Z",
-        "PBD-CLM-MDMDGW9T77YW"
+        "PBD-CLM-6FE43QXN7077",
+        "PBD-CLM-2ZQ42T84WW70"
       ],
       "content": {
         "actor": "leitor",
@@ -650,14 +650,14 @@
           "value": 5
         }
       },
-      "id": "PBD-STORY-E02QS0YHRJRX",
+      "id": "PBD-STORY-7FJCHFVYQ05G",
       "origin": "generated",
-      "parent": "PBD-FEAT-ZFQ0RBY7T7YV",
+      "parent": "PBD-FEAT-HV4HE3KHH0VC",
       "readiness": {
         "independent_of": [
           {
             "rationale": "Só a tarefa do driver precisa do modelo escolhido.",
-            "ref": "PBD-Q-95MRRKA7H1YY"
+            "ref": "PBD-Q-RKMC9ASMXTN9"
           }
         ],
         "rationale": "O fluxo pode ser construído sobre um contrato simulado; o driver espera a escolha do leitor de cartões.",
@@ -671,7 +671,7 @@
     {
       "acceptance_style": "list",
       "claim_refs": [
-        "PBD-CLM-TC13AWGDPTQE"
+        "PBD-CLM-B1QV8EB05PM2"
       ],
       "content": {
         "actor": "leitor",
@@ -693,9 +693,9 @@
           "value": 2
         }
       },
-      "id": "PBD-STORY-H53AYWABTG5M",
+      "id": "PBD-STORY-960YDP9M25S3",
       "origin": "generated",
-      "parent": "PBD-FEAT-NP52TAT44GV6",
+      "parent": "PBD-FEAT-SXA25KNGV9PG",
       "readiness": {
         "rationale": "O agendamento do aviso independe do momento exato, que fica parametrizado até a resposta à pergunta sobre 'rápido'.",
         "status": "ready"
@@ -707,7 +707,7 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-ZRJ6KTHDRJV2"
+        "PBD-CLM-WE77GMCCHADB"
       ],
       "content": {
         "kind": "task",
@@ -719,9 +719,9 @@
         "language": "pt-BR",
         "value": "<p><strong>Objetivo</strong>: Recusar um quarto empréstimo ativo.</p><p><strong>Verificação</strong>: Teste com leitor que já tem 3 empréstimos.</p>"
       },
-      "id": "PBD-TASK-4BA1PBR0AJPW",
+      "id": "PBD-TASK-FZM7T2K9YF0K",
       "origin": "generated",
-      "parent": "PBD-STORY-77EJS956XZZ5",
+      "parent": "PBD-STORY-3NF76QMKT4XA",
       "readiness": {
         "rationale": "Regra confirmada.",
         "status": "ready"
@@ -732,7 +732,7 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-9V10DTS88H75"
+        "PBD-CLM-B7S65CHEAJCJ"
       ],
       "content": {
         "kind": "task",
@@ -744,9 +744,9 @@
         "language": "pt-BR",
         "value": "<p><strong>Objetivo</strong>: Calcular a data de devolução.</p><p><strong>Verificação</strong>: Teste da data calculada.</p>"
       },
-      "id": "PBD-TASK-ETX4GRS23CZ2",
+      "id": "PBD-TASK-H3ZKDZYA1Q18",
       "origin": "generated",
-      "parent": "PBD-STORY-77EJS956XZZ5",
+      "parent": "PBD-STORY-3NF76QMKT4XA",
       "readiness": {
         "rationale": "Prazo confirmado.",
         "status": "ready"
@@ -757,7 +757,7 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-JE2VYFG3AKMN"
+        "PBD-CLM-H5FYGBM88P59"
       ],
       "content": {
         "kind": "task",
@@ -769,9 +769,9 @@
         "language": "pt-BR",
         "value": "<p><strong>Objetivo</strong>: Permitir uma renovação e recusar livro reservado.</p><p><strong>Verificação</strong>: Testes de segunda renovação e de livro reservado.</p>"
       },
-      "id": "PBD-TASK-1EXDYH9E2QCR",
+      "id": "PBD-TASK-2RAXS615W495",
       "origin": "generated",
-      "parent": "PBD-STORY-NE63V3TNDF92",
+      "parent": "PBD-STORY-7ZQ195JJS33N",
       "readiness": {
         "rationale": "Regra confirmada.",
         "status": "ready"
@@ -782,7 +782,7 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-1WZSH049VK0E"
+        "PBD-CLM-DK98YZNHG8KF"
       ],
       "content": {
         "kind": "task",
@@ -794,9 +794,9 @@
         "language": "pt-BR",
         "value": "<p><strong>Objetivo</strong>: Consultar empréstimos ativos do leitor.</p><p><strong>Verificação</strong>: Teste com dois empréstimos ativos.</p>"
       },
-      "id": "PBD-TASK-8DW28H9W4SKE",
+      "id": "PBD-TASK-B24C1KV4FBN2",
       "origin": "generated",
-      "parent": "PBD-STORY-0JQR1WZ71DDF",
+      "parent": "PBD-STORY-ANMS4PZ1NA5M",
       "readiness": {
         "rationale": "Depende só dos dados de empréstimo.",
         "status": "ready"
@@ -807,7 +807,7 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-MDMDGW9T77YW"
+        "PBD-CLM-2ZQ42T84WW70"
       ],
       "content": {
         "kind": "task",
@@ -819,14 +819,14 @@
         "language": "pt-BR",
         "value": "<p><strong>Objetivo</strong>: Ler o cartão pelo driver do modelo escolhido.</p><p><strong>Verificação</strong>: Teste com o leitor físico escolhido.</p>"
       },
-      "id": "PBD-TASK-YD45MEEVAN0T",
+      "id": "PBD-TASK-96JRW9SEPZY4",
       "origin": "generated",
-      "parent": "PBD-STORY-E02QS0YHRJRX",
+      "parent": "PBD-STORY-7FJCHFVYQ05G",
       "readiness": {
         "blocked_by": [
           {
             "rationale": "O driver e o protocolo dependem do modelo escolhido.",
-            "ref": "PBD-Q-95MRRKA7H1YY"
+            "ref": "PBD-Q-RKMC9ASMXTN9"
           }
         ],
         "rationale": "Sem o modelo não há driver nem protocolo para integrar.",
@@ -838,7 +838,7 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-A1M4JA0SDH9Z"
+        "PBD-CLM-6FE43QXN7077"
       ],
       "content": {
         "kind": "task",
@@ -850,14 +850,14 @@
         "language": "pt-BR",
         "value": "<p><strong>Objetivo</strong>: Construir o fluxo sobre um contrato simulado do leitor.</p><p><strong>Verificação</strong>: Teste do fluxo com o simulador de cartão.</p>"
       },
-      "id": "PBD-TASK-X8JR278E28MN",
+      "id": "PBD-TASK-JWJH8TVQVNXG",
       "origin": "generated",
-      "parent": "PBD-STORY-E02QS0YHRJRX",
+      "parent": "PBD-STORY-7FJCHFVYQ05G",
       "readiness": {
         "independent_of": [
           {
             "rationale": "O fluxo usa o contrato simulado, não o driver real.",
-            "ref": "PBD-Q-95MRRKA7H1YY"
+            "ref": "PBD-Q-RKMC9ASMXTN9"
           }
         ],
         "rationale": "O contrato simulado separa o fluxo do hardware.",
@@ -870,7 +870,7 @@
     {
       "acceptance_style": "list",
       "claim_refs": [
-        "PBD-CLM-MDMDGW9T77YW"
+        "PBD-CLM-2ZQ42T84WW70"
       ],
       "content": {
         "decision": "Recomendação para a escolha do modelo.",
@@ -882,14 +882,14 @@
         "language": "pt-BR",
         "value": "<p><strong>Pergunta a responder</strong>: Quais modelos atendem ao quiosque e com que protocolo?</p><p><strong>Decisão esperada</strong>: Recomendação para a escolha do modelo.</p>"
       },
-      "id": "PBD-SPIKE-2DSYHYJF8VBJ",
+      "id": "PBD-SPIKE-TP2GEQAMY4PA",
       "origin": "generated",
-      "parent": "PBD-STORY-E02QS0YHRJRX",
+      "parent": "PBD-STORY-7FJCHFVYQ05G",
       "readiness": {
         "independent_of": [
           {
             "rationale": "O resultado alimenta a resposta, não depende dela.",
-            "ref": "PBD-Q-95MRRKA7H1YY"
+            "ref": "PBD-Q-RKMC9ASMXTN9"
           }
         ],
         "rationale": "Investigação limitada que informa a decisão.",
@@ -902,7 +902,7 @@
     },
     {
       "claim_refs": [
-        "PBD-CLM-TC13AWGDPTQE"
+        "PBD-CLM-B1QV8EB05PM2"
       ],
       "content": {
         "kind": "task",
@@ -914,9 +914,9 @@
         "language": "pt-BR",
         "value": "<p><strong>Objetivo</strong>: Agendar o aviso com antecedência parametrizada.</p><p><strong>Verificação</strong>: Teste do agendamento com antecedência configurada.</p>"
       },
-      "id": "PBD-TASK-BGRHZNAGV9HQ",
+      "id": "PBD-TASK-SV47RV3K8QCC",
       "origin": "generated",
-      "parent": "PBD-STORY-H53AYWABTG5M",
+      "parent": "PBD-STORY-960YDP9M25S3",
       "readiness": {
         "rationale": "A antecedência é um parâmetro até a resposta.",
         "status": "ready"
@@ -932,28 +932,28 @@
   "questions": [
     {
       "affects": [
-        "PBD-SPIKE-2DSYHYJF8VBJ",
-        "PBD-STORY-E02QS0YHRJRX",
-        "PBD-TASK-X8JR278E28MN",
-        "PBD-TASK-YD45MEEVAN0T"
+        "PBD-SPIKE-TP2GEQAMY4PA",
+        "PBD-STORY-7FJCHFVYQ05G",
+        "PBD-TASK-96JRW9SEPZY4",
+        "PBD-TASK-JWJH8TVQVNXG"
       ],
       "alternatives": [
         "Escolher entre os modelos avaliados no spike"
       ],
       "blocking": true,
-      "id": "PBD-Q-95MRRKA7H1YY",
+      "id": "PBD-Q-RKMC9ASMXTN9",
       "impact": "Sem o modelo, o driver não pode ser integrado.",
       "status": "open",
       "text": "Qual modelo de leitor de cartões o quiosque usará?"
     },
     {
       "affects": [
-        "PBD-AC-6SMNCZMDCHWA",
-        "PBD-STORY-H53AYWABTG5M"
+        "PBD-AC-V8MH8D96D741",
+        "PBD-STORY-960YDP9M25S3"
       ],
       "alternatives": [],
       "blocking": false,
-      "id": "PBD-Q-WPS33A7XWBR6",
+      "id": "PBD-Q-NT90A19RZWK8",
       "impact": "Define a antecedência do aviso.",
       "status": "open",
       "text": "Quanto tempo antes do vencimento o aviso deve chegar?"
@@ -962,24 +962,24 @@
   "relations": [
     {
       "confidence": "medium",
-      "id": "PBD-REL-83H6GRPPPEJ9",
+      "id": "PBD-REL-J7QB1AC7WFJ1",
       "reason": "Só se renova um empréstimo existente.",
-      "source": "PBD-STORY-77EJS956XZZ5",
+      "source": "PBD-STORY-3NF76QMKT4XA",
       "status": "confirmed",
-      "target": "PBD-STORY-NE63V3TNDF92",
+      "target": "PBD-STORY-7ZQ195JJS33N",
       "type": "predecessor"
     },
     {
       "confidence": "medium",
-      "id": "PBD-REL-NFTHEHKESM0H",
+      "id": "PBD-REL-1XQTBAPVKFF3",
       "reason": "O driver substitui o simulador no fluxo pronto.",
-      "source": "PBD-TASK-X8JR278E28MN",
+      "source": "PBD-TASK-JWJH8TVQVNXG",
       "status": "proposed",
-      "target": "PBD-TASK-YD45MEEVAN0T",
+      "target": "PBD-TASK-96JRW9SEPZY4",
       "type": "predecessor"
     }
   ],
-  "run_id": "PBD-RUN-7DK5CNBVWCJY",
+  "run_id": "PBD-RUN-CV0HDP0Q6QCG",
   "schema_version": "1.2.0",
   "sources": [
     {

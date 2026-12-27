@@ -1,6 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [0.10.0] — 2026-12-27
+
+Audits that keep the backlog they audit, coverage and planning that follow the work, and a report that opens with the answer. Still 0.x with conditional qualification, and still no live tracker access. [Evidence](docs/evidence/v0.10.0.md).
+
+**Compatibility.** The backlog schema stays 1.2.0 and the FTD handoff becomes 1.2 (additions only). Gate IDs did not change, but some gates are stricter: coverage needs active work, confirmed high findings fail the gate they name, and a doubt recorded by a reader must be handled. A backlog that passed in 0.9.0 can fail now. The FTD instructions file is now `instructions.md` (it was `ftd-instructions.md`), and the items table of CSV and XLSX has a new last column, `in_scope`.
+
+**Known limits.** No new independent agent round. Open in the [ledger](benchmarks/qualification-ledger.json): QL-011, QL-015, QL-017, QL-020 and QL-022.
 
 - Upstream maintenance policy: `docs/upstream-maintenance.md`, linked from `SKILL.md` and packaged with the skill assets, says how a defect of PBD found during real use is reproduced, fixed and integrated. It grants no authority by itself. Documentation only.
 - The privacy scan no longer reports a pinned version such as `tool@v8.30.0` as an e-mail address. The last part of an address is alphabetic (or punycode), as every top-level domain is; addresses are still found.
