@@ -76,3 +76,12 @@ Execute [master directive](PBD_AGENT_LED_MASTER_DIRECTIVE.md) by checkpoint, sta
 
 ## Git checkpoint policy
 Every qualified checkpoint CP0–CP6 requires its own commit, push and remote verification under the owner's authorized Git identity, without AI co-author trailers or contributor entries. Use main only when permitted and consistent with CI budget; otherwise push development checkpoints and integrate into main through required checks. See [mandatory Git policy](PBD_AGENT_LED_MASTER_DIRECTIVE.md#git-checkpoint-and-authorship-policy-mandatory). No force pushes or tags/releases.
+
+## To continue from here
+
+State on 2026-12-27, reproducible from the repository alone.
+
+- The work after v0.9.0 is on `feat/v0.10.0-assurance-evolution`, pull request [#11](https://github.com/Soturine/product-backlog-designer/pull/11). `main` has v0.9.0, the site and small fixes. `pyproject.toml`, tags and releases were not changed.
+- Checks run on the owner's machine, not in CI: `pytest`, `ruff check .`, `ruff format --check .`, `mypy`, `python tools/sync_skill_assets.py --check`.
+- The owner decides: merge #11, the version (0.10.0 is proposed), and closing #1 to #5, whose items are in the table above.
+- Not done, and not claimed: live trackers, a screen-reader pass by a person (QL-011), automatic discovery by Codex (QL-015), repeated agent runs with an independent reviewer.
