@@ -39,6 +39,7 @@ OPS = {
     "answer_question",
     "set_readiness",
     "resolve_finding",
+    "set_disposition",
 }
 EVOLUTION_OPS = {
     "split_item",
@@ -49,6 +50,7 @@ EVOLUTION_OPS = {
     "answer_question",
     "set_readiness",
     "resolve_finding",
+    "set_disposition",
 }
 READINESS_STATES = {"ready", "partial", "blocked", "deferred", "unassessed"}
 FORBIDDEN_FIELDS = {
@@ -64,6 +66,7 @@ CRIT_STATUSES = {"confirmed", "proposed", "blocked", "out_of_scope", "superseded
 
 
 from pbd.pipeline.design import ALLOWED_FIELDS as DESIGN_FIELDS  # noqa: E402
+from pbd.pipeline.design import DISPOSITIONS  # noqa: E402
 
 
 class RefineError(ValueError):
@@ -108,6 +111,64 @@ def _supersede(item: dict[str, Any], by: list[str], reason: str) -> None:
     item["temporal"] = {"status": "superseded", "superseded_by": by, "superseded_reason": reason}
 
 
+def _rehome(work: dict[str, Any], owner_of: dict[str, str]) -> None:
+    """Move criteria to their new owner; IDs stay, order and visible numbers restart per owner."""
+    counts: dict[str, int] = {}
+    for crit in work["criteria"]:
+        new_parent = owner_of.get(crit["id"])
+        if new_parent is None:
+            continue
+        n = counts[new_parent] = counts.get(new_parent, 0) + 1
+        prefix = str(crit.get("visible_id", "AC-00")).rsplit("-", 1)[0]
+        crit.update(parent=new_parent, order=n - 1, visible_id=f"{prefix}-{n:02d}")
+
+
+def _recover(work: dict[str, Any], replaced: dict[str, list[dict[str, Any]]]) -> None:
+    """Coverage follows the work: a replaced item gives its place to the new items that trace the claim."""
+    for claim in work["claims"]:
+        old = claim.get("disposition", {}).get("covered_by") or []
+        if not set(old) & set(replaced):
+            continue
+        new: set[str] = set()
+        for ref in old:
+            heirs = [i["id"] for i in replaced.get(ref, []) if claim["id"] in i["claim_refs"]]
+            new |= set(heirs) if heirs else {ref}
+        claim["disposition"]["covered_by"] = sorted(new)
+
+
+def _assign_parts(
+    work: dict[str, Any], source: dict[str, Any], parts: list[dict[str, Any]], label: str
+) -> tuple[list[str], dict[str, int], dict[str, int]]:
+    """Which part of a split owns each active criterion and child of the source."""
+    inactive = {"superseded", "out_of_scope"}
+    criteria = [c for c in work["criteria"] if c["parent"] == source["id"] and c["status"] not in inactive]
+    children = [
+        i
+        for i in work["items"]
+        if i["parent"] == source["id"] and (i.get("temporal") or {}).get("status") != "superseded"
+    ]
+    errors: list[str] = []
+    result: list[dict[str, int]] = []
+    for name, nodes in (("criteria", criteria), ("children", children)):
+        chosen: dict[str, int] = {}
+        for n, part in enumerate(parts):
+            for ref in part.get(name) or []:
+                if ref not in {x["id"] for x in nodes} or ref in chosen:
+                    errors.append(f"{label}: {name} {ref} must be active in the source and in one part only")
+                chosen[ref] = n
+        for node in nodes:
+            if node["id"] in chosen:
+                continue
+            refs = set(node["claim_refs"])
+            fits = [n for n, part in enumerate(parts) if refs and refs <= set(part.get("claim_refs") or [])]
+            if len(fits) == 1:
+                chosen[node["id"]] = fits[0]
+            else:
+                errors.append(f"{label}: say which part keeps {node['id']} (list it in that part's '{name}')")
+        result.append(chosen)
+    return errors, result[0], result[1]
+
+
 def _evolution_op(
     work: dict[str, Any], ch: dict[str, Any], label: str, anchor: str
 ) -> tuple[list[str], Any, Any, str]:
@@ -123,12 +184,18 @@ def _evolution_op(
                 None,
                 "",
             )
+        errs, crit_part, child_part = _assign_parts(work, source, parts, label)
+        if errs:
+            return errs, None, None, ""
+        crit_refs = {c["id"]: c["claim_refs"] for c in work["criteria"]}
         new_ids = []
+        new_items = []
         for n, part in enumerate(parts):
             title = str(part.get("title", "")).strip()
             if not title:
                 return [f"{label}: every part needs a title"], None, None, ""
             refs = [r for r in part.get("claim_refs") or [] if r in claims]
+            refs += sorted({r for c, p in crit_part.items() if p == n for r in crit_refs[c]} - set(refs))
             new: dict[str, Any] = {
                 "id": derive(source["type"], {"refinement": anchor, "change": label, "part": str(n)}),
                 "type": part.get("type", source["type"]),
@@ -143,6 +210,11 @@ def _evolution_op(
                 new["technical_rationale"] = str(ch["rationale"])
             work["items"].append(new)
             new_ids.append(new["id"])
+            new_items.append(new)
+        _rehome(work, {c: new_ids[p] for c, p in crit_part.items()})
+        for child, p in child_part.items():
+            items[child]["parent"] = new_ids[p]
+        _recover(work, {source["id"]: new_items})
         before = copy.deepcopy(source)
         _supersede(source, new_ids, str(ch["rationale"]))
         return [], before, {"split_into": new_ids}, source["id"]
@@ -170,6 +242,17 @@ def _evolution_op(
         if not refs:
             merged["technical_rationale"] = str(ch["rationale"])
         work["items"].append(merged)
+        source_ids = {t["id"] for t in sources}
+        moving = {
+            c["id"]: merged["id"]
+            for c in work["criteria"]
+            if c["parent"] in source_ids and c["status"] not in ("superseded", "out_of_scope")
+        }
+        _rehome(work, moving)
+        for child in work["items"]:
+            if child["parent"] in source_ids and (child.get("temporal") or {}).get("status") != "superseded":
+                child["parent"] = merged["id"]
+        _recover(work, {t: [merged] for t in source_ids})
         for t in sources:
             _supersede(t, [merged["id"]], str(ch["rationale"]))
         return [], [t["id"] for t in sources], merged, merged["id"]
@@ -262,6 +345,37 @@ def _evolution_op(
         before = copy.deepcopy(item.get("readiness"))
         item["readiness"] = out
         return [], before, out, item["id"]
+    if op == "set_disposition":
+        claim = next((c for c in work["claims"] if c["id"] == str(ch.get("target"))), None)
+        status = ch.get("status")
+        if claim is None or status not in DISPOSITIONS:
+            return (
+                [f"{label}: set_disposition needs a claim target and a status in {sorted(DISPOSITIONS)}"],
+                None,
+                None,
+                "",
+            )
+        created = work.get("_created", {})
+        covered = [
+            created.get(b[7:], b) if str(b).startswith("change:") else b for b in ch.get("covered_by") or []
+        ]
+        covering = status in ("COVERED", "PARTIALLY_COVERED")
+        if covering != bool(covered):
+            return (
+                [
+                    f"{label}: covered_by is required for {status}"
+                    if covering
+                    else f"{label}: {status} takes no covered_by"
+                ],
+                None,
+                None,
+                "",
+            )
+        before = copy.deepcopy(claim["disposition"])
+        claim["disposition"] = {"status": status, "rationale": str(ch["rationale"])}
+        if covered:
+            claim["disposition"]["covered_by"] = sorted(set(covered))
+        return [], before, claim["disposition"], claim["id"]
     if op == "resolve_finding":
         finding = next((f for f in work.get("findings", []) if f["id"] == str(ch.get("target"))), None)
         if finding is None or finding.get("review_status") != "confirmed":
@@ -434,9 +548,11 @@ def _apply_one(
                 crit["text"] = str(ch["text"])
             if outcomes:
                 crit["expected_outcomes"] = outcomes
-            for opt in ("condition", "trigger"):
+            for opt in ("condition", "trigger", "verification_approach"):
                 if ch.get(opt):
                     crit[opt] = str(ch[opt])
+            if isinstance(ch.get("exceptions"), list):
+                crit["exceptions"] = [str(x) for x in ch["exceptions"] if str(x).strip()]
         if refs:
             crit["claim_refs"] = sorted(set(crit["claim_refs"]) | set(refs))
         return [], before, copy.deepcopy(crit), crit["parent"]
@@ -461,9 +577,11 @@ def _apply_one(
         }
         prefix = (siblings[0].get("visible_id", "AC-00").rsplit("-", 1)[0]) if siblings else "AC"
         new_crit["visible_id"] = f"{prefix}-{len(siblings) + 1:02d}"
-        for opt in ("text", "condition", "trigger"):
+        for opt in ("text", "condition", "trigger", "verification_approach"):
             if ch.get(opt):
                 new_crit[opt] = str(ch[opt])
+        if ch.get("exceptions"):
+            new_crit["exceptions"] = [str(x) for x in ch["exceptions"]]
         if status == "proposed":
             new_crit["rationale"] = str(ch["rationale"])
         work["criteria"].append(new_crit)

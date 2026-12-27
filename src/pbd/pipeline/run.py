@@ -396,9 +396,11 @@ def build_work_order(run: Run) -> dict[str, Any]:
             procedure="procedures/orchestrator.md",
             instruction=(
                 "Reconcile all reader obligations into atomic claims; account for every reader "
-                "obligation exactly once; submit with: pbd submit claims --file <claims.json>"
+                "obligation exactly once and give every reader note (ambiguity or exclusion) a status "
+                "in reader_notes; submit with: pbd submit claims --file <claims.json>"
             ),
             reader_obligation_keys=_reader_keys(run),
+            reader_notes=_reader_notes(run),
         )
     elif stages["design"] != "complete":
         order.update(
@@ -410,6 +412,11 @@ def build_work_order(run: Run) -> dict[str, Any]:
             ),
             claims_file="stages/claims.json",
             levels=run.request()["levels"],
+            questions_required=[
+                n
+                for n in run.read("stages/claims.json").get("reader_notes") or []
+                if n["status"] == "QUESTION"
+            ],
         )
     elif stages["independent_review"] != "complete":
         order.update(
@@ -457,6 +464,14 @@ def _reader_keys(run: Run) -> list[dict[str, str]]:
                 {"ref": f"{src['id']}:{o['key']}", "text": o["text"]} for o in ledger.get("obligations", [])
             )
     return keys
+
+
+def _reader_notes(run: Run) -> list[dict[str, str]]:
+    from pbd.pipeline.design import reader_notes
+
+    return [
+        {"ref": ref, "kind": note["kind"], "text": note["text"]} for ref, note in reader_notes(run).items()
+    ]
 
 
 def _review_targets(run: Run) -> dict[str, Any]:

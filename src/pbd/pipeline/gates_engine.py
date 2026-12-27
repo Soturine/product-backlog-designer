@@ -31,6 +31,58 @@ _BREAKDOWN = {
 }
 
 
+_SERIOUS = {"critical", "high"}
+_HANDLED = {"G15"}  # judged with its own evidence, whatever the severity
+
+
+def _fail(results: dict[str, dict[str, Any]], gid: str, reason: str, evidence: dict[str, Any]) -> None:
+    entry = results[gid]
+    if entry["status"] == "FAIL":
+        entry["reason"] += f"; {reason}"
+    else:
+        entry.update(status="FAIL", reason=reason)
+    if evidence not in entry["evidence"]:
+        entry["evidence"].append(evidence)
+
+
+def _apply_failed_items(
+    results: dict[str, dict[str, Any]],
+    items: dict[str, dict[str, Any]],
+    rev_items: dict[str, dict[str, Any]],
+    evidence: dict[str, Any],
+) -> None:
+    """Stories are judged in G05; any other item the reviewer failed also counts against quality."""
+    failed = [k for k, i in items.items() if rev_items.get(k, {}).get("verdict") == "fail"]
+    tasks = [k for k in failed if items[k]["type"] == "task"]
+    others = [k for k in failed if items[k]["type"] not in ("task", "story")]
+    if tasks:
+        _fail(results, "G07", f"tasks failing review: {tasks}", evidence)
+    if others:
+        _fail(results, "G05", f"work items failing review: {others}", evidence)
+
+
+def _apply_findings(
+    results: dict[str, dict[str, Any]], review: dict[str, Any], evidence: dict[str, Any]
+) -> None:
+    """A gate never passes over a confirmed serious finding that names it (CQ-07)."""
+    minor: Counter[str] = Counter()
+    for f in review.get("findings") or []:
+        gid = f.get("gate")
+        if gid not in results or gid in _HANDLED or f.get("review_status", "confirmed") != "confirmed":
+            continue
+        if f["severity"] in _SERIOUS:
+            _fail(
+                results,
+                gid,
+                f"reviewer ({f['severity']}): {f['actual']} (expected: {f['expected']})",
+                evidence,
+            )
+        else:
+            minor[gid] += 1
+    for gid, n in minor.items():
+        results[gid]["reason"] += f"; {n} confirmed minor finding{'s' if n > 1 else ''} recorded"
+
+
 def compute_gates(
     run: Run, backlog: dict[str, Any], review: dict[str, Any], checks: dict[str, Any]
 ) -> dict[str, Any]:
@@ -331,6 +383,8 @@ def compute_gates(
         "no live round-trip: nothing was published from this run; a mock round-trip "
         "(pbd azure apply/verify) never counts as live; live qualification requires separate authorization",
     )
+    _apply_failed_items(results, items, rev_items, rev)
+    _apply_findings(results, review, rev)
     return {
         "schema_version": SCHEMA_VERSION,
         "kind": "pbd.gate-report",

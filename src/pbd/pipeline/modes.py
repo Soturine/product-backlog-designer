@@ -120,7 +120,8 @@ def clarify(backlog: dict[str, Any], keys: dict[str, str] | None = None) -> dict
     decisions = [
         f
         for f in backlog["findings"]
-        if f.get("decision_needed") or f["classification"] in ("question", "ambiguous_source")
+        if f.get("review_status", "confirmed") not in ("resolved", "rejected")
+        and (f.get("decision_needed") or f["classification"] in ("question", "ambiguous_source"))
     ]
     decisions.sort(key=lambda f: (IMPACT_ORDER.get(f["severity"], 9), f["id"]))
     return {
@@ -139,7 +140,7 @@ def clarify(backlog: dict[str, Any], keys: dict[str, str] | None = None) -> dict
                 "text": q["text"],
                 "impact": q["impact"],
                 "blocking": q["blocking"],
-                "options": q.get("options", []),
+                "options": q.get("alternatives", []),
                 "affects": affected(q["affects"]),
             }
             for q in questions

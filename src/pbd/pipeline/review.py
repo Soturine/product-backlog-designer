@@ -77,6 +77,7 @@ def _check_obligation(
     lines: dict[tuple[str, str], list[str]],
     claim_keys: set[str],
     design_keys: set[str],
+    transcribed: dict[str, Any],
 ) -> list[str]:
     errors = []
     loc = ob.get("locator") or {}
@@ -85,6 +86,13 @@ def _check_obligation(
     quote = str(ob.get("quote", ""))
     if text_lines is None:
         errors.append(f"{label}: locator must name a readable source_id and member")
+    elif start is None and any(loc.get(k) for k in ("page", "section", "table")):
+        # figure, drawing or scanned page of a readable file: only the reviewer's own reading shows it
+        own = str(transcribed.get(f"{loc.get('source_id')}/{loc.get('member')}") or "")
+        if len(quote.strip()) < 3 or normalize_for_match(quote) not in normalize_for_match(own):
+            errors.append(
+                f"{label}: without lines the quote must occur in your own visual_transcriptions of the member"
+            )
     elif not (isinstance(start, int) and isinstance(end, int) and 1 <= start <= end <= len(text_lines)):
         errors.append(f"{label}: lines {start}-{end} outside the member")
     elif len(quote.strip()) < 3 or normalize_for_match(quote) not in normalize_for_match(
@@ -111,6 +119,8 @@ def _check_inventory(
     if not obligations:
         return ["independent_obligations is required (the reviewer's own inventory from the sources)"]
     lines = _source_lines(run, review)
+    own = review.get("visual_transcriptions")
+    transcribed = own if isinstance(own, dict) else {}
     errors: list[str] = []
     seen: set[str] = set()
     for i, ob in enumerate(obligations):
@@ -119,7 +129,7 @@ def _check_inventory(
         if not key or key in seen:
             errors.append(f"{label}: unique key required")
         seen.add(str(key))
-        errors += _check_obligation(label, ob, lines, claim_keys, design_keys)
+        errors += _check_obligation(label, ob, lines, claim_keys, design_keys, transcribed)
     return errors
 
 

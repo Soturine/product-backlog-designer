@@ -100,6 +100,70 @@ def _obligation_index(run: Run) -> dict[str, dict[str, Any]]:
     return index
 
 
+NOTE_KINDS = {"ambiguities": "ambiguity", "exclusions": "exclusion"}
+NOTE_STATUS = ("CLAIM", "DECISION", "QUESTION", "DISMISSED")
+
+
+def reader_notes(run: Run) -> dict[str, dict[str, Any]]:
+    """Ambiguities and exclusions the readers recorded, by stable ref (``SRC:ambiguity:1``)."""
+    notes: dict[str, dict[str, Any]] = {}
+    for src in run.inventory()["sources"]:
+        rel = f"stages/reading/{src['id']}.json"
+        if not run.path(rel).exists():
+            continue
+        ledger = run.read(rel)
+        members = {m["path"]: m for m in ledger.get("members") or []}
+        for section, kind in NOTE_KINDS.items():
+            for n, note in enumerate(ledger.get(section) or [], start=1):
+                loc = note.get("locator") or {}
+                notes[f"{src['id']}:{kind}:{n}"] = {
+                    **note,
+                    "kind": kind,
+                    "source_id": src["id"],
+                    "source_version": src["version"],
+                    "verification": quote_verification(
+                        run, src["id"], members.get(loc.get("member")), loc, str(note.get("quote", ""))
+                    ),
+                }
+    return notes
+
+
+def _compile_notes(
+    notes: dict[str, dict[str, Any]], notes_in: list[Any], keys: dict[str, str], decisions: set[str]
+) -> tuple[list[str], list[dict[str, Any]]]:
+    """Every reader note ends in a claim, a decision, a question or a stated reason to drop it."""
+    errors: list[str] = []
+    out: dict[str, dict[str, Any]] = {}
+    for i, entry in enumerate(notes_in):
+        label = f"reader_notes[{i}]"
+        ref = entry.get("ref") if isinstance(entry, dict) else None
+        if ref not in notes or ref in out:
+            errors.append(f"{label}: ref must name one reader note, once")
+            continue
+        status = entry.get("status")
+        if status not in NOTE_STATUS:
+            errors.append(f"{label} ({ref}): status must be one of {list(NOTE_STATUS)}")
+            continue
+        if status in ("QUESTION", "DISMISSED") and not str(entry.get("reason", "")).strip():
+            errors.append(f"{label} ({ref}): {status} needs a reason")
+        name, known = ("claims", set(keys) - decisions) if status == "CLAIM" else ("decisions", decisions)
+        if status in ("CLAIM", "DECISION"):
+            cited = entry.get(name) or []
+            unknown = [k for k in cited if k not in known]
+            if not cited or unknown:
+                errors.append(f"{label} ({ref}): {status} needs known {name} (unknown {unknown})")
+        out[str(ref)] = {
+            k: entry[k] for k in ("ref", "status", "claims", "decisions", "reason") if k in entry
+        }
+    missing = sorted(set(notes) - set(out))
+    if missing and not errors:
+        errors.append(
+            "reader ambiguities and exclusions not accounted for; give each one in reader_notes a status "
+            f"CLAIM, DECISION, QUESTION or DISMISSED: {missing}"
+        )
+    return errors, list(out.values())
+
+
 def _evidence_from(ob: dict[str, Any]) -> dict[str, Any]:
     loc = ob["locator"]
     locator: dict[str, Any] = {
@@ -151,6 +215,13 @@ def submit_claims(run: Run, payload: Any) -> dict[str, Any]:
     }
 
 
+def _anchor_line(loc: dict[str, Any]) -> str:
+    """A native transcription may be located only by page, section or table."""
+    if loc.get("line_start") is not None:
+        return str(loc["line_start"])
+    return ";".join(f"{k}={loc[k]}" for k in ("page", "section", "table") if loc.get(k)) or "-"
+
+
 def compile_claims(run: Run, payload: Any) -> tuple[list[str], dict[str, Any]]:
     errors: list[str] = []
     if not isinstance(payload, dict):
@@ -184,7 +255,7 @@ def compile_claims(run: Run, payload: Any) -> tuple[list[str], dict[str, Any]]:
             anchor.update(
                 source=first["source_id"],
                 member=first["locator"]["member"],
-                line=str(first["locator"]["line_start"]),
+                line=_anchor_line(first["locator"]),
             )
         cid = derive("claim", anchor)
         keys[key] = cid
@@ -281,12 +352,17 @@ def compile_claims(run: Run, payload: Any) -> tuple[list[str], dict[str, Any]]:
             }
         )
         used.update(refs)  # decision evidence may reuse obligation refs already merged
+    note_errors, notes = _compile_notes(
+        reader_notes(run), payload.get("reader_notes") or [], keys, {d["key"] for d in decisions_out}
+    )
+    errors += note_errors
     compiled = {
         "orchestrator": orch,
         "claims": claims_out,
         "decisions": decisions_out,
         "rejected": rejected,
         "conflicts": payload.get("conflicts") or [],
+        "reader_notes": notes,
         "keys": keys,
     }
     return errors, compiled
@@ -358,7 +434,11 @@ def _visible_id_refs(texts: list[tuple[str, str]], criterion_keys: set[str] | No
 
 
 def _templated(texts: list[tuple[str, str]], label: str) -> list[str]:
-    """Reject >= 3 entries whose text is identical once digits and identifiers are masked (FTD idea)."""
+    """Reject >= 3 entries whose text is identical once digits are masked.
+
+    A criterion is compared whole: rules that share an outcome but have their own condition or
+    trigger are different rules (PBD-S1).
+    """
     masked: dict[str, list[str]] = {}
     for key, text in texts:
         norm = re.sub(r"\d+", "#", normalize_for_match(text))
@@ -617,8 +697,15 @@ def _compile_relations(ctx: _Ctx, rels_in: list[Any]) -> list[dict[str, Any]]:
 
 def _compile_questions(ctx: _Ctx, questions_in: list[Any], all_keys: dict[str, str]) -> list[dict[str, Any]]:
     questions = []
+    notes = reader_notes(ctx.run)
+    pending = {n["ref"] for n in ctx.claims_doc.get("reader_notes") or [] if n["status"] == "QUESTION"}
     for i, q in enumerate(questions_in):
         key = q.get("key") or f"Q{i + 1}"
+        cited = [r for r in q.get("reader_notes") or []]
+        if any(r not in notes for r in cited):
+            ctx.errors.append(f"questions[{i}]: reader_notes must cite refs of recorded reader notes")
+            cited = [r for r in cited if r in notes]
+        pending -= set(cited)
         affects = [all_keys[a] for a in q.get("affects") or [] if a in all_keys]
         unknown_affects = [a for a in q.get("affects") or [] if a not in all_keys]
         if unknown_affects:
@@ -633,7 +720,13 @@ def _compile_questions(ctx: _Ctx, questions_in: list[Any], all_keys: dict[str, s
                 "blocking": bool(q.get("blocking", False)),
                 "affects": sorted(set(affects)),
                 "status": "open",
+                **({"evidence": [_evidence_from(notes[r]) for r in cited]} if cited else {}),
             }
+        )
+    if pending:
+        ctx.errors.append(
+            "reader notes kept as questions need a question that cites them in reader_notes: "
+            f"{sorted(pending)}"
         )
     return questions
 
@@ -726,7 +819,16 @@ def compile_design(run: Run, payload: Any) -> tuple[list[str], dict[str, Any]]:
         [(i["key"], i["description"]["value"]) for i in items if i["type"] != "epic"], "items"
     )
     ctx.errors += _templated(
-        [(c["key"], " ".join(c["expected_outcomes"]) + c.get("text", "")) for c in criteria], "criteria"
+        [
+            (
+                c["key"],
+                " ".join(
+                    [*(c.get(k, "") for k in ("text", "condition", "trigger")), *c["expected_outcomes"]]
+                ),
+            )
+            for c in criteria
+        ],
+        "criteria",
     )
     if ctx.errors:
         return ctx.errors, {}

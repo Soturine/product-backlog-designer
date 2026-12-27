@@ -46,6 +46,27 @@ def _fields(raw: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def _note_questions(run: Run, claims_doc: dict[str, Any]) -> list[dict[str, Any]]:
+    """An imported backlog has no designer: reader notes kept as questions become questions here."""
+    from pbd.pipeline.design import _evidence_from, reader_notes
+
+    notes = reader_notes(run)
+    return [
+        {
+            "id": derive("question", {"run": run.run_id, "key": n["ref"]}),
+            "text": notes[n["ref"]]["text"],
+            "impact": n["reason"],
+            "alternatives": [],
+            "blocking": False,
+            "affects": [],
+            "status": "open",
+            "evidence": [_evidence_from(notes[n["ref"]])],
+        }
+        for n in claims_doc.get("reader_notes") or []
+        if n["status"] == "QUESTION"
+    ]
+
+
 def baseline_backlog(run: Run, base: dict[str, Any]) -> dict[str, Any]:
     """Canonical draft backlog (with ``keys``) for one imported baseline."""
     from pbd.pipeline.design import _source_records, _strip_keys  # shared with generation
@@ -97,6 +118,7 @@ def baseline_backlog(run: Run, base: dict[str, Any]) -> dict[str, Any]:
                 "raw": crit["raw"],
             }
         )
+    questions = _note_questions(run, claims_doc)
     backlog: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
         "kind": "pbd.backlog",
@@ -109,7 +131,7 @@ def baseline_backlog(run: Run, base: dict[str, Any]) -> dict[str, Any]:
         "items": items,
         "criteria": criteria,
         "relations": [],
-        "questions": [],
+        "questions": questions,
         "decisions": _strip_keys(claims_doc["decisions"]),
         "findings": [],
     }

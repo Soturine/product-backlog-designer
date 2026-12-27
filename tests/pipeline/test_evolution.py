@@ -152,7 +152,11 @@ def test_split_and_merge_record_lineage(base: dict[str, Any]) -> None:
                 "target": us1,
                 "rationale": "two flows",
                 "into": [
-                    {"title": "Reservar canteiro livre", "claim_refs": [_by_key(base, "C1")]},
+                    {
+                        "title": "Reservar canteiro livre",
+                        "claim_refs": [_by_key(base, "C1")],
+                        "criteria": [_by_key(base, "AC3")],
+                    },
                     {"title": "Rejeitar canteiro ocupado", "claim_refs": [_by_key(base, "C2")]},
                 ],
             },
