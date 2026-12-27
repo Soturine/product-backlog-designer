@@ -506,7 +506,7 @@ def cmd_handoff(args: argparse.Namespace) -> int:
         print(f"refused: {exc}", file=sys.stderr)
         return EXIT_REFUSED
     atomic_write_json(Path(args.out) / "ftd-handoff.json", doc)
-    atomic_write_bytes(Path(args.out) / "ftd-instructions.md", instructions_markdown(doc).encode("utf-8"))
+    atomic_write_bytes(Path(args.out) / "instructions.md", instructions_markdown(doc).encode("utf-8"))
     _emit(
         {
             "handoff": str(Path(args.out) / "ftd-handoff.json"),

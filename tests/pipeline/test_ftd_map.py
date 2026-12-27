@@ -63,6 +63,7 @@ def test_seeds_carry_canonical_ids_and_instructions_keep_them(backlog: dict[str,
     crit_ids = {c["id"] for c in backlog["criteria"]}
     for seed in handoff["ftd_request_draft"]["seeds"]:
         assert seed["text"].startswith("[PBD-AC-") and set(seed) == {"text", "section"}
+    assert all(link["pbd_ids"][0] in crit_ids for link in handoff["seed_links"])
     md = instructions_markdown(handoff)
     assert all(s["text"] in md for s in handoff["ftd_request_draft"]["seeds"])
     assert "Keep the `[PBD-…]` identifier" in md

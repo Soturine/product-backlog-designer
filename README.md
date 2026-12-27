@@ -76,7 +76,7 @@ Then restart your agent session and ask, for example: *"Generate the complete ba
 | Refine / Evolve | Reviewable plan, digest-bound approval, no deletion; decisions supersede claims and answer questions; stale plans detected |
 | Plan | Dependency-safe order; sprints only with known capacity; story owner vs task assignee, proposed vs actual vs derived; story points and hours never converted or added parent-to-child; unknown is never zero |
 | Package | Local Azure DevOps package (Agile, Scrum, Basic, CMMI profiles) → exact-plan approval → **mock** apply and read-back (`MOCK_VERIFIED`); never a live write |
-| Handoff | `ftd-handoff.json` + `ftd-instructions.md` for FTD; `pbd handoff ftd-map` links FTD Test Cases back to PBD IDs by exact ID only |
+| Handoff | `ftd-handoff.json` + `instructions.md` for FTD; `pbd handoff ftd-map` links FTD Test Cases back to PBD IDs by exact ID only |
 
 The report can be shown with a Generic, Azure DevOps or Jira **appearance** (original pictograms and colors only). Jira has no adapter, mapping or export in PBD; the appearance does not change the hierarchy or the target profile. The interface switches between Portuguese, English and Spanish offline; backlog content keeps its own language. [Reporting](docs/reporting.md) · [Azure (mock)](docs/azure.md) · [Planning](docs/planning-engineering.md) · [Work items](docs/work-items.md)
 

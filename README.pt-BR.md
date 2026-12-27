@@ -76,7 +76,7 @@ Depois reinicie a sessão do agente e peça, por exemplo: *"Gere o backlog compl
 | Refinar / Evoluir | Plano revisável, aprovação ligada ao digest, sem exclusão; decisões substituem claims e respondem perguntas; planos obsoletos detectados |
 | Planejar | Ordem segura por dependências; sprints só com capacidade conhecida; responsável pela história x executor da task, proposto x atual x derivado; story points e horas nunca convertidos nem somados entre pai e filho; desconhecido nunca vira zero |
 | Pacote | Pacote local para Azure DevOps (perfis Agile, Scrum, Basic, CMMI) → aprovação do plano exato → aplicação e releitura no **mock** (`MOCK_VERIFIED`); nunca escrita real |
-| Handoff | `ftd-handoff.json` + `ftd-instructions.md` para o FTD; `pbd handoff ftd-map` liga os Test Cases do FTD aos IDs da PBD só por ID exato |
+| Handoff | `ftd-handoff.json` + `instructions.md` para o FTD; `pbd handoff ftd-map` liga os Test Cases do FTD aos IDs da PBD só por ID exato |
 
 O relatório pode usar a **aparência** Genérica, Azure DevOps ou Jira (só ícones originais e cores). O Jira não tem adaptador, mapeamento nem exportação na PBD; a aparência não muda a hierarquia nem o perfil de destino. A interface alterna entre português, inglês e espanhol offline; o conteúdo do backlog mantém o próprio idioma. [Relatório](docs/reporting.md) · [Azure (mock)](docs/azure.md) · [Planejamento](docs/planning-engineering.md) · [Itens de trabalho](docs/work-items.md)
 
