@@ -87,6 +87,7 @@ def record(base: str, item: dict[str, Any]) -> str:
             color_scheme=item.get("theme", "light"),
             locale=item.get("lang", "en-US"),
         )
+        page.set_default_timeout(5000)
         if target.suffix == ".gif":
             film(page, base, item, Path(frames))
         else:
@@ -103,7 +104,7 @@ def main() -> None:
         server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         base = f"http://127.0.0.1:{server.server_port}/"
-        with ThreadPoolExecutor(3) as pool:
+        with ThreadPoolExecutor(5) as pool:
             for line in pool.map(functools.partial(record, base), plan):
                 print(line)
         server.shutdown()
