@@ -17,7 +17,8 @@ from pbd import __version__
 from pbd.core.canonical import digest
 from pbd.validation.invariants import disputed_items, inactive_work
 
-# 1.1: seeds start with the canonical PBD ID and carry pbd_ids (QL-021).
+# 1.1: seeds start with the canonical PBD ID (QL-021). 1.2 moved pbd_ids from the seeds of the draft
+# request to seed_links: FTD accepts only text and section in a seed and refused the whole draft.
 # 1.2 (additive): criteria carry exceptions and verification approach, items carry readiness and disputes,
 # and a seed holds the whole criterion.
 HANDOFF_VERSION = "1.2"
@@ -175,9 +176,10 @@ def build_handoff(backlog: dict[str, Any], keys: dict[str, str] | None = None) -
                 "PBD criteria are seeds, not coverage evidence.",
                 f"Write test cases in {backlog['language']}.",
             ],
-            "seeds": seeds,
+            "seeds": [{"text": s["text"], "section": s["section"]} for s in seeds],
             "ambiguities": [q["text"] for q in open_q],
         },
+        "seed_links": [{"seed": n, "pbd_ids": s["pbd_ids"]} for n, s in enumerate(seeds, start=1)],
         "test_cases": [],
         "note": "PBD does not create Test Cases; FTD owns them.",
     }

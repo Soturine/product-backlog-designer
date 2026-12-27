@@ -62,7 +62,7 @@ def test_seeds_carry_canonical_ids_and_instructions_keep_them(backlog: dict[str,
     assert handoff["handoff_version"] == "1.2"
     crit_ids = {c["id"] for c in backlog["criteria"]}
     for seed in handoff["ftd_request_draft"]["seeds"]:
-        assert seed["text"].startswith("[PBD-AC-") and seed["pbd_ids"][0] in crit_ids
+        assert seed["text"].startswith("[PBD-AC-") and set(seed) == {"text", "section"}
     md = instructions_markdown(handoff)
     assert all(s["text"] in md for s in handoff["ftd_request_draft"]["seeds"])
     assert "Keep the `[PBD-…]` identifier" in md
@@ -107,7 +107,7 @@ def test_exact_many_to_many_links_blocked_and_designed_not_executed(backlog: dic
     assert by["instructions.md#seed-003"]["status"] == "unresolved"  # visible IDs repeat per story
     assert by["instructions.md#seed-004"]["status"] == "dangling"
     assert by["instructions.md#seed-004"]["missing_test_cases"] == ["TC-009"]
-    c0 = handoff["ftd_request_draft"]["seeds"][1]["pbd_ids"][0]
+    c0 = handoff["seed_links"][1]["pbd_ids"][0]
     assert doc["by_pbd_id"][c0] == ["TC-002", "TC-003"]  # a test case can serve several criteria
     assert doc["counts"] == {
         "seeds": 4, "linked": 2, "unresolved": 1, "dangling": 1, "pbd_ids_linked": 2,
