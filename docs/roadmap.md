@@ -81,7 +81,7 @@ Every qualified checkpoint CP0–CP6 requires its own commit, push and remote ve
 
 State on 2026-12-27, reproducible from the repository alone.
 
-- The work after v0.9.0 is on `feat/v0.10.0-assurance-evolution`, pull request [#11](https://github.com/Soturine/product-backlog-designer/pull/11). `main` has v0.9.0, the site and small fixes. `pyproject.toml`, tags and releases were not changed.
+- The work after v0.9.0 is in `main` since pull request [#11](https://github.com/Soturine/product-backlog-designer/pull/11). It has not been released: v0.9.0 is still the latest version. `pyproject.toml`, tags and releases were not changed.
 - Checks run on the owner's machine, not in CI: `pytest`, `ruff check .`, `ruff format --check .`, `mypy`, `python tools/sync_skill_assets.py --check`.
-- The owner decides: merge #11, the version (0.10.0 is proposed), and closing #1 to #5, whose items are in the table above.
+- The owner decides the version (0.10.0 is proposed) and the release. #1 to #5 are closed as superseded; their items are in the table above.
 - Not done, and not claimed: live trackers, a screen-reader pass by a person (QL-011), automatic discovery by Codex (QL-015), repeated agent runs with an independent reviewer.
