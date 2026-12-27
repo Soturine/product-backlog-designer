@@ -1,14 +1,27 @@
 # Product Backlog Designer (PBD)
 
-**Dos requisitos a backlogs de produto rastreáveis, revisáveis e acionáveis.**
+**Cada tarefa mostra a frase que a originou.** Entregue os documentos ao seu agente de IA e receba um backlog com objetivos, histórias e tarefas, além das perguntas que os documentos esqueceram de responder.
 
-![versão 0.9.0](https://img.shields.io/badge/versão-0.9.0-blue) ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue) ![licença Apache-2.0](https://img.shields.io/badge/licença-Apache--2.0-green) ![trackers: pacote local e mock](https://img.shields.io/badge/trackers-local%20%2B%20mock-lightgrey)
+### [Visite o site](https://soturine.github.io/product-backlog-designer/pt/) · [Abra um relatório real](https://soturine.github.io/product-backlog-designer/example/report.html) · [English](README.md)
 
-[English](README.md) · [Documentação](docs/README.md) · [Relatórios de exemplo](examples/reports/README.md) · [Ledger de qualificação](benchmarks/qualification-ledger.json) · [Changelog](CHANGELOG.md)
+[![Uma frase dos requisitos é marcada e a história e as tarefas que ela gerou se acendem; depois o relatório real abre em uma tarefa bloqueada](docs/images/site/demo.pt.gif)](https://soturine.github.io/product-backlog-designer/pt/)
+
+![versão 0.9.0](https://img.shields.io/badge/versão-0.9.0-2a3ec4) ![python 3.11+](https://img.shields.io/badge/python-3.11%2B-2a3ec4) ![licença Apache-2.0](https://img.shields.io/badge/licença-Apache--2.0-2a3ec4)
+
+## Em palavras simples
+
+Backlog é a lista do que um time precisa construir. Peça um a uma IA e o texto parece pronto, mas não dá para saber o que veio do seu documento, o que foi suposto e o que ficou de fora. A PBD deixa as três coisas à vista:
+
+- **Nada sem origem.** Cada item aponta para a citação exata do documento ou explica por que existe.
+- **Sem chute.** Quando o documento não diz, você recebe uma pergunta, e só o trabalho que depende dela fica bloqueado.
+- **Conferido duas vezes.** Um segundo leitor passa antes pelos documentos, e um programa pequeno, que não usa IA, verifica o resto.
+- **Um arquivo para abrir.** O relatório funciona sem internet, com dois cliques, em português, inglês e espanhol, claro e escuro.
+
+[Documentação](docs/README.md) · [Relatórios de exemplo](examples/reports/README.md) · [Arquitetura](docs/architecture.md) · [Evidências](docs/evidence/v0.9.0.md) · [Changelog](CHANGELOG.md)
 
 > **Status — v0.9.0, primeira versão (0.x).** Pronta para gerar e revisar backlogs localmente; a qualificação é condicional, não completa. Os 18 gates de qualidade estão implementados e cada execução informa o que não conseguiu comprovar. Não existe acesso real ao Azure DevOps nem ao Jira: o trabalho com trackers é um pacote local mais um mock em memória. Os limites conhecidos estão em [Qualidade e evidências](#qualidade-e-evidências).
 
-## O que faz
+## O que faz, em detalhe
 
 A PBD é uma skill de agente com um runtime Python pequeno e determinístico (`pbd`). Você indica ao seu agente (Claude Code, ou outro host que leia uma pasta de skill e execute um comando) as fontes de requisitos escolhidas e pede em linguagem natural. O agente lê e raciocina; o runtime confere.
 
@@ -68,8 +81,6 @@ Depois reinicie a sessão do agente e peça, por exemplo: *"Gere o backlog compl
 O relatório pode usar a **aparência** Genérica, Azure DevOps ou Jira (só ícones originais e cores). O Jira não tem adaptador, mapeamento nem exportação na PBD; a aparência não muda a hierarquia nem o perfil de destino. A interface alterna entre português, inglês e espanhol offline; o conteúdo do backlog mantém o próprio idioma. [Relatório](docs/reporting.md) · [Azure (mock)](docs/azure.md) · [Planejamento](docs/planning-engineering.md) · [Itens de trabalho](docs/work-items.md)
 
 ## Veja o relatório
-
-![Demonstração: visão geral, trabalho bloqueado, detalhe do item, aparência Azure DevOps e Jira, explicação de gate, idioma e tema](docs/images/report/report-demo.png)
 
 | Prontidão e decisões | Plano do time |
 |---|---|

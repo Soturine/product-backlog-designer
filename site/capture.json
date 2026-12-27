@@ -1,0 +1,123 @@
+[
+  {
+    "to": "site/assets/social.png",
+    "size": [
+      1200,
+      630
+    ],
+    "steps": [
+      {
+        "open": "",
+        "wait": 8500
+      },
+      {
+        "script": "document.querySelector('.top').hidden = true",
+        "wait": 200
+      }
+    ]
+  },
+  {
+    "to": "docs/images/site/site-light.png",
+    "size": [
+      1440,
+      900
+    ],
+    "steps": [
+      {
+        "open": "",
+        "wait": 8500
+      }
+    ]
+  },
+  {
+    "to": "docs/images/site/site-dark.png",
+    "size": [
+      1440,
+      900
+    ],
+    "theme": "dark",
+    "lang": "pt-BR",
+    "steps": [
+      {
+        "open": "pt/",
+        "wait": 8500
+      }
+    ]
+  },
+  {
+    "to": "docs/images/site/demo.gif",
+    "size": [
+      1100,
+      640
+    ],
+    "lang": "en-US",
+    "steps": [
+      {
+        "open": "",
+        "wait": 0
+      },
+      {
+        "script": "document.querySelector('.top').hidden = true; document.querySelector('.head').hidden = true",
+        "wait": 8800
+      },
+      {
+        "click": "#note button",
+        "wait": 2400
+      },
+      {
+        "open": "example/report.html",
+        "wait": 0
+      },
+      {
+        "script": "const s = document.getElementById('lang-sel'); s.value = 'en'; s.dispatchEvent(new Event('change')); document.querySelector('.hero').scrollIntoView()",
+        "wait": 2800
+      },
+      {
+        "click": ".bmap a.blocked",
+        "wait": 3200
+      },
+      {
+        "script": "document.documentElement.dataset.theme = 'dark'",
+        "wait": 2000
+      }
+    ]
+  },
+  {
+    "to": "docs/images/site/demo.pt.gif",
+    "size": [
+      1100,
+      640
+    ],
+    "lang": "pt-BR",
+    "steps": [
+      {
+        "open": "pt/",
+        "wait": 0
+      },
+      {
+        "script": "document.querySelector('.top').hidden = true; document.querySelector('.head').hidden = true",
+        "wait": 8800
+      },
+      {
+        "click": "#note button",
+        "wait": 2400
+      },
+      {
+        "open": "example/report.html",
+        "wait": 0
+      },
+      {
+        "script": "const s = document.getElementById('lang-sel'); s.value = 'pt-BR'; s.dispatchEvent(new Event('change')); document.querySelector('.hero').scrollIntoView()",
+        "wait": 2800
+      },
+      {
+        "click": ".bmap a.blocked",
+        "wait": 3200
+      },
+      {
+        "script": "document.documentElement.dataset.theme = 'dark'",
+        "wait": 2000
+      }
+    ]
+  }
+]
