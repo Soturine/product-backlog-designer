@@ -15,8 +15,12 @@ from typing import Any
 
 from pbd import __version__
 from pbd.core.canonical import digest
+from pbd.validation.invariants import disputed_items, inactive_work
 
-HANDOFF_VERSION = "1.1"  # 1.1: seeds start with the canonical PBD ID and carry pbd_ids (QL-021)
+# 1.1: seeds start with the canonical PBD ID and carry pbd_ids (QL-021).
+# 1.2 (additive): criteria carry exceptions and verification approach, items carry readiness and disputes,
+# and a seed holds the whole criterion.
+HANDOFF_VERSION = "1.2"
 FTD_ROLE = {
     "functional": "FUNCTIONAL_AUTHORITY",
     "decision": "FUNCTIONAL_AUTHORITY",
@@ -30,12 +34,19 @@ FTD_ROLE = {
 ACTIVE_CRITERIA = {"confirmed", "proposed"}
 
 
-def _active(node: dict[str, Any]) -> bool:
-    return (node.get("temporal") or {}).get("status") not in ("superseded", "withdrawn")
+def _seed_text(c: dict[str, Any]) -> str:
+    """The whole criterion: a rule without its condition or its exceptions is another rule."""
+    parts = [c.get("text"), c.get("condition"), c.get("trigger"), *c["expected_outcomes"]]
+    text = " — ".join(dict.fromkeys(p for p in parts if p))
+    return f"{text} [{'; '.join(c['exceptions'])}]" if c.get("exceptions") else text
 
 
 def build_handoff(backlog: dict[str, Any], keys: dict[str, str] | None = None) -> dict[str, Any]:
     keys = keys or {}
+    disputes = disputed_items(backlog)
+    inactive = inactive_work({i["id"]: i for i in backlog["items"]}, {}) | {
+        i["id"] for i in backlog["items"] if (i.get("temporal") or {}).get("status") == "withdrawn"
+    }
     crits_by: dict[str, list[dict[str, Any]]] = {}
     for c in backlog["criteria"]:
         crits_by.setdefault(c["parent"], []).append(c)
@@ -52,6 +63,7 @@ def build_handoff(backlog: dict[str, Any], keys: dict[str, str] | None = None) -
                 "condition": c.get("condition"),
                 "trigger": c.get("trigger"),
                 "expected_outcomes": c["expected_outcomes"],
+                **{k: c[k] for k in ("exceptions", "verification_approach") if c.get(k)},
                 "status": c["status"],
                 "claim_refs": c["claim_refs"],
             }
@@ -65,17 +77,18 @@ def build_handoff(backlog: dict[str, Any], keys: dict[str, str] | None = None) -
                 "title": item["title"],
                 "parent": item["parent"],
                 "status": item["status"],
-                "active": _active(item),
+                "active": item["id"] not in inactive,
+                **({"readiness": item["readiness"]} if item.get("readiness") else {}),
+                **({"disputed": disputes[item["id"]]} if item["id"] in disputes else {}),
                 "claim_refs": item["claim_refs"],
                 "tracker_links": [r for r in item.get("external_refs", []) if r.get("verified") is True],
                 "acceptance": acceptance,
             }
         )
-        if _active(item):
+        if item["id"] not in inactive:
             for c in crits:
                 if c["status"] in ACTIVE_CRITERIA:
-                    parts = [c.get("condition"), c.get("trigger"), *c["expected_outcomes"]]
-                    text = c.get("text") or " — ".join(p for p in parts if p)
+                    text = _seed_text(c)
                     label = f"{c['id']} · {c['visible_id']}" if c.get("visible_id") else c["id"]
                     seeds.append(
                         {

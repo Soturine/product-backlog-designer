@@ -327,7 +327,10 @@ def start(
     )
     for label, base in imported.items():
         run.write_artifact(BASELINE_FILES[label], base)
-        state.manifest["limitations"] += [f"{label}: {n}" for n in base["notes"]]
+        state.manifest["limitations"] += [f"{label}: {n}" for n in base["notes"]] + [
+            f"{label}: {n['what']} not carried into the draft ({n['count']}): {n['why']}"
+            for n in base["not_carried"]
+        ]
     state.save()
     state.complete("inventory", digest([selections, request]), inv_digest)
     run.write_work_order()

@@ -59,7 +59,7 @@ def _seed(handoff: dict[str, Any], n: int) -> str:
 
 def test_seeds_carry_canonical_ids_and_instructions_keep_them(backlog: dict[str, Any]) -> None:
     handoff = build_handoff(backlog)
-    assert handoff["handoff_version"] == "1.1"
+    assert handoff["handoff_version"] == "1.2"
     crit_ids = {c["id"] for c in backlog["criteria"]}
     for seed in handoff["ftd_request_draft"]["seeds"]:
         assert seed["text"].startswith("[PBD-AC-") and seed["pbd_ids"][0] in crit_ids

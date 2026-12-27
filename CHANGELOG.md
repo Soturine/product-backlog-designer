@@ -15,6 +15,10 @@
 - Source comparison keeps numbers intact (`1.5%` is not `15%`, `-5` is not `5`), says `not_comparable` when it could not read a format, and ignores links and tool folders.
 - Criteria that share an outcome but have different conditions or triggers are no longer refused as templated text.
 - `pbd clarify` shows the alternatives of each question and only unresolved findings.
+- **Audits keep the backlog they audit.** A PBD baseline enters with its own IDs, structured criteria (condition, trigger, outcomes, exceptions), questions, relations, decisions, readiness and field states; before, it was flattened to text with new IDs. What cannot be carried is listed with a count and the reason (`not_carried` and the run limitations), for every format.
+- **More baselines open:** local Azure DevOps exports (REST pages and snapshots, with parent and predecessor links), query CSVs with one title column per level, CSV with semicolon or tab, and Excel encodings. A row with more cells than columns and a WIQL result with only IDs are refused with the way to fix them.
+- Text around a list or table in acceptance HTML is no longer dropped, and `<` / `>` in plain text are not mistaken for HTML.
+- **FTD handoff 1.2 (additive):** each criterion carries its exceptions and verification approach, each item its readiness and any reviewer dispute, and a seed holds the whole rule (text, condition, trigger, outcomes and exceptions) instead of only its text.
 
 ## [0.9.0] — 2026-11-26
 

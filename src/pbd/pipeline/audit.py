@@ -4,7 +4,8 @@
 ``importer``) and ``--mode compare --baseline A --baseline B`` imports two. Reading and claims run
 as in generation. When the claims are accepted, each baseline is compiled into a draft backlog
 without changing its content: items and criteria keep ``origin: imported``, their raw text and no
-claim references (no trace is invented).
+claim references (no trace is invented). A PBD baseline keeps its IDs, structured criteria,
+questions, relations, decisions and readiness; what is not carried is listed in the import.
 
 - audit: the independent reviewer audits the single baseline with the ordinary review contract.
 - compare: the reviewer submits a comparison (see ``compare``) judging both baselines against the
@@ -67,12 +68,58 @@ def _note_questions(run: Run, claims_doc: dict[str, Any]) -> list[dict[str, Any]
     ]
 
 
-def baseline_backlog(run: Run, base: dict[str, Any]) -> dict[str, Any]:
-    """Canonical draft backlog (with ``keys``) for one imported baseline."""
-    from pbd.pipeline.design import _source_records, _strip_keys  # shared with generation
+def _portable(evidence: list[dict[str, Any]] | None, base: dict[str, Any]) -> list[dict[str, Any]]:
+    """Evidence of the baseline cites sources of another run: keep what it said and where it came from."""
+    ref = f"{base['source_file']}@{base['digest']}"
 
-    claims_doc = run.read("stages/claims.json")
-    language = run.request()["language"]
+    def cited(ev: dict[str, Any]) -> dict[str, Any]:
+        summary = str(ev.get("summary") or "cited by the baseline")
+        return {"type": "tracker_snapshot", "ref": ref, "summary": summary}
+
+    return [ev if ev.get("type") == "user_statement" else cited(ev) for ev in evidence or []]
+
+
+def _with_evidence(node: dict[str, Any], base: dict[str, Any]) -> dict[str, Any]:
+    return {**node, "evidence": _portable(node["evidence"], base)} if node.get("evidence") else dict(node)
+
+
+def _canonical_parts(base: dict[str, Any]) -> tuple[dict[str, str], dict[str, list[dict[str, Any]]]]:
+    """A PBD baseline enters the audit as it is: same IDs, structure and links, without claim traces."""
+    doc = base["canonical"]
+    ids = {i["key"]: i["native_id"] for i in base["items"]} | {c["key"]: c["id"] for c in base["criteria"]}
+    items = []
+    for it in doc["items"]:
+        item = {**it, "claim_refs": [], "origin": "imported", "status": "draft"}
+        if item.get("fields"):
+            item["fields"] = {k: _with_evidence(v, base) for k, v in item["fields"].items()}
+        items.append(item)
+    criteria = []
+    for c in doc["criteria"]:
+        crit = {**_with_evidence(c, base), "claim_refs": [], "origin": "imported"}
+        if crit["status"] == "confirmed":
+            crit.update(status="proposed", rationale=IMPORT_RATIONALE)
+        criteria.append(crit)
+    decisions = [
+        {k: v for k, v in _with_evidence(d, base).items() if k != "supersedes_claims"}
+        for d in doc["decisions"]
+    ]
+    known = {n["id"] for part in (items, criteria) for n in part}
+    questions = [
+        {**_with_evidence(q, base), "affects": [a for a in q["affects"] if a in known]}
+        for q in doc["questions"]
+    ]
+    return ids, {
+        "items": items,
+        "criteria": criteria,
+        "relations": [_with_evidence(r, base) for r in doc["relations"]],
+        "questions": questions,
+        "decisions": decisions,
+    }
+
+
+def _plain_parts(
+    base: dict[str, Any], language: str
+) -> tuple[dict[str, str], dict[str, list[dict[str, Any]]]]:
     anchor = {"baseline": base["digest"]}
     ids = {i["key"]: derive(i["type"], {**anchor, "native": i["native_id"]}) for i in base["items"]}
     items, criteria = [], []
@@ -118,6 +165,33 @@ def baseline_backlog(run: Run, base: dict[str, Any]) -> dict[str, Any]:
                 "raw": crit["raw"],
             }
         )
+    relations = [
+        {
+            "id": derive("relation", {**anchor, "native": f"{r['source']}>{r['target']}"}),
+            "type": r["type"],
+            "source": ids[r["source"]],
+            "target": ids[r["target"]],
+            "status": "confirmed",
+            "reason": "Dependency link of the imported baseline.",
+        }
+        for r in base.get("links", [])
+    ]
+    return ids, {
+        "items": items,
+        "criteria": criteria,
+        "relations": relations,
+        "questions": [],
+        "decisions": [],
+    }
+
+
+def baseline_backlog(run: Run, base: dict[str, Any]) -> dict[str, Any]:
+    """Canonical draft backlog (with ``keys``) for one imported baseline."""
+    from pbd.pipeline.design import _source_records, _strip_keys  # shared with generation
+
+    claims_doc = run.read("stages/claims.json")
+    language = run.request()["language"]
+    ids, parts = _canonical_parts(base) if base.get("canonical") else _plain_parts(base, language)
     questions = _note_questions(run, claims_doc)
     backlog: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
@@ -128,11 +202,11 @@ def baseline_backlog(run: Run, base: dict[str, Any]) -> dict[str, Any]:
         "profile": run.request()["profile"],
         "sources": _source_records(run),
         "claims": _strip_keys(claims_doc["claims"], ("key", "reader_refs")),
-        "items": items,
-        "criteria": criteria,
-        "relations": [],
-        "questions": questions,
-        "decisions": _strip_keys(claims_doc["decisions"]),
+        "items": parts["items"],
+        "criteria": parts["criteria"],
+        "relations": parts["relations"],
+        "questions": [*parts["questions"], *questions],
+        "decisions": [*parts["decisions"], *_strip_keys(claims_doc["decisions"])],
         "findings": [],
     }
     issues = validate("backlog", backlog) or check_backlog(backlog)

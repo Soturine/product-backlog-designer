@@ -27,7 +27,7 @@ def backlog_path(tmp_path_factory: pytest.TempPathFactory) -> Path:
 def test_roles_requirements_questions_and_seeds(backlog_path: Path) -> None:
     b = json.loads(backlog_path.read_text(encoding="utf-8"))
     doc = build_handoff(b)
-    assert doc["kind"] == "pbd.ftd-handoff" and doc["handoff_version"] == "1.1"
+    assert doc["kind"] == "pbd.ftd-handoff" and doc["handoff_version"] == "1.2"
     roles = {s["selector"]: s["ftd_role"] for s in doc["sources"]}
     assert roles == {"prd.md": "FUNCTIONAL_AUTHORITY", "decisoes": "FUNCTIONAL_AUTHORITY"}
     assert all(m["digest"] for s in doc["sources"] for m in s["members"])
@@ -56,3 +56,61 @@ def test_handoff_cli(backlog_path: Path, tmp_path: Path, capsys: pytest.CaptureF
     assert main(["handoff", "ftd", "--backlog", str(backlog_path), "--out", str(tmp_path)]) == 0
     out = json.loads(capsys.readouterr().out)
     assert out["seeds"] > 0 and (tmp_path / "ftd-handoff.json").exists()
+
+
+def test_a_seed_and_its_item_carry_the_whole_rule_and_whether_it_can_be_built() -> None:
+    story, crit = "PBD-STORY-0000000000AA", "PBD-AC-0000000000AA"
+    question = "PBD-Q-0000000000AA"
+    backlog = {
+        "run_id": "PBD-RUN-0000000000AA",
+        "language": "pt-BR",
+        "sources": [],
+        "claims": [],
+        "relations": [],
+        "decisions": [],
+        "questions": [],
+        "items": [
+            {
+                "id": story,
+                "type": "story",
+                "title": "Reservar",
+                "parent": None,
+                "status": "gated",
+                "claim_refs": [],
+                "readiness": {
+                    "status": "blocked",
+                    "rationale": "falta decidir",
+                    "blocked_by": [{"ref": question, "rationale": "limite"}],
+                },
+            }
+        ],
+        "criteria": [
+            {
+                "id": crit,
+                "parent": story,
+                "text": "Recusa canteiro ocupado",
+                "condition": "canteiro reservado",
+                "trigger": "nova reserva",
+                "expected_outcomes": ["nenhuma reserva criada"],
+                "exceptions": ["reserva do próprio membro"],
+                "verification_approach": "teste de API",
+                "status": "proposed",
+                "claim_refs": [],
+            }
+        ],
+        "findings": [
+            {
+                "gate": "G08",
+                "review_status": "confirmed",
+                "affects": [story],
+                "actual": "ainda não pode iniciar",
+            }
+        ],
+    }
+    doc = build_handoff(backlog)
+    item = doc["work_items"][0]
+    assert item["readiness"]["status"] == "blocked" and item["disputed"] == "ainda não pode iniciar"
+    assert item["acceptance"][0]["exceptions"] == ["reserva do próprio membro"]
+    seed = doc["ftd_request_draft"]["seeds"][0]["text"]
+    for part in ("canteiro reservado", "nova reserva", "nenhuma reserva criada", "reserva do próprio membro"):
+        assert part in seed
