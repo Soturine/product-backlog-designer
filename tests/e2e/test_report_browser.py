@@ -87,6 +87,19 @@ def test_renders_offline_without_errors_and_opens_on_overview(browser: Any, repo
     assert page.locator("#tree li[data-id]").count() == 5
 
 
+def test_first_screen_answers_and_maps_the_whole_backlog(browser: Any, report: Path) -> None:
+    page, _, _ = _open(browser, report)
+    items = json.loads(page.locator("pre#canonical").text_content())["items"]
+    assert page.locator("#overview h2").is_visible()
+    blocks = page.locator("#overview .bmap a")
+    assert {
+        h.removeprefix("#item-") for h in blocks.evaluate_all("a => a.map(x => x.getAttribute('href'))")
+    } == {i["id"] for i in items}
+    assert not page.locator("#overview .checks .stack").first.is_visible()
+    blocks.first.click()
+    assert page.locator("#backlog").is_visible()
+
+
 def test_navigation_deep_links_and_history(browser: Any, report: Path) -> None:
     page, _, _ = _open(browser, report)
     page.click(".side a[data-view=backlog]")

@@ -27,7 +27,7 @@
 - [Report and artifact specification](reporting.md)
 - [Upstream implementation audit and reuse strategy](upstream-code-audit.md)
 - [Design coverage crosswalk](coverage-crosswalk.md)
-- [Synthetic dashboard](../examples/demo/report.html)
+- [Example reports (synthetic)](../examples/reports/README.md)
 
 ## Execution and implementation
 - [Agent-led execution contract](agent-led-execution.md)

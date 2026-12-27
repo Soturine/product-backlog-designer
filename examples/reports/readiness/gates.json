@@ -8,7 +8,7 @@
           "partially_covered": 0
         },
         "examined": 1,
-        "inventory_digest": "sha256:c5dc6cba10255257cefb69347370c5ece42d4656af99bac0d9b1eeed454c2778",
+        "inventory_digest": "sha256:4b333f31d79513d78b664358f8de54518199fd507af848466850abecd6101109",
         "inventory_ref": "sources/inventory.json",
         "provenance": "independent_inventory",
         "reading_complete": true,
@@ -16,9 +16,9 @@
       },
       "evidence": [
         {
-          "digest": "sha256:db70901a254f44d6d38a97b6d5fb0a4677edf09d8519394cae555d63c7c11e77",
+          "digest": "sha256:109fe8139cae5e95c7ec099724bdbe9aa81773f798a6b644a332dc9c61feb2c5",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -26,7 +26,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -36,7 +36,7 @@
       "reason": "every inventoried member was read and re-read by the reviewer (reading methods: native: 1)",
       "scope": "Source Integrity",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
@@ -56,9 +56,9 @@
       },
       "evidence": [
         {
-          "digest": "sha256:db70901a254f44d6d38a97b6d5fb0a4677edf09d8519394cae555d63c7c11e77",
+          "digest": "sha256:109fe8139cae5e95c7ec099724bdbe9aa81773f798a6b644a332dc9c61feb2c5",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -66,7 +66,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -76,14 +76,14 @@
       "reason": "coverage gaps in independent inventory: {'covered': 5, 'question_required': 1, 'partially_covered': 1, 'out_of_scope': 1}",
       "scope": "Requirements Coverage",
       "status": "FAIL",
-      "validator_version": "0.1.0.dev0"
+      "validator_version": "0.9.0"
     },
     {
       "evidence": [
         {
-          "digest": "sha256:db70901a254f44d6d38a97b6d5fb0a4677edf09d8519394cae555d63c7c11e77",
+          "digest": "sha256:109fe8139cae5e95c7ec099724bdbe9aa81773f798a6b644a332dc9c61feb2c5",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -93,15 +93,15 @@
       "reason": "hierarchy invariants hold",
       "scope": "Hierarchy Integrity",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
       "evidence": [
         {
-          "digest": "sha256:db70901a254f44d6d38a97b6d5fb0a4677edf09d8519394cae555d63c7c11e77",
+          "digest": "sha256:109fe8139cae5e95c7ec099724bdbe9aa81773f798a6b644a332dc9c61feb2c5",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -109,7 +109,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -119,7 +119,7 @@
       "reason": "every item and criterion traces to claims or a justified proposal",
       "scope": "Traceability",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
@@ -127,7 +127,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -137,15 +137,15 @@
       "reason": "5 stories reviewed with INVEST",
       "scope": "Story Quality",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
       "evidence": [
         {
-          "digest": "sha256:db70901a254f44d6d38a97b6d5fb0a4677edf09d8519394cae555d63c7c11e77",
+          "digest": "sha256:109fe8139cae5e95c7ec099724bdbe9aa81773f798a6b644a332dc9c61feb2c5",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -153,17 +153,17 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
         }
       ],
       "id": "G06",
-      "reason": "7 criteria reviewed individually",
+      "reason": "7 criteria reviewed individually; 1 confirmed minor finding recorded",
       "scope": "Acceptance Quality",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
@@ -171,7 +171,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -181,15 +181,15 @@
       "reason": "task sufficiency reviewed per story",
       "scope": "Task Coverage",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
       "evidence": [
         {
-          "digest": "sha256:db70901a254f44d6d38a97b6d5fb0a4677edf09d8519394cae555d63c7c11e77",
+          "digest": "sha256:109fe8139cae5e95c7ec099724bdbe9aa81773f798a6b644a332dc9c61feb2c5",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -197,7 +197,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -207,7 +207,7 @@
       "reason": "2 relations valid and reviewed; readiness blocked: 1, partial: 1, ready: 11 (agreed by the reviewer)",
       "scope": "Dependency Integrity",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
@@ -215,7 +215,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -225,7 +225,7 @@
       "reason": "no unsupported scope; exclusions and conflicts recorded",
       "scope": "Scope Integrity",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
@@ -234,14 +234,14 @@
       "reason": "no sprint planning requested; generated fields contain no assignments, dates or completed work (enforced at design submission)",
       "scope": "Planning Integrity",
       "status": "NOT_APPLICABLE",
-      "validator_version": "0.1.0.dev0"
+      "validator_version": "0.9.0"
     },
     {
       "evidence": [
         {
-          "digest": "sha256:db70901a254f44d6d38a97b6d5fb0a4677edf09d8519394cae555d63c7c11e77",
+          "digest": "sha256:109fe8139cae5e95c7ec099724bdbe9aa81773f798a6b644a332dc9c61feb2c5",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -251,7 +251,7 @@
       "reason": "exports deterministic and consistent across formats",
       "scope": "Artifact Integrity",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
@@ -260,14 +260,14 @@
       "reason": "no publication requested; a local package is not an authorization to publish",
       "scope": "Publication Safety",
       "status": "NOT_APPLICABLE",
-      "validator_version": "0.1.0.dev0"
+      "validator_version": "0.9.0"
     },
     {
       "evidence": [
         {
-          "digest": "sha256:db70901a254f44d6d38a97b6d5fb0a4677edf09d8519394cae555d63c7c11e77",
+          "digest": "sha256:109fe8139cae5e95c7ec099724bdbe9aa81773f798a6b644a332dc9c61feb2c5",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -275,7 +275,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -285,7 +285,7 @@
       "reason": "reviewer distinct from every reader, orchestrator and designer; own verified-quote inventory (8 obligations) cites every source that yielded obligations; judged 24 items/criteria. Agent identities are self-reported by the host.",
       "scope": "Independent Review",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
@@ -293,7 +293,7 @@
         {
           "digest": "sha256:8eda971c878967d5d9e540c2a5c27d3061ab806727ad1721d0812a69ecb5a021",
           "ref": "stages/review.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "independent_review",
           "summary": "independent source-first review",
           "type": "review"
@@ -303,7 +303,7 @@
       "reason": "duplicate candidates assessed",
       "scope": "Semantic Duplication",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
@@ -312,14 +312,14 @@
       "reason": "no decisions or prior versions in this run",
       "scope": "Change Safety",
       "status": "NOT_APPLICABLE",
-      "validator_version": "0.1.0.dev0"
+      "validator_version": "0.9.0"
     },
     {
       "evidence": [
         {
-          "digest": "sha256:db70901a254f44d6d38a97b6d5fb0a4677edf09d8519394cae555d63c7c11e77",
+          "digest": "sha256:109fe8139cae5e95c7ec099724bdbe9aa81773f798a6b644a332dc9c61feb2c5",
           "ref": "output/checks.json",
-          "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+          "run_id": "PBD-RUN-HSVQHSCENCZR",
           "stage": "checks",
           "summary": "runtime deterministic checks",
           "type": "deterministic_check"
@@ -329,7 +329,7 @@
       "reason": "outputs privacy-clean; run made zero remote calls",
       "scope": "Privacy and Offline Boundary",
       "status": "PASS",
-      "validator_version": "0.1.0.dev0",
+      "validator_version": "0.9.0",
       "verification": "verified"
     },
     {
@@ -338,7 +338,7 @@
       "reason": "target compatibility needs a discovered or mock target schema; only unverified default profile azure-agile was used",
       "scope": "Target Compatibility",
       "status": "BLOCKED",
-      "validator_version": "0.1.0.dev0"
+      "validator_version": "0.9.0"
     },
     {
       "evidence": [],
@@ -346,10 +346,10 @@
       "reason": "no live round-trip: nothing was published from this run; a mock round-trip (pbd azure apply/verify) never counts as live; live qualification requires separate authorization",
       "scope": "Round-trip Fidelity",
       "status": "NOT_RUN",
-      "validator_version": "0.1.0.dev0"
+      "validator_version": "0.9.0"
     }
   ],
   "kind": "pbd.gate-report",
-  "run_id": "PBD-RUN-22SJ2ZKQY1JD",
+  "run_id": "PBD-RUN-HSVQHSCENCZR",
   "schema_version": "1.2.0"
 }

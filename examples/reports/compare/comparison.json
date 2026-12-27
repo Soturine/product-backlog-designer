@@ -331,7 +331,7 @@
     "independence": "separate_agent",
     "model": "test-model"
   },
-  "run_id": "PBD-RUN-MM5PME0AY4YH",
+  "run_id": "PBD-RUN-BRJV5Z2G11SV",
   "sides": {
     "left": {
       "baseline": {
@@ -397,5 +397,5 @@
       ]
     }
   },
-  "validator_version": "0.1.0.dev0"
+  "validator_version": "0.9.0"
 }
