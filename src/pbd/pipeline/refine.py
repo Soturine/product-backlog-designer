@@ -34,6 +34,7 @@ OPS = {
     "split_item",
     "merge_items",
     "add_decision",
+    "add_claim",
     "supersede_item",
     "retrace",
     # corrective round (D4): close a question with a recorded decision and recompute readiness
@@ -46,6 +47,7 @@ EVOLUTION_OPS = {
     "split_item",
     "merge_items",
     "add_decision",
+    "add_claim",
     "supersede_item",
     "retrace",
     "answer_question",
@@ -67,7 +69,7 @@ CRIT_STATUSES = {"confirmed", "proposed", "blocked", "out_of_scope", "superseded
 
 
 from pbd.pipeline.design import ALLOWED_FIELDS as DESIGN_FIELDS  # noqa: E402
-from pbd.pipeline.design import DISPOSITIONS  # noqa: E402
+from pbd.pipeline.design import CLAIM_CATEGORIES, DISPOSITIONS  # noqa: E402
 
 
 class RefineError(ValueError):
@@ -106,6 +108,60 @@ def _human_edited(work: dict[str, Any], ch: dict[str, Any]) -> bool:
             if isinstance(fv, dict) and fv.get("review_status") in ("accepted", "changed"):
                 return True
     return False
+
+
+def _created_refs(work: dict[str, Any], ch: dict[str, Any]) -> dict[str, Any]:
+    """The change with ``change:<key>`` in target and claim_refs resolved to what that change created."""
+    created = work.get("_created", {})
+
+    def real(ref: Any) -> Any:
+        return created.get(ref[7:], ref) if isinstance(ref, str) and ref.startswith("change:") else ref
+
+    out = {**ch, "target": real(ch["target"])} if "target" in ch else dict(ch)
+    if ch.get("claim_refs"):
+        out["claim_refs"] = [real(r) for r in ch["claim_refs"]]
+    return out
+
+
+def _add_claim(
+    work: dict[str, Any], ch: dict[str, Any], label: str, anchor: str
+) -> tuple[list[str], Any, Any, str]:
+    """A rule stated by a new source or by an approved decision, so work can trace it."""
+    text = str(ch.get("text", "")).strip()
+    evidence = ch.get("evidence") or []
+    category = ch.get("category", "functional")
+    ref = str(ch.get("decision") or "")
+    ref = work.get("_created", {}).get(ref[7:], ref) if ref.startswith("change:") else ref
+    decision = next((d for d in work["decisions"] if d["id"] == ref), None)
+    errs = []
+    if not text or category not in CLAIM_CATEGORIES:
+        errs.append(f"{label}: add_claim needs text and a category in {sorted(CLAIM_CATEGORIES)}")
+    if ref and (decision is None or decision.get("status") != "approved"):
+        errs.append(f"{label}: decision must be an approved decision (an ID or change:<key> before this one)")
+    if not evidence and decision is None:
+        errs.append(f"{label}: add_claim needs evidence (source locator) or the approved decision behind it")
+    twins = [
+        c["id"]
+        for c in work["claims"]
+        if _norm_title(c["text"]) == _norm_title(text) and c["temporal"]["status"] == "effective"
+    ]
+    if twins:
+        errs.append(f"{label}: {twins[0]} already states this; trace it instead")
+    if errs:
+        return errs, None, None, ""
+    if decision is not None:
+        evidence = [*evidence, {"type": "decision", "ref": decision["id"], "summary": decision["text"]}]
+    claim: dict[str, Any] = {
+        "id": derive("claim", {"refinement": anchor, "change": label}),
+        "text": text,
+        "category": category,
+        "evidence": evidence,
+        "uncertainty": {"level": "confirmed"},
+        "temporal": {"status": "effective"},
+        "disposition": {"status": "UNASSESSED"},
+    }
+    work["claims"].append(claim)
+    return [], None, copy.deepcopy(claim), claim["id"]
 
 
 def _supersede(item: dict[str, Any], by: list[str], reason: str) -> None:
@@ -175,6 +231,8 @@ def _evolution_op(
 ) -> tuple[list[str], Any, Any, str]:
     items, _, claims = _index(work)
     op = ch["op"]
+    if op == "add_claim":
+        return _add_claim(work, ch, label, anchor)
     if op == "split_item":
         source = items.get(str(ch.get("target")))
         parts = ch.get("into") or []
@@ -448,6 +506,7 @@ def _apply_one(
     work: dict[str, Any], ch: dict[str, Any], label: str, anchor: str
 ) -> tuple[list[str], Any, Any, str]:
     """Apply a change in place on ``work``. Returns (errors, before, after, target_id)."""
+    ch = _created_refs(work, ch)
     items, crits, claims = _index(work)
     op, target = ch.get("op"), ch.get("target")
     errs: list[str] = []
@@ -637,6 +696,17 @@ def _apply_one(
     return [], None, new_item, new_item["id"]
 
 
+def _unassessed(work: dict[str, Any], entries: list[dict[str, Any]]) -> list[str]:
+    """A new claim enters the backlog with its answer: what covers it, or why nothing does."""
+    added = {e["target"]: e["key"] for e in entries if e["op"] == "add_claim"}
+    return [
+        f"{added[c['id']]}: say what happens to the new claim in the same proposal "
+        f"(set_disposition with target change:{added[c['id']]})"
+        for c in work["claims"]
+        if c["id"] in added and c["disposition"]["status"] == "UNASSESSED"
+    ]
+
+
 def plan(backlog: dict[str, Any], proposal: Any) -> dict[str, Any]:
     """Validate a proposal against the base backlog and return a reviewable, digest-bound plan."""
     if (
@@ -682,6 +752,7 @@ def plan(backlog: dict[str, Any], proposal: Any) -> dict[str, Any]:
             )
     work.pop("_created", None)
     if not errors:
+        errors += _unassessed(work, entries)
         issues = validate("backlog", work) or check_backlog(work)
         errors += [f"result: {i}" for i in issues]
     if errors:

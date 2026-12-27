@@ -11,7 +11,7 @@ import pytest
 
 from pbd.cli import main
 from pbd.pipeline.finalize import finalize
-from pbd.pipeline.ftd_map import build_map, instructions_markdown
+from pbd.pipeline.ftd_map import build_impact, build_map, instructions_markdown
 from pbd.pipeline.handoff import build_handoff
 from pbd.pipeline.review import submit_review
 from tests.pipeline.library_fixture import designed_run, review_payload
@@ -147,3 +147,68 @@ def test_historical_r7_output_stays_unresolved_and_cli_writes_the_map(tmp_path: 
     assert doc["counts"]["linked"] == 0 and doc["counts"]["unresolved"] == doc["counts"]["seeds"] == 15
     assert doc["counts"]["designed"] == 48 and doc["counts"]["executed"] == 0
     assert main(["handoff", "ftd-map", "--out", str(out)]) != 0
+
+
+def _observation(case: str, **over: Any) -> dict[str, Any]:
+    return {
+        "schema": "ftd-execution-observation/1",
+        "case_id": case,
+        "kind": "RESULT",
+        "statement": "the build accepted a loan above the limit",
+        "observed_by": "fte/test",
+        "result": {"status": "FAIL", "verification_level": "ASSERTION_VERIFIED"},
+        **over,
+    }
+
+
+def test_an_observation_reaches_the_linked_criteria_and_changes_nothing(
+    backlog: dict[str, Any], tmp_path: Path
+) -> None:
+    handoff = build_handoff(backlog)
+    seed = {"disposition": "MATERIALIZED", "test_refs": ["TC-001"]}
+    ftd = _ftd(
+        handoff,
+        [
+            {**seed, "item": "instructions.md#seed-001", "text": _seed(handoff, 0)},
+            {**seed, "item": "instructions.md#seed-002", "text": _seed(handoff, 1)},
+        ],
+    )
+    mapping = build_map(handoff, ftd, backlog)
+    (tmp_path / "map.json").write_text(json.dumps(mapping), encoding="utf-8")
+    folder = tmp_path / "obs"
+    folder.mkdir()
+    runner_only = {"status": "INCONCLUSIVE", "verification_level": "RUNNER_ONLY"}
+    for name, doc in {
+        "a": _observation("TC-001"),
+        "b": _observation("TC-001"),  # the same observation twice counts once
+        "c": _observation("TC-001", result=runner_only),
+        "d": _observation("TC-002", kind="IMPEDIMENT", result=None),
+    }.items():
+        (folder / f"{name}.json").write_text(json.dumps(doc), encoding="utf-8")
+    before = copy.deepcopy(backlog)
+    (tmp_path / "backlog.json").write_text(json.dumps(backlog), encoding="utf-8")
+    argv = ["handoff", "ftd-impact", "--map", str(tmp_path / "map.json"), "--observations", str(folder)]
+    assert main([*argv, "--backlog", str(tmp_path / "backlog.json"), "--out", str(tmp_path)]) == 0
+    impact = json.loads((tmp_path / "ftd-impact.json").read_text(encoding="utf-8"))
+    ids = {pid for link in mapping["links"] for pid in link["pbd_ids"]}
+    assert {c["id"] for i in impact["items"] for c in i["criteria"]} == ids and len(ids) == 2
+    rows = impact["items"][0]["criteria"][0]["observations"]
+    assert [(r["status"], r["verified"]) for r in rows] == [("FAIL", True), ("INCONCLUSIVE", False)]
+    assert impact["items"][0]["title"] and [r["test_case"] for r in impact["unlinked"]] == ["TC-002"]
+    assert impact["counts"]["observations"] == 3 and backlog == before
+    (folder / "bad.json").write_text(json.dumps({"schema": "other"}), encoding="utf-8")
+    assert main([*argv, "--out", str(tmp_path)]) != 0
+
+
+def test_recorded_outputs_of_the_three_tools_still_connect() -> None:
+    """Real files of one PBD -> FTD -> FTE run on a synthetic project (see the fixture's README)."""
+    folder = Path(__file__).resolve().parents[1] / "fixtures" / "interop" / "ferramentoteca"
+    docs = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in folder.glob("*.json")}
+    mapping = build_map(docs["ftd-handoff"], docs["ftd-test-cases"])
+    assert mapping["counts"]["linked"] == mapping["counts"]["seeds"] == 10
+    assert mapping["counts"]["unresolved"] == mapping["counts"]["dangling"] == 0
+    impact = build_impact(mapping, [docs["observation-result"], docs["observation-discrepancy"]])
+    assert [(i["item"], [c["id"] for c in i["criteria"]]) for i in impact["items"]] == [
+        ("PBD-STORY-ZDT6XEF034WM", ["PBD-AC-X9YSHP8KDQ3N"])
+    ]
+    assert not any(o["verified"] for o in impact["items"][0]["criteria"][0]["observations"])

@@ -469,7 +469,7 @@ def cmd_evolve(args: argparse.Namespace) -> int:
 
 def cmd_handoff(args: argparse.Namespace) -> int:
     from pbd.persistence.atomic import atomic_write_bytes, atomic_write_json
-    from pbd.pipeline.ftd_map import build_map, instructions_markdown
+    from pbd.pipeline.ftd_map import build_impact, build_map, instructions_markdown
     from pbd.pipeline.handoff import build_handoff
     from pbd.pipeline.modes import load_json_backlog
 
@@ -494,6 +494,25 @@ def cmd_handoff(args: argparse.Namespace) -> int:
                 "stale": doc["stale_against_backlog"],
             }
         )
+        return EXIT_OK
+    if args.target == "ftd-impact":
+        try:
+            if not args.map or not args.observations:
+                raise ValueError("ftd-impact needs --map and --observations")
+            files = [
+                f
+                for p in map(Path, args.observations)
+                for f in (sorted(p.glob("*.json")) if p.is_dir() else [p])
+            ]
+            backlog_doc = load_json_backlog(Path(args.backlog)) if args.backlog else None
+            doc = build_impact(
+                load_json_file(Path(args.map)), [load_json_file(f) for f in files], backlog_doc
+            )
+        except (OSError, ValueError, CanonicalError, KeyError) as exc:
+            print(f"refused: {exc}", file=sys.stderr)
+            return EXIT_REFUSED
+        atomic_write_json(Path(args.out) / "ftd-impact.json", doc)
+        _emit({"impact": str(Path(args.out) / "ftd-impact.json"), **doc["counts"]})
         return EXIT_OK
     try:
         if not args.backlog:
@@ -675,10 +694,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_evolve)
 
     p = sub.add_parser("handoff", help="versioned handoff to Functional Test Designer (no test cases)")
-    p.add_argument("target", choices=["ftd", "ftd-map"])
+    p.add_argument("target", choices=["ftd", "ftd-map", "ftd-impact"])
     p.add_argument("--backlog", help="ftd: canonical backlog; ftd-map: optional, to detect a stale handoff")
     p.add_argument("--handoff", help="ftd-map: the ftd-handoff.json given to FTD")
     p.add_argument("--ftd-test-cases", help="ftd-map: FTD's output test-cases.json")
+    p.add_argument("--map", help="ftd-impact: the ftd-map.json")
+    p.add_argument(
+        "--observations", nargs="+", help="ftd-impact: execution observation files, or folders that hold them"
+    )
     p.add_argument("--keys", help="optional id->key map (traceability.json keys) to show design keys")
     p.add_argument("--out", default="pbd-handoff")
     p.set_defaults(func=cmd_handoff)

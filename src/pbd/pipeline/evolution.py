@@ -5,7 +5,7 @@
    text after normalisation — NOT proof of an administrative change; an agent must compare the originals) and
    **content** changes with line hunks. Interpreting a content change is agent work.
 2. The agent writes an evolution proposal: the refinement operations plus lineage and decisions
-   (``split_item``, ``merge_items``, ``add_decision`` superseding claims, ``supersede_item``).
+   (``split_item``, ``merge_items``, ``add_decision`` superseding claims, ``add_claim``, ``supersede_item``).
    ``plan`` (refine) keeps every ID, refuses recreating an item only because its title changed,
    refuses silent overwrites of human edits and never deletes; ``summarize`` classifies the result
    as create / update / unchanged / conflict / deferred per item.
@@ -171,7 +171,7 @@ def summarize(base: dict[str, Any], plan_doc: dict[str, Any]) -> dict[str, Any]:
             created.append(c["target"])
             for t in c["before"]:
                 touched.setdefault(t, []).append(c["key"])
-        elif c["op"] != "add_decision" and not c.get("noop"):
+        elif c["op"] not in ("add_decision", "add_claim") and not c.get("noop"):
             touched.setdefault(c["target"], []).append(c["key"])
     explicit = {c["target"] for c in plan_doc["changes"] if c.get("requires_explicit_approval")}
     rows = []
@@ -196,6 +196,7 @@ def summarize(base: dict[str, Any], plan_doc: dict[str, Any]) -> dict[str, Any]:
         "items": rows,
         "deletions": 0,
         "decisions": [c["after"] for c in plan_doc["changes"] if c["op"] == "add_decision"],
+        "claims_added": [c["after"] for c in plan_doc["changes"] if c["op"] == "add_claim"],
         "note": "No item is deleted; superseded items stay visible with their lineage.",
     }
 

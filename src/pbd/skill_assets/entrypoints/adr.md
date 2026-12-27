@@ -5,6 +5,7 @@ Incremental evolution of an existing canonical backlog after source changes or d
 1. Run [/pbd-diff](diff.md) and read what changed.
 2. Write an evolution proposal: the refinement operations ([/pbd-refine](refine.md)) plus
    - `add_decision` (`text`, `status` approved|proposed, `evidence` [source locator or recorded user statement], optional `supersedes_claims` — only an approved decision supersedes);
+   - `add_claim` (`text`, `category`, and `evidence` [source locator] or the approved `decision` that states it, an ID or `change:<key>`): the rule as it is now, when a new source or a decision states something no claim says. Later changes trace it as `change:<key>` in `claim_refs`; say what covers it with `set_disposition` (`target` `change:<key>`) in the same proposal. When a decision changes a value, supersede the old claim, add the new one, update the criterion and `retrace` everything that cited the old claim;
    - `supersede_item` (`target`, `superseded_by` item or decision IDs, or `change:<key>` for something created earlier in the same proposal);
    - `split_item` (`target`, `into` [≥2 parts] with `title`, `claim_refs`, and `criteria` / `children` when more than one part or none fits) and `merge_items`: active criteria and tasks move to the new items with their IDs, and coverage follows them. New items carry `lineage`; the originals stay visible as superseded;
    - `retrace` (`target` item or criterion, new `claim_refs`): remove a superseded claim from work that still traces it;

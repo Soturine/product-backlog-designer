@@ -290,12 +290,13 @@
    "severity": "low",
    "issue": "Functional Test Designer outputs carry no PBD IDs; the link from Test Cases back to PBD items/criteria exists only through instructions seed anchors and repeated question text.",
    "evidence": "docs/evidence/v0.9.0.md",
-   "resolution": "Implemented and tested: handoff 1.1 seeds carry the canonical criterion ID; pbd handoff ftd-map builds a sidecar from FTD test-cases.json by exact ID tokens (many-to-many, unresolved/dangling, duplicates, staleness, designed vs executed). The real R7 output (handoff 1.0) maps 0/15 seeds and is reported as unresolved. Not done: an FTD run on a 1.1 handoff (no new agent run in this round) and native PBD ID fields in FTD.",
+   "resolution": "Closed in the PBD to FTD to FTE direction and back. Handoff 1.1+ seeds carry the canonical criterion ID; pbd handoff ftd-map joins FTD Test Cases by exact ID tokens. Real run on a synthetic project (2026-12-27, one run, the same agent played every role): a 1.2 handoff consumed by FTD unchanged gave 10/10 seeds linked, 0 unresolved, 0 dangling; 13 of 19 Test Cases link to a criterion and the other 6 are FTD's own expansion. An FTE observation returned through FTD and pbd handoff ftd-impact reached the right story and criterion. The recorded files are a test fixture. Older handoffs (1.0) stay unresolved, as reported. FTD stores no PBD field by design: the seed text is the link.",
    "tests": [
     "tests/pipeline/test_ftd_map.py",
-    "tests/pipeline/test_handoff.py"
+    "tests/pipeline/test_handoff.py",
+    "tests/fixtures/interop/ferramentoteca"
    ],
-   "state": "open"
+   "state": "closed"
   },
   {
    "id": "QL-022",

@@ -1,0 +1,15 @@
+{
+  "schema": "ftd-execution-observation/1",
+  "project": "project:ae3f5dbae6df83a5",
+  "context_digest": "17100644c95a6b6e30fabd56d0a36b81e8ba7bf969766f256bc7b2c2afdb6a2a",
+  "case_id": "TC-005",
+  "export_key": "canonical:TC-005",
+  "definition_digest": "544527f7a771d8a5c9f344abf02b84c99a2712f16cb2fb3448c08af8cd5d77fe",
+  "kind": "DISCREPANCY",
+  "statement": "O build com limite 4 aceitou a quarta reserva do voluntário; o ADR 001 permite no máximo 3.",
+  "observed_by": "fte-0.3.0/local",
+  "environment": "local-synthetic",
+  "evidence_refs": [
+    "runs/adr-old-build/evidence.json"
+  ]
+}

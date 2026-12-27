@@ -39,14 +39,14 @@ Pull requests [#1](https://github.com/Soturine/product-backlog-designer/pull/1) 
 | CQ-X04 (offline target profile) | partial | a snapshot reveals the fields; G17 stays BLOCKED without a real target |
 | CQ-X05 (reuse a reading) | deferred | unchanged stages are reused inside a run; across runs the reader's contract would have to be compared |
 | CQ-X10 (projections) | implemented | axe in the browser tests; screen reader is QL-011 |
-| XL-06, PBD-E04, PBD-API-04, PB-05 (hand-off to test design) | implemented | handoff 1.2 with the whole rule, exact IDs and revision; `test_handoff.py`, `test_ftd_map.py` |
+| XL-06, PBD-E04, PBD-API-04, PB-05 (hand-off to test design) | implemented | handoff 1.2 with the whole rule, exact IDs and revision; `test_handoff.py`, `test_ftd_map.py`. Run for real once with FTD and FTE on a synthetic project: 10 of 10 seeds linked, and a test result came back to its criterion (`ftd-impact`) |
 | XL-07, PBD-E05, PB-04 (effective export after several revisions) | implemented | replaced work is no longer sent as new; `test_tracker_context.py`. Choosing single items to export is not supported: choose levels |
 | XL-08, PBD-E09 (safe publication) | implemented against the mock | `test_azure_mock.py`; live publication is out of scope |
 | XL-09 (readable without the local report) | implemented | waiting work says why, and which question holds it, in the tracker text; `test_tracker_context.py` |
 | XL-10, PBD-E03, PB-01 (independent bounded review) | implemented in v0.9.0 | reviewer reads the sources first; independence is declared, not proven |
 | PBD-S1 (repeated wording can be a real rule) | implemented | criteria with different conditions are not boilerplate; `test_assurance.py` |
 | PBD-API-01, 02, 03, 06 (services, effects, tasks) | procedure only | [the API section](acceptance-engineering.md#when-the-sources-describe-an-api-a-service-or-an-event), used only when a source speaks of one; questions Q1 to Q6 not run |
-| PBD-API-05 (contract evolution) | partial | `pbd evolve` keeps IDs and human edits; there is no contract-specific comparison |
+| PBD-API-05 (contract evolution) | partial | `pbd evolve` keeps IDs and human edits, and `add_claim` gives a changed rule its new source; there is no contract-specific comparison |
 | PBD-E06 (product discovery) | rejected for now | PBD starts from sources; inventing interviews or demand is what it refuses |
 | PBD-E08 (activation in other hosts) | open | QL-015 |
 | PBD-E10, PB-02 (evaluate the evaluators, granularity) | partial | mutant catalogue and gold cases; new blind runs cost agent budget and wait for the owner |
