@@ -11,14 +11,9 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-# Domains reserved for documentation/examples (RFC 2606/6761) and GitHub noreply.
+# Domains reserved for documentation, examples and tests (RFC 2606/6761), whatever comes before them.
+RESERVED_DOMAIN = re.compile(r"(?:^|\.)(?:example\.(?:com|org|net)|example|invalid|test)$")
 ALLOWED_EMAIL_DOMAINS = {
-    "example.com",
-    "example.org",
-    "example.net",
-    "example.invalid",
-    "invalid",
-    "test",
     "users.noreply.github.com",
     "noreply.github.com",
 }
@@ -109,7 +104,7 @@ def scan_text(text: str, path: str = "<text>") -> list[PrivacyFinding]:
                 findings.append(PrivacyFinding(path, number, rule))
         for match in EMAIL.finditer(line):
             domain = match.group(1).lower()
-            if domain not in ALLOWED_EMAIL_DOMAINS and not domain.endswith(".example"):
+            if domain not in ALLOWED_EMAIL_DOMAINS and not RESERVED_DOMAIN.search(domain):
                 findings.append(PrivacyFinding(path, number, "email_address"))
         for match in ADO_ORG_URL.finditer(line):
             org = (match.group(1) or match.group(2) or "").lower()
