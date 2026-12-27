@@ -379,7 +379,8 @@ def finalize(run: Run) -> dict[str, Any]:
     require_stage(run, "independent_review")
     if run.stage_status("render") == "complete":
         raise RunError(
-            "run already finalized: its files are in output/ and stay as they are; start a new run to change them"
+            "run already finalized: its files are in output/ and stay as they are; "
+            "start a new run to change them"
         )
     request = run.request()
     profile = load_profile(request.get("profile_ref") or request["profile"])
