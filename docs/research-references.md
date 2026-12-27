@@ -18,4 +18,16 @@ Reviewed 2026-11-24. These are references for original PBD guidance, not copied 
 | [Microsoft Azure Boards backlog](https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/create-your-backlog?view=azure-devops) and [processes](https://learn.microsoft.com/en-us/azure/devops/boards/work-items/guidance/choose-process?view=azure-devops) | native acceptance fields, process-specific types and rules |
 | [Brazilian Digital Government User Story](https://www.gov.br/governodigital/pt-br/estrategias-e-governanca-digital/startupgovbr/guia-gps/pages/5-saiba-mais/praticas-de-engenharia-de-software/user-story/) | pt-BR terminology and INVEST |
 
-No benchmark executed in this research round. Standards ISO/IEC/IEEE 29148 and ISO/IEC 25010 are conceptual references, not claimed conformance. Validate licensing before reuse of external code or text. 
+No benchmark executed in this research round. Standards ISO/IEC/IEEE 29148 and ISO/IEC 25010 are conceptual references, not claimed conformance. Validate licensing before reuse of external code or text.
+
+## Round of 2026-12-27
+
+Read from the projects' own repositories on that date. Nothing was copied or installed.
+
+| Project (version, licence) | Question | Decision |
+|---|---|---|
+| [OpenSpec](https://github.com/Fission-AI/OpenSpec/blob/main/docs/concepts.md) (v2.4.2, MIT) | Is a change better kept as a delta against the approved text? | **Already the design.** `pbd evolve` changes only what a decision touches and keeps the approved backlog and its history. Its folder layout is not required. |
+| [Spec Kit](https://github.com/github/spec-kit/blob/main/docs/cheat-sheet.md) (v1.5.1, MIT) | Should PBD run a loop that checks code against the plan? | **REJECT.** PBD does not judge the implementation. Tasks and ticked checklists are never proof that a requirement is met. |
+| [PM Skills](https://github.com/phuryn/pm-skills/tree/main/pm-product-discovery) (v2.3.0, MIT) | Add discovery (interviews, assumptions, experiments)? | **REJECT for now.** PBD starts from sources and does not invent demand (PBD-E06 in the [roadmap](roadmap.md)). Discovery results can be given to it as a source. |
+| [StrictDoc](https://github.com/strictdoc-project/strictdoc) (0.33.1) | Import or export its format? | **REJECT for now.** Trace is already in the JSON and the report, and nobody has asked for it. |
+| [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx) (Apache-2.0) | Does `SKILL.md` follow it? | **ADOPT.** Short entry file, details in separate files. |
